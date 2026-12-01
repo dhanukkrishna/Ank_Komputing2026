@@ -1,0 +1,2203 @@
+{
+ "schema": "unified_2d3d/v1",
+ "part": {
+  "name": "Wall Bracket",
+  "units": "mm",
+  "material": "Cast Stainless Steel",
+  "bbox_min": [
+   -58.0,
+   -148.0,
+   -95.0
+  ],
+  "bbox_max": [
+   58.0,
+   0.0,
+   10.0
+  ],
+  "size": [
+   116.0,
+   148.0,
+   105.0
+  ],
+  "volume_mm3": 232471.719,
+  "title_block": {
+   "material": "Cast Stainless Steel",
+   "weight": "1790.03g",
+   "scale": "1:2",
+   "title": "Wall Bracket",
+   "standard": "ISO",
+   "general_tolerances": "(ISO 2768-1)",
+   "finish": "No Finish"
+  }
+ },
+ "sources": {
+  "drawing": {
+   "file": "wall bracket 2d drawing.DXF",
+   "sheet_scale": 0.5
+  },
+  "brep": {
+   "file": "wall bracket.STEP",
+   "sha256": "65cee92e396b5f495d1a3d0ce48cf2f6e95f8d0762c66eba00587a389d15da67"
+  }
+ },
+ "views": [
+  {
+   "id": "V1",
+   "name_hint": "left/right side",
+   "sheet_bbox": [
+    188.839,
+    181.866,
+    243.339,
+    262.866
+   ],
+   "entity_count": 51,
+   "entity_handles": [
+    "2FB",
+    "2FC",
+    "2FD",
+    "2FE",
+    "2FF",
+    "300",
+    "301",
+    "302",
+    "303",
+    "304",
+    "305",
+    "306",
+    "307",
+    "308",
+    "309",
+    "30A",
+    "30B",
+    "30C",
+    "30F",
+    "310",
+    "311",
+    "312",
+    "313",
+    "314",
+    "315",
+    "316",
+    "317",
+    "319",
+    "31C",
+    "31D",
+    "31E",
+    "320",
+    "321",
+    "323",
+    "324",
+    "326",
+    "327",
+    "328",
+    "329",
+    "32A",
+    "32B",
+    "32C",
+    "32D",
+    "32E",
+    "32F",
+    "330",
+    "331",
+    "332",
+    "399",
+    "39A",
+    "39B"
+   ],
+   "projection": {
+    "sheet_x_axis": "+z",
+    "sheet_y_axis": "+y",
+    "view_normal_axis": "x",
+    "sheet_origin_of_model_origin": [
+     238.339,
+     255.866
+    ],
+    "scale": 0.5
+   },
+   "registration": {
+    "score": 32,
+    "runner_up_score": 21,
+    "mirror_or_alt_ambiguous": false,
+    "anchored_on_geometry": true,
+    "primitive_matches": 2,
+    "supported_linear_dims": 6,
+    "value_matched_linear_dims": 6,
+    "bbox_edges_on_view_lines": 4
+   },
+   "dimension_handles": [
+    "333",
+    "33D",
+    "349",
+    "353",
+    "35F",
+    "369",
+    "371",
+    "379",
+    "383",
+    "38F"
+   ]
+  },
+  {
+   "id": "V2",
+   "name_hint": "top/bottom",
+   "sheet_bbox": [
+    70.51,
+    167.068,
+    128.51,
+    267.087
+   ],
+   "entity_count": 63,
+   "entity_handles": [
+    "1B7",
+    "1B8",
+    "1B9",
+    "1BA",
+    "1BB",
+    "1BC",
+    "1BD",
+    "1BE",
+    "1BF",
+    "1C0",
+    "1C1",
+    "1C2",
+    "1C3",
+    "1C4",
+    "1C5",
+    "1C6",
+    "1C7",
+    "1C8",
+    "1C9",
+    "1CA",
+    "1CB",
+    "1CC",
+    "1CD",
+    "1CE",
+    "1CF",
+    "1D0",
+    "1D2",
+    "1D4",
+    "1D5",
+    "1D8",
+    "1D9",
+    "1DA",
+    "1DD",
+    "1DE",
+    "1DF",
+    "1E1",
+    "1E3",
+    "1E4",
+    "1E5",
+    "1E6",
+    "1E7",
+    "1E8",
+    "1E9",
+    "1EA",
+    "1EB",
+    "1EC",
+    "1ED",
+    "1EE",
+    "1EF",
+    "1F0",
+    "1F1",
+    "1F2",
+    "1F3",
+    "1F4",
+    "1F5",
+    "1F6",
+    "1F7",
+    "1F8",
+    "1F9",
+    "289",
+    "28A",
+    "28B",
+    "28C"
+   ],
+   "projection": {
+    "sheet_x_axis": "+x",
+    "sheet_y_axis": "+y",
+    "view_normal_axis": "z",
+    "sheet_origin_of_model_origin": [
+     99.51,
+     255.866
+    ],
+    "scale": 0.5
+   },
+   "registration": {
+    "score": 44,
+    "runner_up_score": 44,
+    "mirror_or_alt_ambiguous": true,
+    "anchored_on_geometry": true,
+    "primitive_matches": 6,
+    "supported_linear_dims": 7,
+    "value_matched_linear_dims": 6,
+    "bbox_edges_on_view_lines": 3
+   },
+   "dimension_handles": [
+    "1FA",
+    "205",
+    "214",
+    "21D",
+    "22A",
+    "236",
+    "240",
+    "24C",
+    "258"
+   ]
+  },
+  {
+   "id": "V3",
+   "name_hint": "pictorial (not registered)",
+   "sheet_bbox": [
+    319.167,
+    120.276,
+    369.539,
+    197.161
+   ],
+   "entity_count": 59,
+   "entity_handles": [
+    "163",
+    "165",
+    "168",
+    "169",
+    "16A",
+    "16B",
+    "16C",
+    "16E",
+    "172",
+    "173",
+    "174",
+    "175",
+    "176",
+    "177",
+    "17A",
+    "17C",
+    "181",
+    "183",
+    "184",
+    "186",
+    "187",
+    "188",
+    "189",
+    "18A",
+    "18B",
+    "18C",
+    "18D",
+    "18E",
+    "18F",
+    "190",
+    "191",
+    "192",
+    "193",
+    "194",
+    "195",
+    "196",
+    "197",
+    "19A",
+    "19B",
+    "19C",
+    "19D",
+    "1A0",
+    "1A1",
+    "1A2",
+    "1A3",
+    "1A4",
+    "1A7",
+    "1A9",
+    "1AA",
+    "1AB",
+    "1AE",
+    "1AF",
+    "1B0",
+    "1B1",
+    "1B2",
+    "1B3",
+    "1B4",
+    "1B5",
+    "1B6"
+   ],
+   "projection": {
+    "sheet_x_axis": "+x",
+    "sheet_y_axis": "+y",
+    "view_normal_axis": "z",
+    "sheet_origin_of_model_origin": [
+     319.167,
+     120.276
+    ],
+    "scale": 0.5
+   },
+   "registration": {
+    "score": 0,
+    "runner_up_score": 0,
+    "mirror_or_alt_ambiguous": false,
+    "anchored_on_geometry": false,
+    "primitive_matches": 0,
+    "supported_linear_dims": 0,
+    "value_matched_linear_dims": 0,
+    "bbox_edges_on_view_lines": 0
+   },
+   "dimension_handles": []
+  },
+  {
+   "id": "V4",
+   "name_hint": "front/back",
+   "sheet_bbox": [
+    70.51,
+    83.172,
+    128.51,
+    135.672
+   ],
+   "entity_count": 32,
+   "entity_handles": [
+    "28D",
+    "28E",
+    "28F",
+    "290",
+    "291",
+    "292",
+    "293",
+    "294",
+    "295",
+    "296",
+    "297",
+    "298",
+    "299",
+    "29C",
+    "29D",
+    "29E",
+    "29F",
+    "2A0",
+    "2A1",
+    "2A2",
+    "2A4",
+    "2A5",
+    "2A6",
+    "2A7",
+    "2A9",
+    "2AA",
+    "2AB",
+    "2AC",
+    "2AD",
+    "2AE",
+    "2AF",
+    "2B0"
+   ],
+   "projection": {
+    "sheet_x_axis": "+x",
+    "sheet_y_axis": "-z",
+    "view_normal_axis": "y",
+    "sheet_origin_of_model_origin": [
+     99.51,
+     88.172
+    ],
+    "scale": 0.5
+   },
+   "registration": {
+    "score": 20,
+    "runner_up_score": 20,
+    "mirror_or_alt_ambiguous": true,
+    "anchored_on_geometry": true,
+    "primitive_matches": 4,
+    "supported_linear_dims": 1,
+    "value_matched_linear_dims": 0,
+    "bbox_edges_on_view_lines": 3
+   },
+   "dimension_handles": [
+    "2B1",
+    "2BB",
+    "2C3",
+    "2CC",
+    "2D4"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "id": "F0",
+   "kind": "hole",
+   "subtype": "simple",
+   "diameter": 20.0,
+   "radius": null,
+   "through": true,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "brep": {
+    "feature_id": 0,
+    "face_ids": [
+     1,
+     39
+    ],
+    "step_ids": [
+     1954,
+     1599
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "2A0"
+    ],
+    "views": [
+     "V4"
+    ],
+    "dimension_handles": [
+     "2B1",
+     "35F"
+    ]
+   },
+   "status": "linked_geometry_and_dimension"
+  },
+  {
+   "id": "F1",
+   "kind": "hole",
+   "subtype": "simple",
+   "diameter": 16.0,
+   "radius": null,
+   "through": true,
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    -38.0,
+    -20.0,
+    0.0
+   ],
+   "brep": {
+    "feature_id": 1,
+    "face_ids": [
+     3,
+     21
+    ],
+    "step_ids": [
+     1279,
+     1705
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "1E7"
+    ],
+    "views": [
+     "V2"
+    ],
+    "dimension_handles": [
+     "205"
+    ]
+   },
+   "status": "linked_geometry_and_dimension"
+  },
+  {
+   "id": "F2",
+   "kind": "hole",
+   "subtype": "simple",
+   "diameter": 16.0,
+   "radius": null,
+   "through": true,
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "brep": {
+    "feature_id": 2,
+    "face_ids": [
+     4,
+     20
+    ],
+    "step_ids": [
+     284,
+     1783
+    ],
+    "gnn_classes_of_faces": [
+     "Stock"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "1E6"
+    ],
+    "views": [
+     "V2"
+    ],
+    "dimension_handles": [
+     "205"
+    ]
+   },
+   "status": "linked_geometry_and_dimension"
+  },
+  {
+   "id": "F3",
+   "kind": "hole",
+   "subtype": "simple",
+   "diameter": 16.0,
+   "radius": null,
+   "through": true,
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    38.0,
+    -20.0,
+    0.0
+   ],
+   "brep": {
+    "feature_id": 3,
+    "face_ids": [
+     5,
+     19
+    ],
+    "step_ids": [
+     420,
+     604
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "1E5"
+    ],
+    "views": [
+     "V2"
+    ],
+    "dimension_handles": [
+     "205",
+     "21D"
+    ]
+   },
+   "status": "linked_geometry_and_dimension"
+  },
+  {
+   "id": "F4",
+   "kind": "arc",
+   "subtype": null,
+   "diameter": null,
+   "radius": 4.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": null,
+   "brep": {
+    "feature_id": 4,
+    "face_ids": [
+     0,
+     55
+    ],
+    "step_ids": [
+     1297,
+     1888
+    ],
+    "gnn_classes_of_faces": [
+     "Stock"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [],
+    "views": [],
+    "dimension_handles": []
+   },
+   "status": "no_drawing_evidence"
+  },
+  {
+   "id": "F5",
+   "kind": "arc",
+   "subtype": null,
+   "diameter": null,
+   "radius": 20.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "brep": {
+    "feature_id": 5,
+    "face_ids": [
+     2,
+     38
+    ],
+    "step_ids": [
+     1188,
+     1418
+    ],
+    "gnn_classes_of_faces": [
+     "Circular blind step",
+     "Stock"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "29F"
+    ],
+    "views": [
+     "V4"
+    ],
+    "dimension_handles": [
+     "2BB"
+    ]
+   },
+   "status": "linked_geometry_and_dimension"
+  },
+  {
+   "id": "F6",
+   "kind": "arc",
+   "subtype": null,
+   "diameter": null,
+   "radius": 16.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "brep": {
+    "feature_id": 6,
+    "face_ids": [
+     6
+    ],
+    "step_ids": [
+     1376
+    ],
+    "gnn_classes_of_faces": [
+     "Circular blind step"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [],
+    "views": [],
+    "dimension_handles": [
+     "258"
+    ]
+   },
+   "status": "linked_dimension_only"
+  },
+  {
+   "id": "F7",
+   "kind": "round",
+   "subtype": null,
+   "diameter": null,
+   "radius": 30.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "brep": {
+    "feature_id": 7,
+    "face_ids": [
+     11
+    ],
+    "step_ids": [
+     301
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "1EC"
+    ],
+    "views": [
+     "V2"
+    ],
+    "dimension_handles": [
+     "214"
+    ]
+   },
+   "status": "linked_geometry_and_dimension"
+  },
+  {
+   "id": "F8",
+   "kind": "round",
+   "subtype": null,
+   "diameter": null,
+   "radius": 13.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    45.0,
+    -13.0,
+    0.0
+   ],
+   "brep": {
+    "feature_id": 8,
+    "face_ids": [
+     14
+    ],
+    "step_ids": [
+     1105
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "1E9"
+    ],
+    "views": [
+     "V2"
+    ],
+    "dimension_handles": []
+   },
+   "status": "linked_geometry_only"
+  },
+  {
+   "id": "F9",
+   "kind": "round",
+   "subtype": null,
+   "diameter": null,
+   "radius": 13.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    -45.0,
+    -13.0,
+    0.0
+   ],
+   "brep": {
+    "feature_id": 9,
+    "face_ids": [
+     16
+    ],
+    "step_ids": [
+     926
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "1EF"
+    ],
+    "views": [
+     "V2"
+    ],
+    "dimension_handles": []
+   },
+   "status": "linked_geometry_only"
+  },
+  {
+   "id": "F10",
+   "kind": "arc",
+   "subtype": null,
+   "diameter": null,
+   "radius": 12.0,
+   "through": null,
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    2.0,
+    -11.8322
+   ],
+   "brep": {
+    "feature_id": 10,
+    "face_ids": [
+     23
+    ],
+    "step_ids": [
+     737
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "32C"
+    ],
+    "views": [
+     "V1"
+    ],
+    "dimension_handles": [
+     "369"
+    ]
+   },
+   "status": "linked_geometry_and_dimension"
+  },
+  {
+   "id": "F11",
+   "kind": "fillet",
+   "subtype": null,
+   "diameter": null,
+   "radius": 10.0,
+   "through": null,
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    -88.38,
+    -10.0
+   ],
+   "brep": {
+    "feature_id": 11,
+    "face_ids": [
+     24
+    ],
+    "step_ids": [
+     52
+    ],
+    "gnn_classes_of_faces": [
+     "Stock"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "32F"
+    ],
+    "views": [
+     "V1"
+    ],
+    "dimension_handles": [
+     "371"
+    ]
+   },
+   "status": "linked_geometry_and_dimension"
+  },
+  {
+   "id": "F12",
+   "kind": "fillet",
+   "subtype": null,
+   "diameter": null,
+   "radius": 10.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -47.5154,
+    0.0,
+    -10.0
+   ],
+   "brep": {
+    "feature_id": 12,
+    "face_ids": [
+     32
+    ],
+    "step_ids": [
+     157
+    ],
+    "gnn_classes_of_faces": [
+     "Stock"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "2AC"
+    ],
+    "views": [
+     "V4"
+    ],
+    "dimension_handles": [
+     "2CC"
+    ]
+   },
+   "status": "linked_geometry_and_dimension"
+  },
+  {
+   "id": "F13",
+   "kind": "fillet",
+   "subtype": null,
+   "diameter": null,
+   "radius": 10.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    47.5154,
+    0.0,
+    -10.0
+   ],
+   "brep": {
+    "feature_id": 13,
+    "face_ids": [
+     34
+    ],
+    "step_ids": [
+     801
+    ],
+    "gnn_classes_of_faces": [
+     "Stock"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [
+     "2AE"
+    ],
+    "views": [
+     "V4"
+    ],
+    "dimension_handles": [
+     "2C3"
+    ]
+   },
+   "status": "linked_geometry_and_dimension"
+  },
+  {
+   "id": "F14",
+   "kind": "arc",
+   "subtype": null,
+   "diameter": null,
+   "radius": 20.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "brep": {
+    "feature_id": 14,
+    "face_ids": [
+     37
+    ],
+    "step_ids": [
+     830
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [],
+    "views": [],
+    "dimension_handles": [
+     "2BB"
+    ]
+   },
+   "status": "linked_dimension_only"
+  },
+  {
+   "id": "F15",
+   "kind": "fillet",
+   "subtype": null,
+   "diameter": null,
+   "radius": 4.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -9.0,
+    0.0,
+    -4.0
+   ],
+   "brep": {
+    "feature_id": 15,
+    "face_ids": [
+     40,
+     41,
+     56,
+     57
+    ],
+    "step_ids": [
+     857,
+     68,
+     581,
+     1499
+    ],
+    "gnn_classes_of_faces": [
+     "Circular blind step",
+     "Stock"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [],
+    "views": [],
+    "dimension_handles": []
+   },
+   "status": "no_drawing_evidence"
+  },
+  {
+   "id": "F16",
+   "kind": "fillet",
+   "subtype": null,
+   "diameter": null,
+   "radius": 4.0,
+   "through": null,
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    -38.0,
+    -4.0
+   ],
+   "brep": {
+    "feature_id": 16,
+    "face_ids": [
+     42,
+     43,
+     44,
+     45
+    ],
+    "step_ids": [
+     1320,
+     206,
+     1908,
+     1525
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [],
+    "views": [],
+    "dimension_handles": []
+   },
+   "status": "no_drawing_evidence"
+  },
+  {
+   "id": "F17",
+   "kind": "fillet",
+   "subtype": null,
+   "diameter": null,
+   "radius": 4.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -9.0,
+    0.0,
+    -4.0
+   ],
+   "brep": {
+    "feature_id": 17,
+    "face_ids": [
+     46,
+     47,
+     49,
+     51
+    ],
+    "step_ids": [
+     1147,
+     1338,
+     1683,
+     363
+    ],
+    "gnn_classes_of_faces": [
+     "Stock",
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [],
+    "views": [],
+    "dimension_handles": []
+   },
+   "status": "no_drawing_evidence"
+  },
+  {
+   "id": "F18",
+   "kind": "fillet",
+   "subtype": null,
+   "diameter": null,
+   "radius": 4.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    9.0,
+    0.0,
+    -57.1394
+   ],
+   "brep": {
+    "feature_id": 18,
+    "face_ids": [
+     48
+    ],
+    "step_ids": [
+     1542
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [],
+    "views": [],
+    "dimension_handles": []
+   },
+   "status": "no_drawing_evidence"
+  },
+  {
+   "id": "F19",
+   "kind": "arc",
+   "subtype": null,
+   "diameter": null,
+   "radius": 4.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": null,
+   "brep": {
+    "feature_id": 19,
+    "face_ids": [
+     50
+    ],
+    "step_ids": [
+     1483
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [],
+    "views": [],
+    "dimension_handles": []
+   },
+   "status": "no_drawing_evidence"
+  },
+  {
+   "id": "F20",
+   "kind": "fillet",
+   "subtype": null,
+   "diameter": null,
+   "radius": 4.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -9.0,
+    0.0,
+    -57.1394
+   ],
+   "brep": {
+    "feature_id": 20,
+    "face_ids": [
+     52
+    ],
+    "step_ids": [
+     1451
+    ],
+    "gnn_classes_of_faces": [
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [],
+    "views": [],
+    "dimension_handles": []
+   },
+   "status": "no_drawing_evidence"
+  },
+  {
+   "id": "F21",
+   "kind": "fillet",
+   "subtype": null,
+   "diameter": null,
+   "radius": 4.0,
+   "through": null,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    9.0,
+    0.0,
+    -4.0
+   ],
+   "brep": {
+    "feature_id": 21,
+    "face_ids": [
+     53,
+     54,
+     58,
+     59
+    ],
+    "step_ids": [
+     742,
+     1869,
+     1069,
+     1815
+    ],
+    "gnn_classes_of_faces": [
+     "Stock",
+     "Through hole"
+    ]
+   },
+   "drawing": {
+    "entity_handles": [],
+    "views": [],
+    "dimension_handles": []
+   },
+   "status": "no_drawing_evidence"
+  }
+ ],
+ "dimension_links": [
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "1FA",
+    "text": "<>",
+    "model_value": 116.0,
+    "view": "V2"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     28,
+     86
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.95,
+   "ambiguous": false,
+   "alternatives_count": 0,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[13, 17]",
+    "value_match_along_x"
+   ],
+   "supporting_faces": [
+    13,
+    14,
+    16,
+    17
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "205",
+    "text": "<> THRU X 3",
+    "model_value": 16.0,
+    "view": "V2"
+   },
+   "to": {
+    "src": "3d",
+    "type": "feature",
+    "ids": [
+     2,
+     1,
+     3
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.99,
+   "ambiguous": false,
+   "evidence": [
+    "THRU_matches_through_hole",
+    "dimension_centre_on_projected_feature_axis",
+    "kind_match(diameter->hole)",
+    "quantity_3_matches_3_features",
+    "value_match"
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "214",
+    "text": "<>",
+    "model_value": 30.0,
+    "view": "V2"
+   },
+   "to": {
+    "src": "3d",
+    "type": "feature",
+    "ids": [
+     7
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.8,
+   "ambiguous": false,
+   "evidence": [
+    "dimension_centre_on_projected_feature_axis",
+    "value_match"
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "21D",
+    "text": "<>",
+    "model_value": 20.0,
+    "view": "V2"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     72
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.95,
+   "ambiguous": false,
+   "alternatives_count": 1,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[13]",
+    "feature_axis_on_extension_point",
+    "value_match_along_x"
+   ],
+   "supporting_faces": [
+    5,
+    13,
+    14,
+    19
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "22A",
+    "text": "<>",
+    "model_value": 20.0,
+    "view": "V2"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     51,
+     73
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.66,
+   "ambiguous": true,
+   "alternatives_count": 0,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[15]",
+    "feature_axis_on_extension_point",
+    "value_match_along_y"
+   ],
+   "supporting_faces": [
+    3,
+    5,
+    14,
+    15,
+    16,
+    19,
+    21
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "236",
+    "text": "<>",
+    "model_value": 98.0,
+    "view": "V2"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     80,
+     82
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.66,
+   "ambiguous": true,
+   "alternatives_count": 0,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "component_of_axis_spacing",
+    "faces_in_common:[3, 4, 20, 21]",
+    "faces_in_common:[4, 5, 19, 20]",
+    "feature_axis_on_extension_point",
+    "value_match_along_y"
+   ],
+   "supporting_faces": [
+    3,
+    4,
+    5,
+    11,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "240",
+    "text": "<>",
+    "model_value": 10.0,
+    "view": "V2"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     22
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.95,
+   "ambiguous": false,
+   "alternatives_count": 0,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[7, 8, 27, 28]",
+    "value_match_along_x"
+   ],
+   "supporting_faces": [
+    7,
+    8,
+    27,
+    28,
+    40,
+    43,
+    45,
+    46
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "24C",
+    "text": "<>",
+    "model_value": 10.0,
+    "view": "V2"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     38
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.95,
+   "ambiguous": false,
+   "alternatives_count": 3,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[30, 31, 35, 36]",
+    "value_match_along_y"
+   ],
+   "supporting_faces": [
+    30,
+    31,
+    35,
+    36,
+    41,
+    42,
+    45,
+    47
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "258",
+    "text": "\u2300<>",
+    "model_value": 32.0,
+    "view": "V2"
+   },
+   "to": {
+    "src": "3d",
+    "type": "feature",
+    "ids": [
+     6
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.75,
+   "ambiguous": false,
+   "evidence": [
+    "silhouette_on_feature_face",
+    "value_match"
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "2B1",
+    "text": "<>",
+    "model_value": 20.0,
+    "view": "V4"
+   },
+   "to": {
+    "src": "3d",
+    "type": "feature",
+    "ids": [
+     0
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.9,
+   "ambiguous": false,
+   "evidence": [
+    "dimension_centre_on_projected_feature_axis",
+    "kind_match(diameter->hole)",
+    "value_match"
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "2BB",
+    "text": "<>",
+    "model_value": 20.0,
+    "view": "V4"
+   },
+   "to": {
+    "src": "3d",
+    "type": "feature",
+    "ids": [
+     5,
+     14
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.48,
+   "ambiguous": true,
+   "evidence": [
+    "dimension_centre_on_projected_feature_axis",
+    "value_match"
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "2C3",
+    "text": "<>",
+    "model_value": 10.0,
+    "view": "V4"
+   },
+   "to": {
+    "src": "3d",
+    "type": "feature",
+    "ids": [
+     13
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.8,
+   "ambiguous": false,
+   "evidence": [
+    "dimension_centre_on_projected_feature_axis",
+    "value_match"
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "2CC",
+    "text": "<>",
+    "model_value": 10.0,
+    "view": "V4"
+   },
+   "to": {
+    "src": "3d",
+    "type": "feature",
+    "ids": [
+     12
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.8,
+   "ambiguous": false,
+   "evidence": [
+    "dimension_centre_on_projected_feature_axis",
+    "value_match"
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "333",
+    "text": "<>",
+    "model_value": 148.0,
+    "view": "V1"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     87
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.9,
+   "ambiguous": false,
+   "alternatives_count": 0,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[15]",
+    "value_match_along_y"
+   ],
+   "supporting_faces": [
+    11,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "33D",
+    "text": "<>",
+    "model_value": 10.0,
+    "view": "V1"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     27
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.95,
+   "ambiguous": false,
+   "alternatives_count": 0,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[9, 10]",
+    "value_match_along_z"
+   ],
+   "supporting_faces": [
+    9,
+    10,
+    23,
+    24,
+    32,
+    34,
+    40,
+    41
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "349",
+    "text": "<>",
+    "model_value": 54.0,
+    "view": "V1"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     33
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.95,
+   "ambiguous": false,
+   "alternatives_count": 1,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[22, 26]",
+    "value_match_along_y"
+   ],
+   "supporting_faces": [
+    22,
+    23,
+    26
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "35F",
+    "text": "<>",
+    "model_value": 85.0,
+    "view": "V1"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     41
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.95,
+   "ambiguous": false,
+   "alternatives_count": 0,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[9]",
+    "feature_axis_on_extension_point",
+    "value_match_along_z"
+   ],
+   "supporting_faces": [
+    1,
+    2,
+    6,
+    9,
+    37,
+    38,
+    39
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "369",
+    "text": "<>",
+    "model_value": 12.0,
+    "view": "V1"
+   },
+   "to": {
+    "src": "3d",
+    "type": "feature",
+    "ids": [
+     10
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.8,
+   "ambiguous": false,
+   "evidence": [
+    "dimension_centre_on_projected_feature_axis",
+    "value_match"
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "371",
+    "text": "<>",
+    "model_value": 10.0,
+    "view": "V1"
+   },
+   "to": {
+    "src": "3d",
+    "type": "feature",
+    "ids": [
+     11
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.8,
+   "ambiguous": false,
+   "evidence": [
+    "dimension_centre_on_projected_feature_axis",
+    "value_match"
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "379",
+    "text": "<>",
+    "model_value": 42.0,
+    "view": "V1"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     32
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.95,
+   "ambiguous": false,
+   "alternatives_count": 1,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[15, 31, 35]",
+    "value_match_along_y"
+   ],
+   "supporting_faces": [
+    14,
+    15,
+    16,
+    31,
+    35,
+    42,
+    45,
+    47
+   ]
+  },
+  {
+   "from": {
+    "src": "2d",
+    "type": "dimension",
+    "id": "383",
+    "text": "<>",
+    "model_value": 10.0,
+    "view": "V1"
+   },
+   "to": {
+    "src": "3d",
+    "type": "dimension",
+    "ids": [
+     29
+    ]
+   },
+   "relation": "dimensions",
+   "confidence": 0.95,
+   "ambiguous": false,
+   "alternatives_count": 3,
+   "evidence": [
+    "both_extension_points_on_model_geometry",
+    "faces_in_common:[15, 22]",
+    "value_match_along_y"
+   ],
+   "supporting_faces": [
+    14,
+    15,
+    16,
+    22,
+    23
+   ]
+  }
+ ],
+ "annotations": [
+  {
+   "dxf_handle": "2E0",
+   "type": "gdt",
+   "symbol_code": "j",
+   "characteristic": "position",
+   "tolerance_mm": 0.2,
+   "datums": [
+    "A"
+   ],
+   "raw": "{\\Fgdt;j}%%v0.2%%v%%vA%%v%%v%%v^J",
+   "view": "V4",
+   "applies_to": {
+    "src": "3d",
+    "type": "feature",
+    "ids": [
+     0
+    ]
+   },
+   "confidence": 0.4,
+   "note": "frame has no leader in the export; target = nearest diameter dimension in the nearest view - review"
+  }
+ ],
+ "gnn_regions": [
+  {
+   "id": 22,
+   "faces": [
+    1,
+    3,
+    5,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    19,
+    21,
+    22,
+    23,
+    27,
+    28,
+    37,
+    39,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    50,
+    51,
+    52
+   ],
+   "class": "Through hole"
+  },
+  {
+   "id": 23,
+   "faces": [
+    2
+   ],
+   "class": "Circular blind step"
+  },
+  {
+   "id": 24,
+   "faces": [
+    6
+   ],
+   "class": "Circular blind step"
+  },
+  {
+   "id": 25,
+   "faces": [
+    12
+   ],
+   "class": "Chamfer"
+  },
+  {
+   "id": 26,
+   "faces": [
+    57
+   ],
+   "class": "Circular blind step"
+  },
+  {
+   "id": 27,
+   "faces": [
+    58
+   ],
+   "class": "Through hole"
+  }
+ ],
+ "checks": [
+  {
+   "check": "drawing_weight_vs_3d_volume",
+   "weight_g": 1790.03,
+   "volume_mm3": 232471.719,
+   "implied_density_g_cm3": 7.7,
+   "plausible_for": "stainless steel (7.5-8.1 g/cm3)"
+  },
+  {
+   "check": "sheet_scale",
+   "title_block": "1:2",
+   "used": 0.5,
+   "dimension_values_explained": {
+    "0.5": 21,
+    "1.0": 21
+   },
+   "note": "dimension values in the 2D export are measured on the sheet; model value = sheet / scale"
+  }
+ ],
+ "unmatched": {
+  "2d_dimensions": [
+   {
+    "dxf_handle": "2D4",
+    "text": "<>",
+    "model_value": 92.0,
+    "view": "V4",
+    "reason": "no 3D dimension/feature with this value along the view axis"
+   },
+   {
+    "dxf_handle": "353",
+    "text": "<>",
+    "model_value": 8.0,
+    "view": "V1",
+    "reason": "no 3D dimension/feature with this value along the view axis"
+   },
+   {
+    "dxf_handle": "38F",
+    "text": "<>",
+    "model_value": 67.62,
+    "view": "V1",
+    "reason": "no 3D dimension/feature with this value along the view axis"
+   }
+  ],
+  "2d_geometry_skipped": {
+   "title_block": 37,
+   "sheet_frame_or_zone_marks": 36,
+   "no_coordinates(LWPOLYLINE)": 15,
+   "no_coordinates(SPLINE)": 27
+  },
+  "2d_fragments": [
+   {
+    "entities": [
+     "B3"
+    ],
+    "bbox": [
+     4.35,
+     195.5,
+     10.35,
+     201.5
+    ]
+   },
+   {
+    "entities": [
+     "164"
+    ],
+    "bbox": [
+     383.43,
+     169.51,
+     383.67,
+     173.04
+    ]
+   },
+   {
+    "entities": [
+     "166"
+    ],
+    "bbox": [
+     381.86,
+     154.35,
+     382.7,
+     166.59
+    ]
+   },
+   {
+    "entities": [
+     "167"
+    ],
+    "bbox": [
+     384.82,
+     149.19,
+     385.06,
+     152.72
+    ]
+   },
+   {
+    "entities": [
+     "B4"
+    ],
+    "bbox": [
+     4.35,
+     95.5,
+     10.35,
+     101.5
+    ]
+   },
+   {
+    "entities": [
+     "64",
+     "B0",
+     "B1"
+    ],
+    "bbox": [
+     218.15,
+     59.17,
+     410.0,
+     61.17
+    ]
+   },
+   {
+    "entities": [
+     "81",
+     "82",
+     "83",
+     "AB",
+     "AC"
+    ],
+    "bbox": [
+     168.0,
+     11.17,
+     216.37,
+     18.17
+    ]
+   }
+  ],
+  "3d_features_without_drawing_evidence": [
+   "F4",
+   "F15",
+   "F16",
+   "F17",
+   "F18",
+   "F19",
+   "F20",
+   "F21"
+  ]
+ },
+ "stats": {
+  "views_detected": 4,
+  "2d_dimensions": 24,
+  "2d_dimensions_linked": 21,
+  "2d_dimensions_linked_confident(>=0.7)": 18,
+  "3d_features": 22,
+  "3d_features_with_drawing_evidence": 14
+ }
+}
