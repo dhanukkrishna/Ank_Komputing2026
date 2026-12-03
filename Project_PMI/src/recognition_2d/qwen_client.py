@@ -1,115 +1,91 @@
+
 import os
 import json
-import base64
 import requests
 
 from dotenv import load_dotenv
+from pathlib import Path
 
-load_dotenv()
+from .image_processor import encode_image
+
+# Load API configuration from project .env
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(PROJECT_ROOT / ".env")
 
 API_URL = os.getenv("QWEN_API_URL")
 API_KEY = os.getenv("QWEN_API_KEY")
 MODEL = os.getenv("QWEN_MODEL")
 
 
-def encode_image(image_path):
+def extract_json(content):
+    """Extract JSON from the model response."""
 
-    with open(image_path, "rb") as image_file:
+    if isinstance(content, list):
+        content = "\n".join(
+            item.get("text", "")
+            for item in content
+            if isinstance(item, dict)
+        )
 
-        encoded = base64.b64encode(
-            image_file.read()
-        ).decode("utf-8")
+    content = content.strip()
 
-    return f"data:image/png;base64,{encoded}"
+    # Remove Markdown code fences
+    if content.startswith("```"):
+        content = content.split("\n", 1)[-1]
+        content = content.rsplit("```", 1)[0]
+
+    start = content.find("{")
+    end = content.rfind("}")
+
+    if start == -1 or end == -1:
+        raise ValueError(
+            "No valid JSON object found in Qwen response"
+        )
+
+    return json.loads(content[start:end + 1])
 
 
 def recognize_drawing(image_path):
 
     if not API_URL or not API_KEY or not MODEL:
-        raise ValueError("Check Qwen API configuration in .env")
+        raise ValueError(
+            "Missing Qwen API configuration. "
+            "Check QWEN_API_URL, QWEN_API_KEY and QWEN_MODEL in .env"
+        )
 
-    image_url = encode_image(image_path)
+    image_data = encode_image(image_path)
 
+    
     prompt = """
-    You are an expert mechanical engineering drawing
-    interpretation system.
+Analyze this mechanical engineering drawing and extract its information.
 
-    Analyze the supplied engineering drawing.
+Return one complete, valid JSON object with these keys:
 
-    Identify:
+1. drawing_metadata
+2. views
+3. geometric_features
+4. dimensions
+5. gdt_annotations
+6. text_annotations
+7. manufacturing_notes
+8. uncertainties
 
-    1. Machining features:
-       - Through holes
-       - Blind holes
-       - Slots
-       - Pockets
-       - Steps
-       - Chamfers
-       - Fillets
-       - Grooves
+Requirements:
+- Extract only information visible in the drawing.
+- Preserve original dimension values, units, symbols and text.
+- Identify which drawing view contains each feature or dimension.
+- Include GD&T symbols and datum references where readable.
+- Distinguish observed information from inferred interpretations.
+- Use null for unreadable or unavailable values.
+- Keep descriptions concise.
+- Do not repeat information unnecessarily.
+- Do not invent dimensions or tolerances.
+- Return complete JSON only. No Markdown or explanations.
+"""
 
-    2. Dimensions:
-       - Diameter
-       - Radius
-       - Length
-       - Width
-       - Depth
-       - Angles
-
-    3. GD&T annotations:
-       - Position
-       - Flatness
-       - Parallelism
-       - Perpendicularity
-       - Concentricity
-       - Circularity
-
-    4. Other annotations:
-       - Text
-       - Surface finish
-       - Tolerances
-       - Manufacturing notes
-
-    5. Drawing views:
-       - Front
-       - Top
-       - Side
-       - Isometric
-       - Sectional
-
-    Return ONLY valid JSON.
-
-    Do not invent missing dimensions.
-    Use null for unknown values.
-    Distinguish explicitly visible information from inferred information.
-
-    JSON structure:
-
-    {
-      "drawing_id": "drawing_001",
-      "features": [
-        {
-          "feature_id": "2D_F001",
-          "feature_type": "through_hole",
-          "view": "top_view",
-          "dimensions": {
-            "diameter": 15.0,
-            "depth": null
-          },
-          "annotations": ["THROUGH ALL"],
-          "confidence": 0.95
-        }
-      ],
-      "general_annotations": [],
-      "gdt_annotations": [],
-      "uncertain_observations": []
-    }
-    """
 
     payload = {
-
         "model": MODEL,
-
         "messages": [
             {
                 "role": "user",
@@ -121,15 +97,13 @@ def recognize_drawing(image_path):
                     {
                         "type": "image_url",
                         "image_url": {
-                            "url": image_url
+                            "url": image_data
                         }
                     }
                 ]
             }
         ],
-
         "temperature": 0.1,
-
         "max_tokens": 4000
     }
 
@@ -138,36 +112,44 @@ def recognize_drawing(image_path):
         "Content-Type": "application/json"
     }
 
-    response = requests.post(
-        API_URL,
-        headers=headers,
-        json=payload,
-        timeout=180
-    )
-
-    if not response.ok:
-        print("HTTP Status:", response.status_code)
-        print("API Response:", response.text[:2000])
-        print("Requested URL:", response.url)
-
-        raise RuntimeError("Qwen API request failed")
-
-    result = response.json()
-
-    content = result["choices"][0]["message"]["content"]
-
-    # Handle text responses that contain JSON code fences.
-    if isinstance(content, list):
-        content = "\n".join(
-            item.get("text", "")
-            for item in content
-            if isinstance(item, dict)
+    try:
+        response = requests.post(
+            API_URL,
+            headers=headers,
+            json=payload,
+            timeout=(15, 180)
         )
 
-    content = content.strip()
+        print("Qwen HTTP status:", response.status_code)
 
-    if content.startswith("```"):
-        content = content.split("\n", 1)[1]
-        content = content.rsplit("```", 1)[0]
+        response.raise_for_status()
 
-    return json.loads(content)
+        result = response.json()
+
+        choice = result["choices"][0]
+
+        print("Finish reason:", choice.get("finish_reason"))
+
+        content = choice["message"]["content"]
+
+        print("\n========== RAW QWEN RESPONSE ==========")
+        print(content)
+        print("\n========== END RAW RESPONSE ==========")
+
+        return extract_json(content)
+
+        
+        # content = result["choices"][0]["message"]["content"]
+
+        #return extract_json(content)
+
+    except requests.exceptions.RequestException as error:
+        print("Qwen API request error:", error)
+        raise RuntimeError(
+            "Qwen API request failed"
+        ) from error
+
+    except (KeyError, IndexError, TypeError) as error:
+        raise ValueError(
+            f"Unexpected Qwen API response format: {error}"
+        ) from error
