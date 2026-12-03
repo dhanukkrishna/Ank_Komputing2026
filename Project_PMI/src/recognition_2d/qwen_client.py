@@ -145,7 +145,12 @@ def recognize_drawing(image_path):
         timeout=180
     )
 
-    response.raise_for_status()
+    if not response.ok:
+        print("HTTP Status:", response.status_code)
+        print("API Response:", response.text[:2000])
+        print("Requested URL:", response.url)
+
+        raise RuntimeError("Qwen API request failed")
 
     result = response.json()
 
