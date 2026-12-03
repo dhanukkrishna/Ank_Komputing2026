@@ -1,7 +1,7 @@
+
 import argparse
 
 from src.recognition_2d.recognize_2d import run_2d_recognition
-from src.recognition_3d.recognize_3d import run_3d_recognition
 
 
 def main():
@@ -21,6 +21,7 @@ def main():
 
     args = parser.parse_args()
 
+    # 2D recognition
     if args.mode in ["2d", "both"]:
 
         if not args.drawing:
@@ -30,10 +31,13 @@ def main():
 
         run_2d_recognition(args.drawing)
 
+    # Import the 3D module only when needed
     if args.mode in ["3d", "both"]:
 
         if not args.step:
             parser.error("--step is required for 3D recognition")
+
+        from src.recognition_3d.recognize_3d import run_3d_recognition
 
         print("\nStarting 3D recognition...")
 
