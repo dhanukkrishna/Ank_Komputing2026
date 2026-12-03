@@ -1,0 +1,9750 @@
+{
+ "schema": "json1/v1",
+ "source": {
+  "file": "wall bracket.STEP",
+  "sha256": "65cee92e396b5f495d1a3d0ce48cf2f6e95f8d0762c66eba00587a389d15da67",
+  "units": "mm",
+  "step_ids_checked": true
+ },
+ "part": {
+  "bbox_min": [
+   -58.0,
+   -148.0,
+   -95.0
+  ],
+  "bbox_max": [
+   58.0,
+   0.0,
+   10.0
+  ],
+  "size": [
+   116.0,
+   148.0,
+   105.0
+  ],
+  "volume": 232471.719,
+  "surface_area": 54973.545,
+  "solids": 1,
+  "n_faces": 60,
+  "n_edges": 159
+ },
+ "tolerance_mm": 0.001,
+ "gnn": {
+  "weights_file": "mfcad_gnn.pt",
+  "weights_sha256": "1f5d35f5f034ffaa549f1cb4f235397b7d3c49265da80b8675a18f3c6abc4ef6",
+  "classes": 25
+ },
+ "faces": [
+  {
+   "id": 0,
+   "step_id": 1297,
+   "type": "torus",
+   "area": 308.746,
+   "centroid": [
+    12.1261,
+    -54.6559,
+    -76.9667
+   ],
+   "center": [
+    0.0,
+    -52.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "major_radius": 20.0,
+   "minor_radius": 4.0,
+   "side": "inside",
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "neighbours": [
+    6,
+    36,
+    38,
+    55,
+    58
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "torus",
+    "area": 308.746,
+    "centroid": [
+     12.1261,
+     -54.6559,
+     -76.9667
+    ]
+   }
+  },
+  {
+   "id": 1,
+   "step_id": 1954,
+   "type": "cylinder",
+   "area": 1696.46,
+   "centroid": [
+    -6.3662,
+    -37.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "side": "inside",
+   "span_deg": 180.0,
+   "axial_range": [
+    -64.0,
+    -10.0
+   ],
+   "radius": 10.0,
+   "edges": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "neighbours": [
+    22,
+    26,
+    39
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 1696.46,
+    "centroid": [
+     -6.3662,
+     -37.0,
+     -75.0
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "step_id": 1188,
+   "type": "cylinder",
+   "area": 462.226,
+   "centroid": [
+    -13.6262,
+    -60.0,
+    -76.7308
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "side": "outside",
+   "span_deg": 165.522,
+   "axial_range": [
+    -64.0,
+    -56.0
+   ],
+   "radius": 20.0,
+   "edges": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "neighbours": [
+    8,
+    26,
+    38,
+    55
+   ],
+   "gnn": {
+    "class": "Circular blind step",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 462.226,
+    "centroid": [
+     -13.6262,
+     -60.0,
+     -76.7308
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "step_id": 1279,
+   "type": "cylinder",
+   "area": 251.327,
+   "centroid": [
+    -38.0,
+    -25.093,
+    5.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    -38.0,
+    -20.0,
+    0.0
+   ],
+   "side": "inside",
+   "span_deg": 180.0,
+   "axial_range": [
+    0.0,
+    10.0
+   ],
+   "radius": 8.0,
+   "edges": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "neighbours": [
+    9,
+    10,
+    21
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 251.327,
+    "centroid": [
+     -38.0,
+     -25.093,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "step_id": 284,
+   "type": "cylinder",
+   "area": 251.327,
+   "centroid": [
+    0.0,
+    -123.093,
+    5.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "side": "inside",
+   "span_deg": 180.0,
+   "axial_range": [
+    0.0,
+    10.0
+   ],
+   "radius": 8.0,
+   "edges": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "neighbours": [
+    9,
+    10,
+    20
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 251.327,
+    "centroid": [
+     0.0,
+     -123.093,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "step_id": 420,
+   "type": "cylinder",
+   "area": 251.327,
+   "centroid": [
+    38.0,
+    -25.093,
+    5.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    38.0,
+    -20.0,
+    0.0
+   ],
+   "side": "inside",
+   "span_deg": 180.0,
+   "axial_range": [
+    0.0,
+    10.0
+   ],
+   "radius": 8.0,
+   "edges": [
+    21,
+    22,
+    23,
+    24
+   ],
+   "neighbours": [
+    9,
+    10,
+    19
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 251.327,
+    "centroid": [
+     38.0,
+     -25.093,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "step_id": 1376,
+   "type": "cylinder",
+   "area": 2213.973,
+   "centroid": [
+    0.0,
+    -35.403,
+    -79.3975
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "side": "outside",
+   "span_deg": 306.513,
+   "axial_range": [
+    -52.0,
+    -22.0
+   ],
+   "radius": 16.0,
+   "edges": [
+    2,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "neighbours": [
+    0,
+    29,
+    31,
+    33,
+    35,
+    45,
+    48,
+    50,
+    51,
+    52,
+    55
+   ],
+   "gnn": {
+    "class": "Circular blind step",
+    "confidence": 0.6967
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 2213.973,
+    "centroid": [
+     0.0,
+     -35.403,
+     -79.3975
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "step_id": 874,
+   "type": "plane",
+   "area": 815.761,
+   "centroid": [
+    5.0,
+    -64.5766,
+    -25.4531
+   ],
+   "normal": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "offset": 5.0,
+   "edges": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "neighbours": [
+    24,
+    25,
+    26,
+    38,
+    53,
+    58
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 815.761,
+    "centroid": [
+     5.0,
+     -64.5766,
+     -25.4531
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "step_id": 730,
+   "type": "plane",
+   "area": 815.761,
+   "centroid": [
+    -5.0,
+    -64.5766,
+    -25.4531
+   ],
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "offset": 5.0,
+   "edges": [
+    12,
+    41,
+    42,
+    43,
+    44,
+    45
+   ],
+   "neighbours": [
+    2,
+    24,
+    25,
+    26,
+    40,
+    56
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 815.761,
+    "centroid": [
+     -5.0,
+     -64.5766,
+     -25.4531
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "step_id": 956,
+   "type": "plane",
+   "area": 12740.222,
+   "centroid": [
+    0.0,
+    -62.7151,
+    10.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "offset": 10.0,
+   "edges": [
+    16,
+    20,
+    24,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ],
+   "neighbours": [
+    3,
+    4,
+    5,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 12740.222,
+    "centroid": [
+     0.0,
+     -62.7151,
+     10.0
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "step_id": 140,
+   "type": "plane",
+   "area": 9762.827,
+   "centroid": [
+    0.0,
+    -67.9657,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "offset": 0.0,
+   "edges": [
+    14,
+    18,
+    22,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79
+   ],
+   "neighbours": [
+    3,
+    4,
+    5,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    24,
+    32,
+    34,
+    40,
+    41,
+    42,
+    43,
+    46,
+    47,
+    53,
+    54
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 9762.827,
+    "centroid": [
+     0.0,
+     -67.9657,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "step_id": 301,
+   "type": "cylinder",
+   "area": 718.963,
+   "centroid": [
+    0.0,
+    -141.3189,
+    5.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "side": "outside",
+   "span_deg": 137.312,
+   "axial_range": [
+    0.0,
+    10.0
+   ],
+   "radius": 30.0,
+   "edges": [
+    47,
+    70,
+    80,
+    81
+   ],
+   "neighbours": [
+    9,
+    10,
+    12,
+    18
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 718.963,
+    "centroid": [
+     0.0,
+     -141.3189,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "step_id": 1742,
+   "type": "plane",
+   "area": 825.833,
+   "centroid": [
+    42.9712,
+    -90.4595,
+    5.0
+   ],
+   "normal": [
+    0.931412,
+    -0.363968,
+    0.0
+   ],
+   "offset": 72.9482,
+   "edges": [
+    48,
+    69,
+    80,
+    82
+   ],
+   "neighbours": [
+    9,
+    10,
+    11,
+    13
+   ],
+   "gnn": {
+    "class": "Chamfer",
+    "confidence": 0.9999
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 825.833,
+    "centroid": [
+     42.9712,
+     -90.4595,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "step_id": 900,
+   "type": "plane",
+   "area": 390.0,
+   "centroid": [
+    58.0,
+    -32.5,
+    5.0
+   ],
+   "normal": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "offset": 58.0,
+   "edges": [
+    49,
+    68,
+    82,
+    83
+   ],
+   "neighbours": [
+    9,
+    10,
+    12,
+    14
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 390.0,
+    "centroid": [
+     58.0,
+     -32.5,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "step_id": 1105,
+   "type": "cylinder",
+   "area": 204.204,
+   "centroid": [
+    53.2761,
+    -4.7239,
+    5.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    45.0,
+    -13.0,
+    0.0
+   ],
+   "side": "outside",
+   "span_deg": 90.0,
+   "axial_range": [
+    0.0,
+    10.0
+   ],
+   "radius": 13.0,
+   "edges": [
+    50,
+    67,
+    83,
+    84
+   ],
+   "neighbours": [
+    9,
+    10,
+    13,
+    15
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 204.204,
+    "centroid": [
+     53.2761,
+     -4.7239,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "step_id": 961,
+   "type": "plane",
+   "area": 900.0,
+   "centroid": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "offset": 0.0,
+   "edges": [
+    51,
+    66,
+    74,
+    84,
+    85,
+    86
+   ],
+   "neighbours": [
+    9,
+    10,
+    14,
+    16,
+    23
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 0.9998
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 900.0,
+    "centroid": [
+     0.0,
+     0.0,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "step_id": 926,
+   "type": "cylinder",
+   "area": 204.204,
+   "centroid": [
+    -53.2761,
+    -4.7239,
+    5.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    -45.0,
+    -13.0,
+    0.0
+   ],
+   "side": "outside",
+   "span_deg": 90.0,
+   "axial_range": [
+    0.0,
+    10.0
+   ],
+   "radius": 13.0,
+   "edges": [
+    52,
+    73,
+    86,
+    87
+   ],
+   "neighbours": [
+    9,
+    10,
+    15,
+    17
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 204.204,
+    "centroid": [
+     -53.2761,
+     -4.7239,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "step_id": 1510,
+   "type": "plane",
+   "area": 390.0,
+   "centroid": [
+    -58.0,
+    -32.5,
+    5.0
+   ],
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "offset": 58.0,
+   "edges": [
+    53,
+    72,
+    87,
+    88
+   ],
+   "neighbours": [
+    9,
+    10,
+    16,
+    18
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 390.0,
+    "centroid": [
+     -58.0,
+     -32.5,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "step_id": 943,
+   "type": "plane",
+   "area": 825.833,
+   "centroid": [
+    -42.9712,
+    -90.4595,
+    5.0
+   ],
+   "normal": [
+    -0.931412,
+    -0.363968,
+    0.0
+   ],
+   "offset": 72.9482,
+   "edges": [
+    54,
+    71,
+    81,
+    88
+   ],
+   "neighbours": [
+    9,
+    10,
+    11,
+    17
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 825.833,
+    "centroid": [
+     -42.9712,
+     -90.4595,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "step_id": 604,
+   "type": "cylinder",
+   "area": 251.327,
+   "centroid": [
+    38.0,
+    -14.907,
+    5.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    38.0,
+    -20.0,
+    0.0
+   ],
+   "side": "inside",
+   "span_deg": 180.0,
+   "axial_range": [
+    0.0,
+    10.0
+   ],
+   "radius": 8.0,
+   "edges": [
+    21,
+    23,
+    55,
+    77
+   ],
+   "neighbours": [
+    5,
+    9,
+    10
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 251.327,
+    "centroid": [
+     38.0,
+     -14.907,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "step_id": 1783,
+   "type": "cylinder",
+   "area": 251.327,
+   "centroid": [
+    0.0,
+    -112.907,
+    5.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "side": "inside",
+   "span_deg": 180.0,
+   "axial_range": [
+    0.0,
+    10.0
+   ],
+   "radius": 8.0,
+   "edges": [
+    17,
+    19,
+    46,
+    78
+   ],
+   "neighbours": [
+    4,
+    9,
+    10
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 251.327,
+    "centroid": [
+     0.0,
+     -112.907,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 21,
+   "step_id": 1705,
+   "type": "cylinder",
+   "area": 251.327,
+   "centroid": [
+    -38.0,
+    -14.907,
+    5.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    -38.0,
+    -20.0,
+    0.0
+   ],
+   "side": "inside",
+   "span_deg": 180.0,
+   "axial_range": [
+    0.0,
+    10.0
+   ],
+   "radius": 8.0,
+   "edges": [
+    13,
+    15,
+    56,
+    79
+   ],
+   "neighbours": [
+    3,
+    9,
+    10
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 251.327,
+    "centroid": [
+     -38.0,
+     -14.907,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "step_id": 1457,
+   "type": "plane",
+   "area": 1376.26,
+   "centroid": [
+    0.0,
+    -10.0,
+    -61.9265
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "offset": -10.0,
+   "edges": [
+    6,
+    89,
+    90,
+    91,
+    92,
+    93
+   ],
+   "neighbours": [
+    1,
+    23,
+    27,
+    28,
+    37,
+    39
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 0.985
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 1376.26,
+    "centroid": [
+     0.0,
+     -10.0,
+     -61.9265
+    ]
+   }
+  },
+  {
+   "id": 23,
+   "step_id": 737,
+   "type": "cylinder",
+   "area": 188.827,
+   "centroid": [
+    0.0,
+    -5.9557,
+    -4.2678
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    2.0,
+    -11.8322
+   ],
+   "side": "inside",
+   "span_deg": 80.406,
+   "axial_range": [
+    -9.0,
+    9.0
+   ],
+   "radius": 12.0,
+   "edges": [
+    85,
+    93,
+    94,
+    95,
+    96,
+    97
+   ],
+   "neighbours": [
+    15,
+    22,
+    27,
+    28,
+    43,
+    46
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 188.827,
+    "centroid": [
+     0.0,
+     -5.9557,
+     -4.2678
+    ]
+   }
+  },
+  {
+   "id": 24,
+   "step_id": 52,
+   "type": "cylinder",
+   "area": 155.381,
+   "centroid": [
+    0.0,
+    -83.4033,
+    -2.118
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    -88.38,
+    -10.0
+   ],
+   "side": "inside",
+   "span_deg": 72.82,
+   "axial_range": [
+    -9.0,
+    9.0
+   ],
+   "radius": 10.0,
+   "edges": [
+    38,
+    45,
+    60,
+    98,
+    99,
+    100
+   ],
+   "neighbours": [
+    7,
+    8,
+    10,
+    25,
+    40,
+    53
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 155.381,
+    "centroid": [
+     0.0,
+     -83.4033,
+     -2.118
+    ]
+   }
+  },
+  {
+   "id": 25,
+   "step_id": 1433,
+   "type": "plane",
+   "area": 501.935,
+   "centroid": [
+    0.0,
+    -71.4131,
+    -31.0231
+   ],
+   "normal": [
+    0.0,
+    -0.955379,
+    -0.295381
+   ],
+   "offset": 77.3903,
+   "edges": [
+    39,
+    44,
+    99,
+    101
+   ],
+   "neighbours": [
+    7,
+    8,
+    24,
+    26
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 501.935,
+    "centroid": [
+     0.0,
+     -71.4131,
+     -31.0231
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "step_id": 1999,
+   "type": "plane",
+   "area": 944.581,
+   "centroid": [
+    0.0,
+    -64.0,
+    -74.9559
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "offset": 64.0,
+   "edges": [
+    8,
+    11,
+    40,
+    43,
+    101,
+    102,
+    103
+   ],
+   "neighbours": [
+    1,
+    2,
+    7,
+    8,
+    25,
+    38,
+    39
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 0.9877
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 944.581,
+    "centroid": [
+     0.0,
+     -64.0,
+     -74.9559
+    ]
+   }
+  },
+  {
+   "id": 27,
+   "step_id": 151,
+   "type": "plane",
+   "area": 1482.917,
+   "centroid": [
+    5.0,
+    -24.0098,
+    -30.2384
+   ],
+   "normal": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "offset": 5.0,
+   "edges": [
+    90,
+    94,
+    104,
+    105,
+    106,
+    107,
+    108
+   ],
+   "neighbours": [
+    22,
+    23,
+    37,
+    43,
+    45,
+    48,
+    50
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 0.9997
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 1482.917,
+    "centroid": [
+     5.0,
+     -24.0098,
+     -30.2384
+    ]
+   }
+  },
+  {
+   "id": 28,
+   "step_id": 35,
+   "type": "plane",
+   "area": 1482.917,
+   "centroid": [
+    -5.0,
+    -24.0098,
+    -30.2384
+   ],
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "offset": 5.0,
+   "edges": [
+    92,
+    97,
+    109,
+    110,
+    111,
+    112,
+    113
+   ],
+   "neighbours": [
+    22,
+    23,
+    37,
+    46,
+    50,
+    51,
+    52
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 1482.917,
+    "centroid": [
+     -5.0,
+     -24.0098,
+     -30.2384
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "step_id": 894,
+   "type": "plane",
+   "area": 715.418,
+   "centroid": [
+    -27.0,
+    -47.0,
+    -40.9624
+   ],
+   "normal": [
+    -0.951544,
+    0.0,
+    -0.307513
+   ],
+   "offset": 38.2882,
+   "edges": [
+    27,
+    114,
+    115,
+    116
+   ],
+   "neighbours": [
+    6,
+    30,
+    31,
+    32
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 715.418,
+    "centroid": [
+     -27.0,
+     -47.0,
+     -40.9624
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "step_id": 532,
+   "type": "plane",
+   "area": 1247.025,
+   "centroid": [
+    -19.8268,
+    -52.0,
+    -30.1719
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "offset": 52.0,
+   "edges": [
+    114,
+    117,
+    118,
+    119,
+    120
+   ],
+   "neighbours": [
+    29,
+    32,
+    41,
+    55,
+    56
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 1247.025,
+    "centroid": [
+     -19.8268,
+     -52.0,
+     -30.1719
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "step_id": 710,
+   "type": "plane",
+   "area": 1247.025,
+   "centroid": [
+    -19.8268,
+    -42.0,
+    -30.1719
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "offset": -42.0,
+   "edges": [
+    28,
+    116,
+    121,
+    122,
+    123
+   ],
+   "neighbours": [
+    6,
+    29,
+    32,
+    47,
+    51
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 1247.025,
+    "centroid": [
+     -19.8268,
+     -42.0,
+     -30.1719
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "step_id": 157,
+   "type": "cylinder",
+   "area": 154.109,
+   "centroid": [
+    -42.5763,
+    -47.0,
+    -2.0778
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -47.5154,
+    0.0,
+    -10.0
+   ],
+   "side": "inside",
+   "span_deg": 72.091,
+   "axial_range": [
+    -56.0,
+    -38.0
+   ],
+   "radius": 10.0,
+   "edges": [
+    57,
+    115,
+    120,
+    121,
+    124,
+    125
+   ],
+   "neighbours": [
+    10,
+    29,
+    30,
+    31,
+    41,
+    47
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 154.109,
+    "centroid": [
+     -42.5763,
+     -47.0,
+     -2.0778
+    ]
+   }
+  },
+  {
+   "id": 33,
+   "step_id": 1479,
+   "type": "plane",
+   "area": 715.418,
+   "centroid": [
+    27.0,
+    -47.0,
+    -40.9624
+   ],
+   "normal": [
+    0.951544,
+    0.0,
+    -0.307513
+   ],
+   "offset": 38.2882,
+   "edges": [
+    25,
+    126,
+    127,
+    128
+   ],
+   "neighbours": [
+    6,
+    34,
+    35,
+    36
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 715.418,
+    "centroid": [
+     27.0,
+     -47.0,
+     -40.9624
+    ]
+   }
+  },
+  {
+   "id": 34,
+   "step_id": 801,
+   "type": "cylinder",
+   "area": 154.108,
+   "centroid": [
+    42.5763,
+    -47.0,
+    -2.0778
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    47.5154,
+    0.0,
+    -10.0
+   ],
+   "side": "inside",
+   "span_deg": 72.091,
+   "axial_range": [
+    -56.0,
+    -38.0
+   ],
+   "radius": 10.0,
+   "edges": [
+    63,
+    128,
+    129,
+    130,
+    131,
+    132
+   ],
+   "neighbours": [
+    10,
+    33,
+    35,
+    36,
+    42,
+    54
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 154.108,
+    "centroid": [
+     42.5763,
+     -47.0,
+     -2.0778
+    ]
+   }
+  },
+  {
+   "id": 35,
+   "step_id": 166,
+   "type": "plane",
+   "area": 1247.025,
+   "centroid": [
+    19.8268,
+    -42.0,
+    -30.1719
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "offset": -42.0,
+   "edges": [
+    34,
+    127,
+    130,
+    133,
+    134
+   ],
+   "neighbours": [
+    6,
+    33,
+    34,
+    42,
+    45
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 1247.025,
+    "centroid": [
+     19.8268,
+     -42.0,
+     -30.1719
+    ]
+   }
+  },
+  {
+   "id": 36,
+   "step_id": 1111,
+   "type": "plane",
+   "area": 1247.025,
+   "centroid": [
+    19.8268,
+    -52.0,
+    -30.1719
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "offset": 52.0,
+   "edges": [
+    1,
+    126,
+    131,
+    135,
+    136
+   ],
+   "neighbours": [
+    0,
+    33,
+    34,
+    54,
+    58
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "plane",
+    "area": 1247.025,
+    "centroid": [
+     19.8268,
+     -52.0,
+     -30.1719
+    ]
+   }
+  },
+  {
+   "id": 37,
+   "step_id": 830,
+   "type": "cylinder",
+   "area": 924.452,
+   "centroid": [
+    0.0,
+    -14.0,
+    -76.7308
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "side": "outside",
+   "span_deg": 331.045,
+   "axial_range": [
+    -18.0,
+    -10.0
+   ],
+   "radius": 20.0,
+   "edges": [
+    91,
+    106,
+    109,
+    137
+   ],
+   "neighbours": [
+    22,
+    27,
+    28,
+    50
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 924.452,
+    "centroid": [
+     0.0,
+     -14.0,
+     -76.7308
+    ]
+   }
+  },
+  {
+   "id": 38,
+   "step_id": 1418,
+   "type": "cylinder",
+   "area": 462.226,
+   "centroid": [
+    13.6262,
+    -60.0,
+    -76.7308
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "side": "outside",
+   "span_deg": 165.522,
+   "axial_range": [
+    -64.0,
+    -56.0
+   ],
+   "radius": 20.0,
+   "edges": [
+    4,
+    10,
+    35,
+    103
+   ],
+   "neighbours": [
+    0,
+    2,
+    7,
+    26
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 462.226,
+    "centroid": [
+     13.6262,
+     -60.0,
+     -76.7308
+    ]
+   }
+  },
+  {
+   "id": 39,
+   "step_id": 1599,
+   "type": "cylinder",
+   "area": 1696.46,
+   "centroid": [
+    6.3662,
+    -37.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "side": "inside",
+   "span_deg": 180.0,
+   "axial_range": [
+    -64.0,
+    -10.0
+   ],
+   "radius": 10.0,
+   "edges": [
+    5,
+    7,
+    89,
+    102
+   ],
+   "neighbours": [
+    1,
+    22,
+    26
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 1696.46,
+    "centroid": [
+     6.3662,
+     -37.0,
+     -75.0
+    ]
+   }
+  },
+  {
+   "id": 40,
+   "step_id": 857,
+   "type": "cylinder",
+   "area": 175.436,
+   "centroid": [
+    -6.5568,
+    -70.0604,
+    -1.354
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -9.0,
+    0.0,
+    -4.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    -88.38,
+    -56.0
+   ],
+   "radius": 4.0,
+   "edges": [
+    41,
+    59,
+    100,
+    138
+   ],
+   "neighbours": [
+    8,
+    10,
+    24,
+    57
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 175.436,
+    "centroid": [
+     -6.5568,
+     -70.0604,
+     -1.354
+    ]
+   }
+  },
+  {
+   "id": 41,
+   "step_id": 68,
+   "type": "cylinder",
+   "area": 213.986,
+   "centroid": [
+    -26.1101,
+    -53.5382,
+    -1.3719
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    -56.0,
+    -4.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    -47.5154,
+    -9.0
+   ],
+   "radius": 4.0,
+   "edges": [
+    58,
+    119,
+    125,
+    139
+   ],
+   "neighbours": [
+    10,
+    30,
+    32,
+    57
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 213.986,
+    "centroid": [
+     -26.1101,
+     -53.5382,
+     -1.3719
+    ]
+   }
+  },
+  {
+   "id": 42,
+   "step_id": 1320,
+   "type": "cylinder",
+   "area": 213.986,
+   "centroid": [
+    26.1101,
+    -40.4618,
+    -1.3719
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    -38.0,
+    -4.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    9.0,
+    47.5154
+   ],
+   "radius": 4.0,
+   "edges": [
+    64,
+    129,
+    134,
+    140
+   ],
+   "neighbours": [
+    10,
+    34,
+    35,
+    44
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 213.986,
+    "centroid": [
+     26.1101,
+     -40.4618,
+     -1.3719
+    ]
+   }
+  },
+  {
+   "id": 43,
+   "step_id": 206,
+   "type": "cylinder",
+   "area": 217.108,
+   "centroid": [
+    6.5325,
+    -20.6493,
+    -1.3749
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    9.0,
+    0.0,
+    -4.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    -38.0,
+    0.0001
+   ],
+   "radius": 4.0,
+   "edges": [
+    65,
+    95,
+    107,
+    141
+   ],
+   "neighbours": [
+    10,
+    23,
+    27,
+    44
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 217.108,
+    "centroid": [
+     6.5325,
+     -20.6493,
+     -1.3749
+    ]
+   }
+  },
+  {
+   "id": 44,
+   "step_id": 1908,
+   "type": "sphere",
+   "area": 25.133,
+   "centroid": [
+    7.0,
+    -40.0,
+    -2.0
+   ],
+   "center": [
+    9.0,
+    -38.0,
+    -4.0
+   ],
+   "radius": 4.0,
+   "side": "inside",
+   "edges": [
+    140,
+    141,
+    142,
+    143
+   ],
+   "neighbours": [
+    42,
+    43,
+    45
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 0.7603
+   },
+   "fingerprint": {
+    "type": "sphere",
+    "area": 25.133,
+    "centroid": [
+     7.0,
+     -40.0,
+     -2.0
+    ]
+   }
+  },
+  {
+   "id": 45,
+   "step_id": 1525,
+   "type": "cylinder",
+   "area": 350.276,
+   "centroid": [
+    6.4808,
+    -40.5752,
+    -31.8894
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    9.0,
+    -38.0,
+    0.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    -61.7712,
+    -4.0
+   ],
+   "radius": 4.0,
+   "edges": [
+    33,
+    108,
+    133,
+    142,
+    144
+   ],
+   "neighbours": [
+    6,
+    27,
+    35,
+    44,
+    48
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 350.276,
+    "centroid": [
+     6.4808,
+     -40.5752,
+     -31.8894
+    ]
+   }
+  },
+  {
+   "id": 46,
+   "step_id": 1147,
+   "type": "cylinder",
+   "area": 217.108,
+   "centroid": [
+    -6.5324,
+    -20.6492,
+    -1.3749
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -9.0,
+    0.0,
+    -4.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    -38.0,
+    0.0
+   ],
+   "radius": 4.0,
+   "edges": [
+    75,
+    96,
+    113,
+    145
+   ],
+   "neighbours": [
+    10,
+    23,
+    28,
+    49
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 217.108,
+    "centroid": [
+     -6.5324,
+     -20.6492,
+     -1.3749
+    ]
+   }
+  },
+  {
+   "id": 47,
+   "step_id": 1338,
+   "type": "cylinder",
+   "area": 213.986,
+   "centroid": [
+    -26.1102,
+    -40.4618,
+    -1.3719
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    -38.0,
+    -4.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    -47.5154,
+    -9.0
+   ],
+   "radius": 4.0,
+   "edges": [
+    76,
+    122,
+    124,
+    146
+   ],
+   "neighbours": [
+    10,
+    31,
+    32,
+    49
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 0.9976
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 213.986,
+    "centroid": [
+     -26.1102,
+     -40.4618,
+     -1.3719
+    ]
+   }
+  },
+  {
+   "id": 48,
+   "step_id": 1542,
+   "type": "cylinder",
+   "area": 88.953,
+   "centroid": [
+    5.7612,
+    -29.9186,
+    -59.1306
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    9.0,
+    0.0,
+    -57.1394
+   ],
+   "side": "inside",
+   "span_deg": 63.256,
+   "axial_range": [
+    -41.5721,
+    -18.2731
+   ],
+   "radius": 4.0,
+   "edges": [
+    32,
+    104,
+    144,
+    147
+   ],
+   "neighbours": [
+    6,
+    27,
+    45,
+    50
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 88.953,
+    "centroid": [
+     5.7612,
+     -29.9186,
+     -59.1306
+    ]
+   }
+  },
+  {
+   "id": 49,
+   "step_id": 1683,
+   "type": "sphere",
+   "area": 25.133,
+   "centroid": [
+    -7.0,
+    -40.0,
+    -2.0
+   ],
+   "center": [
+    -9.0,
+    -38.0,
+    -4.0
+   ],
+   "radius": 4.0,
+   "side": "inside",
+   "edges": [
+    145,
+    146,
+    148,
+    149
+   ],
+   "neighbours": [
+    46,
+    47,
+    51
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "sphere",
+    "area": 25.133,
+    "centroid": [
+     -7.0,
+     -40.0,
+     -2.0
+    ]
+   }
+  },
+  {
+   "id": 50,
+   "step_id": 1483,
+   "type": "torus",
+   "area": 617.314,
+   "centroid": [
+    0.0,
+    -19.3465,
+    -76.9737
+   ],
+   "center": [
+    0.0,
+    -22.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "major_radius": 20.0,
+   "minor_radius": 4.0,
+   "side": "inside",
+   "edges": [
+    31,
+    105,
+    110,
+    137,
+    147,
+    150
+   ],
+   "neighbours": [
+    6,
+    27,
+    28,
+    37,
+    48,
+    52
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 0.9999
+   },
+   "fingerprint": {
+    "type": "torus",
+    "area": 617.314,
+    "centroid": [
+     0.0,
+     -19.3465,
+     -76.9737
+    ]
+   }
+  },
+  {
+   "id": 51,
+   "step_id": 363,
+   "type": "cylinder",
+   "area": 350.276,
+   "centroid": [
+    -6.4808,
+    -40.5752,
+    -31.8894
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    -9.0,
+    -38.0,
+    0.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    -61.7712,
+    -4.0
+   ],
+   "radius": 4.0,
+   "edges": [
+    29,
+    112,
+    123,
+    149,
+    151
+   ],
+   "neighbours": [
+    6,
+    28,
+    31,
+    49,
+    52
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 0.9999
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 350.276,
+    "centroid": [
+     -6.4808,
+     -40.5752,
+     -31.8894
+    ]
+   }
+  },
+  {
+   "id": 52,
+   "step_id": 1451,
+   "type": "cylinder",
+   "area": 88.953,
+   "centroid": [
+    -5.7612,
+    -29.9186,
+    -59.1306
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -9.0,
+    0.0,
+    -57.1394
+   ],
+   "side": "inside",
+   "span_deg": 63.256,
+   "axial_range": [
+    -41.5721,
+    -18.2731
+   ],
+   "radius": 4.0,
+   "edges": [
+    30,
+    111,
+    150,
+    151
+   ],
+   "neighbours": [
+    6,
+    28,
+    50,
+    51
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 88.953,
+    "centroid": [
+     -5.7612,
+     -29.9186,
+     -59.1306
+    ]
+   }
+  },
+  {
+   "id": 53,
+   "step_id": 742,
+   "type": "cylinder",
+   "area": 175.436,
+   "centroid": [
+    6.5568,
+    -70.0604,
+    -1.354
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    9.0,
+    0.0,
+    -4.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    -88.38,
+    -56.0
+   ],
+   "radius": 4.0,
+   "edges": [
+    37,
+    61,
+    98,
+    152
+   ],
+   "neighbours": [
+    7,
+    10,
+    24,
+    59
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 175.436,
+    "centroid": [
+     6.5568,
+     -70.0604,
+     -1.354
+    ]
+   }
+  },
+  {
+   "id": 54,
+   "step_id": 1869,
+   "type": "cylinder",
+   "area": 213.986,
+   "centroid": [
+    26.1102,
+    -53.5382,
+    -1.3719
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    -56.0,
+    -4.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    9.0,
+    47.5154
+   ],
+   "radius": 4.0,
+   "edges": [
+    62,
+    132,
+    135,
+    153
+   ],
+   "neighbours": [
+    10,
+    34,
+    36,
+    59
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 213.986,
+    "centroid": [
+     26.1102,
+     -53.5382,
+     -1.3719
+    ]
+   }
+  },
+  {
+   "id": 55,
+   "step_id": 1888,
+   "type": "torus",
+   "area": 308.745,
+   "centroid": [
+    -12.1261,
+    -54.6559,
+    -76.9667
+   ],
+   "center": [
+    0.0,
+    -52.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "major_radius": 20.0,
+   "minor_radius": 4.0,
+   "side": "inside",
+   "edges": [
+    3,
+    9,
+    26,
+    117,
+    154
+   ],
+   "neighbours": [
+    0,
+    2,
+    6,
+    30,
+    56
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "torus",
+    "area": 308.745,
+    "centroid": [
+     -12.1261,
+     -54.6559,
+     -76.9667
+    ]
+   }
+  },
+  {
+   "id": 56,
+   "step_id": 581,
+   "type": "cylinder",
+   "area": 350.692,
+   "centroid": [
+    -6.4797,
+    -53.425,
+    -31.9225
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    -9.0,
+    -56.0,
+    0.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    -61.7712,
+    -4.0
+   ],
+   "radius": 4.0,
+   "edges": [
+    42,
+    118,
+    154,
+    155
+   ],
+   "neighbours": [
+    8,
+    30,
+    55,
+    57
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 350.692,
+    "centroid": [
+     -6.4797,
+     -53.425,
+     -31.9225
+    ]
+   }
+  },
+  {
+   "id": 57,
+   "step_id": 1499,
+   "type": "sphere",
+   "area": 25.133,
+   "centroid": [
+    -7.0,
+    -54.0,
+    -2.0
+   ],
+   "center": [
+    -9.0,
+    -56.0,
+    -4.0
+   ],
+   "radius": 4.0,
+   "side": "inside",
+   "edges": [
+    138,
+    139,
+    155,
+    156
+   ],
+   "neighbours": [
+    40,
+    41,
+    56
+   ],
+   "gnn": {
+    "class": "Circular blind step",
+    "confidence": 0.9995
+   },
+   "fingerprint": {
+    "type": "sphere",
+    "area": 25.133,
+    "centroid": [
+     -7.0,
+     -54.0,
+     -2.0
+    ]
+   }
+  },
+  {
+   "id": 58,
+   "step_id": 1069,
+   "type": "cylinder",
+   "area": 350.692,
+   "centroid": [
+    6.4797,
+    -53.425,
+    -31.9226
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    9.0,
+    -56.0,
+    0.0
+   ],
+   "side": "inside",
+   "span_deg": 90.0,
+   "axial_range": [
+    -61.7712,
+    -4.0
+   ],
+   "radius": 4.0,
+   "edges": [
+    0,
+    36,
+    136,
+    157
+   ],
+   "neighbours": [
+    0,
+    7,
+    36,
+    59
+   ],
+   "gnn": {
+    "class": "Through hole",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "cylinder",
+    "area": 350.692,
+    "centroid": [
+     6.4797,
+     -53.425,
+     -31.9226
+    ]
+   }
+  },
+  {
+   "id": 59,
+   "step_id": 1815,
+   "type": "sphere",
+   "area": 25.133,
+   "centroid": [
+    7.0,
+    -54.0,
+    -2.0
+   ],
+   "center": [
+    9.0,
+    -56.0,
+    -4.0
+   ],
+   "radius": 4.0,
+   "side": "inside",
+   "edges": [
+    152,
+    153,
+    157,
+    158
+   ],
+   "neighbours": [
+    53,
+    54,
+    58
+   ],
+   "gnn": {
+    "class": "Stock",
+    "confidence": 1.0
+   },
+   "fingerprint": {
+    "type": "sphere",
+    "area": 25.133,
+    "centroid": [
+     7.0,
+     -54.0,
+     -2.0
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": 0,
+   "step_id": 596,
+   "type": "bspline",
+   "length": 9.3092,
+   "start": [
+    9.0,
+    -52.0,
+    -61.7712
+   ],
+   "end": [
+    5.0,
+    -56.0,
+    -55.6351
+   ],
+   "faces": [
+    0,
+    58
+   ],
+   "convexity": "concave",
+   "angle_deg": 89.684
+  },
+  {
+   "id": 1,
+   "step_id": 1099,
+   "type": "circle",
+   "length": 15.5742,
+   "start": [
+    9.0,
+    -52.0,
+    -61.7712
+   ],
+   "end": [
+    16.0,
+    -52.0,
+    -75.0
+   ],
+   "center": [
+    0.0,
+    -52.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 16.0,
+   "arc_deg": 55.771,
+   "faces": [
+    0,
+    36
+   ],
+   "convexity": "concave",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 2,
+   "step_id": 1589,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    16.0,
+    -52.0,
+    -75.0
+   ],
+   "end": [
+    0.0,
+    -52.0,
+    -91.0
+   ],
+   "center": [
+    0.0,
+    -52.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 16.0,
+   "arc_deg": 90.0,
+   "faces": [
+    0,
+    6
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 3,
+   "step_id": 1719,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    0.0,
+    -56.0,
+    -95.0
+   ],
+   "end": [
+    0.0,
+    -52.0,
+    -91.0
+   ],
+   "center": [
+    0.0,
+    -52.0,
+    -95.0
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    0,
+    55
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 4,
+   "step_id": 424,
+   "type": "circle",
+   "length": 57.7782,
+   "start": [
+    0.0,
+    -56.0,
+    -95.0
+   ],
+   "end": [
+    5.0,
+    -56.0,
+    -55.6351
+   ],
+   "center": [
+    0.0,
+    -56.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 20.0,
+   "arc_deg": 165.522,
+   "faces": [
+    0,
+    38
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 5,
+   "step_id": 380,
+   "type": "line",
+   "length": 54.0,
+   "start": [
+    0.0,
+    -64.0,
+    -65.0
+   ],
+   "end": [
+    0.0,
+    -10.0,
+    -65.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    1,
+    39
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 6,
+   "step_id": 577,
+   "type": "circle",
+   "length": 31.4159,
+   "start": [
+    0.0,
+    -10.0,
+    -85.0
+   ],
+   "end": [
+    0.0,
+    -10.0,
+    -65.0
+   ],
+   "center": [
+    0.0,
+    -10.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 10.0,
+   "arc_deg": 180.0,
+   "faces": [
+    1,
+    22
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 7,
+   "step_id": 1349,
+   "type": "line",
+   "length": 54.0,
+   "start": [
+    0.0,
+    -64.0,
+    -85.0
+   ],
+   "end": [
+    0.0,
+    -10.0,
+    -85.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    1,
+    39
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 8,
+   "step_id": 1014,
+   "type": "circle",
+   "length": 31.4159,
+   "start": [
+    0.0,
+    -64.0,
+    -85.0
+   ],
+   "end": [
+    0.0,
+    -64.0,
+    -65.0
+   ],
+   "center": [
+    0.0,
+    -64.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 10.0,
+   "arc_deg": 180.0,
+   "faces": [
+    1,
+    26
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 9,
+   "step_id": 1755,
+   "type": "circle",
+   "length": 57.7782,
+   "start": [
+    -5.0,
+    -56.0,
+    -55.6351
+   ],
+   "end": [
+    0.0,
+    -56.0,
+    -95.0
+   ],
+   "center": [
+    0.0,
+    -56.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 20.0,
+   "arc_deg": 165.522,
+   "faces": [
+    2,
+    55
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 10,
+   "step_id": 890,
+   "type": "line",
+   "length": 8.0,
+   "start": [
+    0.0,
+    -56.0,
+    -95.0
+   ],
+   "end": [
+    0.0,
+    -64.0,
+    -95.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    2,
+    38
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 11,
+   "step_id": 1659,
+   "type": "circle",
+   "length": 57.7782,
+   "start": [
+    -5.0,
+    -64.0,
+    -55.6351
+   ],
+   "end": [
+    0.0,
+    -64.0,
+    -95.0
+   ],
+   "center": [
+    0.0,
+    -64.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 20.0,
+   "arc_deg": 165.522,
+   "faces": [
+    2,
+    26
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 12,
+   "step_id": 322,
+   "type": "line",
+   "length": 8.0,
+   "start": [
+    -5.0,
+    -56.0,
+    -55.6351
+   ],
+   "end": [
+    -5.0,
+    -64.0,
+    -55.6351
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    2,
+    8
+   ],
+   "convexity": "concave",
+   "angle_deg": 75.522
+  },
+  {
+   "id": 13,
+   "step_id": 1049,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    -46.0,
+    -20.0,
+    10.0
+   ],
+   "end": [
+    -46.0,
+    -20.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    3,
+    21
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 14,
+   "step_id": 995,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    -46.0,
+    -20.0,
+    0.0
+   ],
+   "end": [
+    -30.0,
+    -20.0,
+    0.0
+   ],
+   "center": [
+    -38.0,
+    -20.0,
+    0.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    3,
+    10
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 15,
+   "step_id": 1165,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    -30.0,
+    -20.0,
+    10.0
+   ],
+   "end": [
+    -30.0,
+    -20.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    3,
+    21
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 16,
+   "step_id": 1491,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    -46.0,
+    -20.0,
+    10.0
+   ],
+   "end": [
+    -30.0,
+    -20.0,
+    10.0
+   ],
+   "center": [
+    -38.0,
+    -20.0,
+    10.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    3,
+    9
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 17,
+   "step_id": 1852,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    -8.0,
+    -118.0,
+    10.0
+   ],
+   "end": [
+    -8.0,
+    -118.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    4,
+    20
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 18,
+   "step_id": 1042,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    -8.0,
+    -118.0,
+    0.0
+   ],
+   "end": [
+    8.0,
+    -118.0,
+    0.0
+   ],
+   "center": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    4,
+    10
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 19,
+   "step_id": 254,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    8.0,
+    -118.0,
+    10.0
+   ],
+   "end": [
+    8.0,
+    -118.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    4,
+    20
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 20,
+   "step_id": 110,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    -8.0,
+    -118.0,
+    10.0
+   ],
+   "end": [
+    8.0,
+    -118.0,
+    10.0
+   ],
+   "center": [
+    0.0,
+    -118.0,
+    10.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    4,
+    9
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 21,
+   "step_id": 458,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    30.0,
+    -20.0,
+    10.0
+   ],
+   "end": [
+    30.0,
+    -20.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    5,
+    19
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 22,
+   "step_id": 205,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    30.0,
+    -20.0,
+    0.0
+   ],
+   "end": [
+    46.0,
+    -20.0,
+    0.0
+   ],
+   "center": [
+    38.0,
+    -20.0,
+    0.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    5,
+    10
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 23,
+   "step_id": 1393,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    46.0,
+    -20.0,
+    10.0
+   ],
+   "end": [
+    46.0,
+    -20.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    5,
+    19
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 24,
+   "step_id": 1674,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    30.0,
+    -20.0,
+    10.0
+   ],
+   "end": [
+    46.0,
+    -20.0,
+    10.0
+   ],
+   "center": [
+    38.0,
+    -20.0,
+    10.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    5,
+    9
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 25,
+   "step_id": 1983,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    16.0,
+    -42.0,
+    -75.0
+   ],
+   "end": [
+    16.0,
+    -52.0,
+    -75.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    6,
+    33
+   ],
+   "convexity": "concave",
+   "angle_deg": 17.909
+  },
+  {
+   "id": 26,
+   "step_id": 1083,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    0.0,
+    -52.0,
+    -91.0
+   ],
+   "end": [
+    -16.0,
+    -52.0,
+    -75.0
+   ],
+   "center": [
+    0.0,
+    -52.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 16.0,
+   "arc_deg": 90.0,
+   "faces": [
+    6,
+    55
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 27,
+   "step_id": 32,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    -16.0,
+    -42.0,
+    -75.0
+   ],
+   "end": [
+    -16.0,
+    -52.0,
+    -75.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    6,
+    29
+   ],
+   "convexity": "concave",
+   "angle_deg": 17.909
+  },
+  {
+   "id": 28,
+   "step_id": 421,
+   "type": "circle",
+   "length": 15.5742,
+   "start": [
+    -16.0,
+    -42.0,
+    -75.0
+   ],
+   "end": [
+    -9.0,
+    -42.0,
+    -61.7712
+   ],
+   "center": [
+    0.0,
+    -42.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 16.0,
+   "arc_deg": 55.771,
+   "faces": [
+    6,
+    31
+   ],
+   "convexity": "concave",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 29,
+   "step_id": 1804,
+   "type": "bspline",
+   "length": 2.1496,
+   "start": [
+    -9.0,
+    -42.0,
+    -61.7712
+   ],
+   "end": [
+    -7.2,
+    -41.5721,
+    -60.7115
+   ],
+   "faces": [
+    6,
+    51
+   ],
+   "convexity": "concave",
+   "angle_deg": 83.462
+  },
+  {
+   "id": 30,
+   "step_id": 574,
+   "type": "line",
+   "length": 19.5721,
+   "start": [
+    -7.2,
+    -41.5721,
+    -60.7115
+   ],
+   "end": [
+    -7.2,
+    -22.0,
+    -60.7115
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    6,
+    52
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 31,
+   "step_id": 1675,
+   "type": "circle",
+   "length": 85.5945,
+   "start": [
+    -7.2,
+    -22.0,
+    -60.7115
+   ],
+   "end": [
+    7.2,
+    -22.0,
+    -60.7115
+   ],
+   "center": [
+    0.0,
+    -22.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 16.0,
+   "arc_deg": 306.513,
+   "faces": [
+    6,
+    50
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 32,
+   "step_id": 330,
+   "type": "line",
+   "length": 19.5721,
+   "start": [
+    7.2,
+    -22.0,
+    -60.7115
+   ],
+   "end": [
+    7.2,
+    -41.5721,
+    -60.7115
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    6,
+    48
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 33,
+   "step_id": 188,
+   "type": "bspline",
+   "length": 2.1496,
+   "start": [
+    7.2,
+    -41.5721,
+    -60.7115
+   ],
+   "end": [
+    9.0,
+    -42.0,
+    -61.7712
+   ],
+   "faces": [
+    6,
+    45
+   ],
+   "convexity": "concave",
+   "angle_deg": 83.426
+  },
+  {
+   "id": 34,
+   "step_id": 523,
+   "type": "circle",
+   "length": 15.5742,
+   "start": [
+    9.0,
+    -42.0,
+    -61.7712
+   ],
+   "end": [
+    16.0,
+    -42.0,
+    -75.0
+   ],
+   "center": [
+    0.0,
+    -42.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 16.0,
+   "arc_deg": 55.771,
+   "faces": [
+    6,
+    35
+   ],
+   "convexity": "concave",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 35,
+   "step_id": 16,
+   "type": "line",
+   "length": 8.0,
+   "start": [
+    5.0,
+    -56.0,
+    -55.6351
+   ],
+   "end": [
+    5.0,
+    -64.0,
+    -55.6351
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    7,
+    38
+   ],
+   "convexity": "concave",
+   "angle_deg": 75.522
+  },
+  {
+   "id": 36,
+   "step_id": 517,
+   "type": "line",
+   "length": 51.6351,
+   "start": [
+    5.0,
+    -56.0,
+    -55.6351
+   ],
+   "end": [
+    5.0,
+    -56.0,
+    -4.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    7,
+    58
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 37,
+   "step_id": 1547,
+   "type": "line",
+   "length": 24.38,
+   "start": [
+    5.0,
+    -56.0,
+    -4.0
+   ],
+   "end": [
+    5.0,
+    -80.38,
+    -4.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    7,
+    53
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 38,
+   "step_id": 770,
+   "type": "circle",
+   "length": 3.4365,
+   "start": [
+    5.0,
+    -80.38,
+    -4.0
+   ],
+   "end": [
+    5.0,
+    -78.8262,
+    -7.0462
+   ],
+   "center": [
+    5.0,
+    -88.38,
+    -10.0
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius": 10.0,
+   "arc_deg": 19.69,
+   "faces": [
+    7,
+    24
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 39,
+   "step_id": 391,
+   "type": "line",
+   "length": 50.1935,
+   "start": [
+    5.0,
+    -78.8262,
+    -7.0462
+   ],
+   "end": [
+    5.0,
+    -64.0,
+    -55.0
+   ],
+   "direction": [
+    0.0,
+    0.295381,
+    -0.955379
+   ],
+   "faces": [
+    7,
+    25
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 40,
+   "step_id": 1317,
+   "type": "line",
+   "length": 0.6351,
+   "start": [
+    5.0,
+    -64.0,
+    -55.0
+   ],
+   "end": [
+    5.0,
+    -64.0,
+    -55.6351
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    7,
+    26
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 41,
+   "step_id": 1183,
+   "type": "line",
+   "length": 24.38,
+   "start": [
+    -5.0,
+    -80.38,
+    -4.0
+   ],
+   "end": [
+    -5.0,
+    -56.0,
+    -4.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    8,
+    40
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 42,
+   "step_id": 1590,
+   "type": "line",
+   "length": 51.6351,
+   "start": [
+    -5.0,
+    -56.0,
+    -4.0
+   ],
+   "end": [
+    -5.0,
+    -56.0,
+    -55.6351
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    8,
+    56
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 43,
+   "step_id": 2014,
+   "type": "line",
+   "length": 0.6351,
+   "start": [
+    -5.0,
+    -64.0,
+    -55.0
+   ],
+   "end": [
+    -5.0,
+    -64.0,
+    -55.6351
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    8,
+    26
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 44,
+   "step_id": 342,
+   "type": "line",
+   "length": 50.1935,
+   "start": [
+    -5.0,
+    -78.8262,
+    -7.0462
+   ],
+   "end": [
+    -5.0,
+    -64.0,
+    -55.0
+   ],
+   "direction": [
+    0.0,
+    0.295381,
+    -0.955379
+   ],
+   "faces": [
+    8,
+    25
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 45,
+   "step_id": 368,
+   "type": "circle",
+   "length": 3.4365,
+   "start": [
+    -5.0,
+    -80.38,
+    -4.0
+   ],
+   "end": [
+    -5.0,
+    -78.8262,
+    -7.0462
+   ],
+   "center": [
+    -5.0,
+    -88.38,
+    -10.0
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius": 10.0,
+   "arc_deg": 19.69,
+   "faces": [
+    8,
+    24
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 46,
+   "step_id": 1737,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    8.0,
+    -118.0,
+    10.0
+   ],
+   "end": [
+    -8.0,
+    -118.0,
+    10.0
+   ],
+   "center": [
+    0.0,
+    -118.0,
+    10.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    9,
+    20
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 47,
+   "step_id": 58,
+   "type": "circle",
+   "length": 71.8963,
+   "start": [
+    -27.9423,
+    -128.919,
+    10.0
+   ],
+   "end": [
+    27.9423,
+    -128.919,
+    10.0
+   ],
+   "center": [
+    0.0,
+    -118.0,
+    10.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 30.0,
+   "arc_deg": 137.312,
+   "faces": [
+    9,
+    11
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 48,
+   "step_id": 669,
+   "type": "line",
+   "length": 82.5833,
+   "start": [
+    27.9423,
+    -128.919,
+    10.0
+   ],
+   "end": [
+    58.0,
+    -52.0,
+    10.0
+   ],
+   "direction": [
+    0.363968,
+    0.931412,
+    0.0
+   ],
+   "faces": [
+    9,
+    12
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 49,
+   "step_id": 210,
+   "type": "line",
+   "length": 39.0,
+   "start": [
+    58.0,
+    -52.0,
+    10.0
+   ],
+   "end": [
+    58.0,
+    -13.0,
+    10.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    9,
+    13
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 50,
+   "step_id": 1167,
+   "type": "circle",
+   "length": 20.4204,
+   "start": [
+    58.0,
+    -13.0,
+    10.0
+   ],
+   "end": [
+    45.0,
+    0.0,
+    10.0
+   ],
+   "center": [
+    45.0,
+    -13.0,
+    10.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 13.0,
+   "arc_deg": 90.0,
+   "faces": [
+    9,
+    14
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 51,
+   "step_id": 619,
+   "type": "line",
+   "length": 90.0,
+   "start": [
+    45.0,
+    0.0,
+    10.0
+   ],
+   "end": [
+    -45.0,
+    0.0,
+    10.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    9,
+    15
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 52,
+   "step_id": 70,
+   "type": "circle",
+   "length": 20.4204,
+   "start": [
+    -45.0,
+    0.0,
+    10.0
+   ],
+   "end": [
+    -58.0,
+    -13.0,
+    10.0
+   ],
+   "center": [
+    -45.0,
+    -13.0,
+    10.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 13.0,
+   "arc_deg": 90.0,
+   "faces": [
+    9,
+    16
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 53,
+   "step_id": 441,
+   "type": "line",
+   "length": 39.0,
+   "start": [
+    -58.0,
+    -13.0,
+    10.0
+   ],
+   "end": [
+    -58.0,
+    -52.0,
+    10.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    9,
+    17
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 54,
+   "step_id": 1968,
+   "type": "line",
+   "length": 82.5833,
+   "start": [
+    -58.0,
+    -52.0,
+    10.0
+   ],
+   "end": [
+    -27.9423,
+    -128.919,
+    10.0
+   ],
+   "direction": [
+    0.363968,
+    -0.931412,
+    0.0
+   ],
+   "faces": [
+    9,
+    18
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 55,
+   "step_id": 945,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    46.0,
+    -20.0,
+    10.0
+   ],
+   "end": [
+    30.0,
+    -20.0,
+    10.0
+   ],
+   "center": [
+    38.0,
+    -20.0,
+    10.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    9,
+    19
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 56,
+   "step_id": 1687,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    -30.0,
+    -20.0,
+    10.0
+   ],
+   "end": [
+    -46.0,
+    -20.0,
+    10.0
+   ],
+   "center": [
+    -38.0,
+    -20.0,
+    10.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    9,
+    21
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 57,
+   "step_id": 493,
+   "type": "line",
+   "length": 18.0,
+   "start": [
+    -47.5154,
+    -38.0,
+    0.0
+   ],
+   "end": [
+    -47.5154,
+    -56.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    32
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 58,
+   "step_id": 5,
+   "type": "line",
+   "length": 38.5154,
+   "start": [
+    -47.5154,
+    -56.0,
+    0.0
+   ],
+   "end": [
+    -9.0,
+    -56.0,
+    0.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    41
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 59,
+   "step_id": 1513,
+   "type": "line",
+   "length": 32.38,
+   "start": [
+    -9.0,
+    -56.0,
+    0.0
+   ],
+   "end": [
+    -9.0,
+    -88.38,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    40
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 60,
+   "step_id": 433,
+   "type": "line",
+   "length": 18.0,
+   "start": [
+    9.0,
+    -88.38,
+    0.0
+   ],
+   "end": [
+    -9.0,
+    -88.38,
+    0.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    24
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 61,
+   "step_id": 543,
+   "type": "line",
+   "length": 32.38,
+   "start": [
+    9.0,
+    -88.38,
+    0.0
+   ],
+   "end": [
+    9.0,
+    -56.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    53
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 62,
+   "step_id": 1902,
+   "type": "line",
+   "length": 38.5154,
+   "start": [
+    9.0,
+    -56.0,
+    0.0
+   ],
+   "end": [
+    47.5154,
+    -56.0,
+    0.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    54
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 63,
+   "step_id": 869,
+   "type": "line",
+   "length": 18.0,
+   "start": [
+    47.5154,
+    -38.0,
+    0.0
+   ],
+   "end": [
+    47.5154,
+    -56.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    34
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 64,
+   "step_id": 1383,
+   "type": "line",
+   "length": 38.5154,
+   "start": [
+    47.5154,
+    -38.0,
+    0.0
+   ],
+   "end": [
+    9.0,
+    -38.0,
+    0.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    42
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 65,
+   "step_id": 1778,
+   "type": "line",
+   "length": 38.0,
+   "start": [
+    9.0,
+    -38.0,
+    0.0
+   ],
+   "end": [
+    9.0,
+    0.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    43
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 66,
+   "step_id": 561,
+   "type": "line",
+   "length": 36.0,
+   "start": [
+    45.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    9.0,
+    0.0,
+    0.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    15
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 67,
+   "step_id": 1833,
+   "type": "circle",
+   "length": 20.4204,
+   "start": [
+    58.0,
+    -13.0,
+    0.0
+   ],
+   "end": [
+    45.0,
+    0.0,
+    0.0
+   ],
+   "center": [
+    45.0,
+    -13.0,
+    0.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 13.0,
+   "arc_deg": 90.0,
+   "faces": [
+    10,
+    14
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 68,
+   "step_id": 1226,
+   "type": "line",
+   "length": 39.0,
+   "start": [
+    58.0,
+    -52.0,
+    0.0
+   ],
+   "end": [
+    58.0,
+    -13.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    13
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 69,
+   "step_id": 1412,
+   "type": "line",
+   "length": 82.5833,
+   "start": [
+    27.9423,
+    -128.919,
+    0.0
+   ],
+   "end": [
+    58.0,
+    -52.0,
+    0.0
+   ],
+   "direction": [
+    0.363968,
+    0.931412,
+    0.0
+   ],
+   "faces": [
+    10,
+    12
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 70,
+   "step_id": 633,
+   "type": "circle",
+   "length": 71.8963,
+   "start": [
+    -27.9423,
+    -128.919,
+    0.0
+   ],
+   "end": [
+    27.9423,
+    -128.919,
+    0.0
+   ],
+   "center": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 30.0,
+   "arc_deg": 137.312,
+   "faces": [
+    10,
+    11
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 71,
+   "step_id": 1571,
+   "type": "line",
+   "length": 82.5833,
+   "start": [
+    -58.0,
+    -52.0,
+    0.0
+   ],
+   "end": [
+    -27.9423,
+    -128.919,
+    0.0
+   ],
+   "direction": [
+    0.363968,
+    -0.931412,
+    0.0
+   ],
+   "faces": [
+    10,
+    18
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 72,
+   "step_id": 786,
+   "type": "line",
+   "length": 39.0,
+   "start": [
+    -58.0,
+    -13.0,
+    0.0
+   ],
+   "end": [
+    -58.0,
+    -52.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    17
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 73,
+   "step_id": 1026,
+   "type": "circle",
+   "length": 20.4204,
+   "start": [
+    -45.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    -58.0,
+    -13.0,
+    0.0
+   ],
+   "center": [
+    -45.0,
+    -13.0,
+    0.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 13.0,
+   "arc_deg": 90.0,
+   "faces": [
+    10,
+    16
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 74,
+   "step_id": 1938,
+   "type": "line",
+   "length": 36.0,
+   "start": [
+    -9.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    -45.0,
+    0.0,
+    0.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    15
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 75,
+   "step_id": 2031,
+   "type": "line",
+   "length": 38.0,
+   "start": [
+    -9.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    -9.0,
+    -38.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    46
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 76,
+   "step_id": 84,
+   "type": "line",
+   "length": 38.5154,
+   "start": [
+    -9.0,
+    -38.0,
+    0.0
+   ],
+   "end": [
+    -47.5154,
+    -38.0,
+    0.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    10,
+    47
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 77,
+   "step_id": 223,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    46.0,
+    -20.0,
+    0.0
+   ],
+   "end": [
+    30.0,
+    -20.0,
+    0.0
+   ],
+   "center": [
+    38.0,
+    -20.0,
+    0.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    10,
+    19
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 78,
+   "step_id": 560,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    8.0,
+    -118.0,
+    0.0
+   ],
+   "end": [
+    -8.0,
+    -118.0,
+    0.0
+   ],
+   "center": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    10,
+    20
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 79,
+   "step_id": 147,
+   "type": "circle",
+   "length": 25.1327,
+   "start": [
+    -30.0,
+    -20.0,
+    0.0
+   ],
+   "end": [
+    -46.0,
+    -20.0,
+    0.0
+   ],
+   "center": [
+    -38.0,
+    -20.0,
+    0.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 8.0,
+   "arc_deg": 180.0,
+   "faces": [
+    10,
+    21
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 80,
+   "step_id": 483,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    27.9423,
+    -128.919,
+    10.0
+   ],
+   "end": [
+    27.9423,
+    -128.919,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    11,
+    12
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 81,
+   "step_id": 788,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    -27.9423,
+    -128.919,
+    10.0
+   ],
+   "end": [
+    -27.9423,
+    -128.919,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    11,
+    18
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 82,
+   "step_id": 1844,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    58.0,
+    -52.0,
+    10.0
+   ],
+   "end": [
+    58.0,
+    -52.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    12,
+    13
+   ],
+   "convexity": "convex",
+   "angle_deg": 21.344
+  },
+  {
+   "id": 83,
+   "step_id": 1679,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    58.0,
+    -13.0,
+    10.0
+   ],
+   "end": [
+    58.0,
+    -13.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    13,
+    14
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 84,
+   "step_id": 1119,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    45.0,
+    0.0,
+    10.0
+   ],
+   "end": [
+    45.0,
+    0.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    14,
+    15
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 85,
+   "step_id": 1657,
+   "type": "line",
+   "length": 18.0,
+   "start": [
+    9.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    -9.0,
+    0.0,
+    0.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    15,
+    23
+   ],
+   "convexity": "convex",
+   "angle_deg": 80.406
+  },
+  {
+   "id": 86,
+   "step_id": 726,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    -45.0,
+    0.0,
+    10.0
+   ],
+   "end": [
+    -45.0,
+    0.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    15,
+    16
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 87,
+   "step_id": 649,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    -58.0,
+    -13.0,
+    10.0
+   ],
+   "end": [
+    -58.0,
+    -13.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    16,
+    17
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 88,
+   "step_id": 753,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    -58.0,
+    -52.0,
+    10.0
+   ],
+   "end": [
+    -58.0,
+    -52.0,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    17,
+    18
+   ],
+   "convexity": "convex",
+   "angle_deg": 21.344
+  },
+  {
+   "id": 89,
+   "step_id": 966,
+   "type": "circle",
+   "length": 31.4159,
+   "start": [
+    0.0,
+    -10.0,
+    -65.0
+   ],
+   "end": [
+    0.0,
+    -10.0,
+    -85.0
+   ],
+   "center": [
+    0.0,
+    -10.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 10.0,
+   "arc_deg": 180.0,
+   "faces": [
+    22,
+    39
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 90,
+   "step_id": 2034,
+   "type": "line",
+   "length": 43.8029,
+   "start": [
+    5.0,
+    -10.0,
+    -55.6351
+   ],
+   "end": [
+    5.0,
+    -10.0,
+    -11.8322
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    22,
+    27
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 91,
+   "step_id": 1529,
+   "type": "circle",
+   "length": 115.5565,
+   "start": [
+    5.0,
+    -10.0,
+    -55.6351
+   ],
+   "end": [
+    -5.0,
+    -10.0,
+    -55.6351
+   ],
+   "center": [
+    0.0,
+    -10.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 20.0,
+   "arc_deg": 331.045,
+   "faces": [
+    22,
+    37
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 92,
+   "step_id": 1328,
+   "type": "line",
+   "length": 43.8029,
+   "start": [
+    -5.0,
+    -10.0,
+    -55.6351
+   ],
+   "end": [
+    -5.0,
+    -10.0,
+    -11.8322
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    22,
+    28
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 93,
+   "step_id": 1606,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    5.0,
+    -10.0,
+    -11.8322
+   ],
+   "end": [
+    -5.0,
+    -10.0,
+    -11.8322
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    22,
+    23
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 94,
+   "step_id": 1334,
+   "type": "circle",
+   "length": 8.5334,
+   "start": [
+    5.0,
+    -10.0,
+    -11.8322
+   ],
+   "end": [
+    5.0,
+    -7.0916,
+    -4.0
+   ],
+   "center": [
+    5.0,
+    2.0,
+    -11.8322
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius": 12.0,
+   "arc_deg": 40.744,
+   "faces": [
+    23,
+    27
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 95,
+   "step_id": 910,
+   "type": "bspline",
+   "length": 9.5798,
+   "start": [
+    9.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    5.0,
+    -7.0916,
+    -4.0
+   ],
+   "faces": [
+    23,
+    43
+   ],
+   "convexity": "convex",
+   "angle_deg": 50.927
+  },
+  {
+   "id": 96,
+   "step_id": 1062,
+   "type": "bspline",
+   "length": 9.5798,
+   "start": [
+    -5.0,
+    -7.0916,
+    -4.0
+   ],
+   "end": [
+    -9.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    23,
+    46
+   ],
+   "convexity": "convex",
+   "angle_deg": 51.022
+  },
+  {
+   "id": 97,
+   "step_id": 1563,
+   "type": "circle",
+   "length": 8.5334,
+   "start": [
+    -5.0,
+    -10.0,
+    -11.8322
+   ],
+   "end": [
+    -5.0,
+    -7.0916,
+    -4.0
+   ],
+   "center": [
+    -5.0,
+    2.0,
+    -11.8322
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius": 12.0,
+   "arc_deg": 40.744,
+   "faces": [
+    23,
+    28
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 98,
+   "step_id": 1440,
+   "type": "bspline",
+   "length": 10.2258,
+   "start": [
+    5.0,
+    -80.38,
+    -4.0
+   ],
+   "end": [
+    9.0,
+    -88.38,
+    0.0
+   ],
+   "faces": [
+    24,
+    53
+   ],
+   "convexity": "convex",
+   "angle_deg": 46.394
+  },
+  {
+   "id": 99,
+   "step_id": 187,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    5.0,
+    -78.8262,
+    -7.0462
+   ],
+   "end": [
+    -5.0,
+    -78.8262,
+    -7.0462
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    24,
+    25
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 100,
+   "step_id": 482,
+   "type": "bspline",
+   "length": 10.2258,
+   "start": [
+    -9.0,
+    -88.38,
+    0.0
+   ],
+   "end": [
+    -5.0,
+    -80.38,
+    -4.0
+   ],
+   "faces": [
+    24,
+    40
+   ],
+   "convexity": "convex",
+   "angle_deg": 46.394
+  },
+  {
+   "id": 101,
+   "step_id": 1148,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    5.0,
+    -64.0,
+    -55.0
+   ],
+   "end": [
+    -5.0,
+    -64.0,
+    -55.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    25,
+    26
+   ],
+   "convexity": "concave",
+   "angle_deg": 17.18
+  },
+  {
+   "id": 102,
+   "step_id": 1363,
+   "type": "circle",
+   "length": 31.4159,
+   "start": [
+    0.0,
+    -64.0,
+    -65.0
+   ],
+   "end": [
+    0.0,
+    -64.0,
+    -85.0
+   ],
+   "center": [
+    0.0,
+    -64.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 10.0,
+   "arc_deg": 180.0,
+   "faces": [
+    26,
+    39
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 103,
+   "step_id": 1264,
+   "type": "circle",
+   "length": 57.7782,
+   "start": [
+    0.0,
+    -64.0,
+    -95.0
+   ],
+   "end": [
+    5.0,
+    -64.0,
+    -55.6351
+   ],
+   "center": [
+    0.0,
+    -64.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 20.0,
+   "arc_deg": 165.522,
+   "faces": [
+    26,
+    38
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 104,
+   "step_id": 528,
+   "type": "line",
+   "length": 19.7269,
+   "start": [
+    5.0,
+    -38.0,
+    -57.1394
+   ],
+   "end": [
+    5.0,
+    -18.2731,
+    -57.1394
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    27,
+    48
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 105,
+   "step_id": 1890,
+   "type": "bspline",
+   "length": 1.5373,
+   "start": [
+    5.0,
+    -18.2731,
+    -57.1394
+   ],
+   "end": [
+    5.0,
+    -18.0,
+    -55.6351
+   ],
+   "faces": [
+    27,
+    50
+   ],
+   "convexity": "concave",
+   "angle_deg": 87.25
+  },
+  {
+   "id": 106,
+   "step_id": 125,
+   "type": "line",
+   "length": 8.0,
+   "start": [
+    5.0,
+    -10.0,
+    -55.6351
+   ],
+   "end": [
+    5.0,
+    -18.0,
+    -55.6351
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    27,
+    37
+   ],
+   "convexity": "concave",
+   "angle_deg": 75.522
+  },
+  {
+   "id": 107,
+   "step_id": 1646,
+   "type": "line",
+   "length": 30.9084,
+   "start": [
+    5.0,
+    -7.0916,
+    -4.0
+   ],
+   "end": [
+    5.0,
+    -38.0,
+    -4.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    27,
+    43
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 108,
+   "step_id": 1242,
+   "type": "line",
+   "length": 53.1394,
+   "start": [
+    5.0,
+    -38.0,
+    -4.0
+   ],
+   "end": [
+    5.0,
+    -38.0,
+    -57.1394
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    27,
+    45
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 109,
+   "step_id": 1203,
+   "type": "line",
+   "length": 8.0,
+   "start": [
+    -5.0,
+    -10.0,
+    -55.6351
+   ],
+   "end": [
+    -5.0,
+    -18.0,
+    -55.6351
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    28,
+    37
+   ],
+   "convexity": "concave",
+   "angle_deg": 75.522
+  },
+  {
+   "id": 110,
+   "step_id": 402,
+   "type": "bspline",
+   "length": 1.5373,
+   "start": [
+    -5.0,
+    -18.0,
+    -55.6351
+   ],
+   "end": [
+    -5.0,
+    -18.2731,
+    -57.1394
+   ],
+   "faces": [
+    28,
+    50
+   ],
+   "convexity": "concave",
+   "angle_deg": 87.25
+  },
+  {
+   "id": 111,
+   "step_id": 270,
+   "type": "line",
+   "length": 19.7269,
+   "start": [
+    -5.0,
+    -18.2731,
+    -57.1394
+   ],
+   "end": [
+    -5.0,
+    -38.0,
+    -57.1394
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    28,
+    52
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 112,
+   "step_id": 1885,
+   "type": "line",
+   "length": 53.1394,
+   "start": [
+    -5.0,
+    -38.0,
+    -57.1394
+   ],
+   "end": [
+    -5.0,
+    -38.0,
+    -4.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    28,
+    51
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 113,
+   "step_id": 1081,
+   "type": "line",
+   "length": 30.9084,
+   "start": [
+    -5.0,
+    -38.0,
+    -4.0
+   ],
+   "end": [
+    -5.0,
+    -7.0916,
+    -4.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    28,
+    46
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 114,
+   "step_id": 400,
+   "type": "line",
+   "length": 71.5418,
+   "start": [
+    -16.0,
+    -52.0,
+    -75.0
+   ],
+   "end": [
+    -38.0,
+    -52.0,
+    -6.9249
+   ],
+   "direction": [
+    0.307513,
+    0.0,
+    -0.951544
+   ],
+   "faces": [
+    29,
+    30
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 115,
+   "step_id": 2044,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    -38.0,
+    -42.0,
+    -6.9249
+   ],
+   "end": [
+    -38.0,
+    -52.0,
+    -6.9249
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    29,
+    32
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 116,
+   "step_id": 809,
+   "type": "line",
+   "length": 71.5418,
+   "start": [
+    -16.0,
+    -42.0,
+    -75.0
+   ],
+   "end": [
+    -38.0,
+    -42.0,
+    -6.9249
+   ],
+   "direction": [
+    0.307513,
+    0.0,
+    -0.951544
+   ],
+   "faces": [
+    29,
+    31
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 117,
+   "step_id": 1841,
+   "type": "circle",
+   "length": 15.5742,
+   "start": [
+    -16.0,
+    -52.0,
+    -75.0
+   ],
+   "end": [
+    -9.0,
+    -52.0,
+    -61.7712
+   ],
+   "center": [
+    0.0,
+    -52.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 16.0,
+   "arc_deg": 55.771,
+   "faces": [
+    30,
+    55
+   ],
+   "convexity": "concave",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 118,
+   "step_id": 497,
+   "type": "line",
+   "length": 57.7712,
+   "start": [
+    -9.0,
+    -52.0,
+    -61.7712
+   ],
+   "end": [
+    -9.0,
+    -52.0,
+    -4.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    30,
+    56
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 119,
+   "step_id": 374,
+   "type": "line",
+   "length": 30.5154,
+   "start": [
+    -9.0,
+    -52.0,
+    -4.0
+   ],
+   "end": [
+    -39.5154,
+    -52.0,
+    -4.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    30,
+    41
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 120,
+   "step_id": 1979,
+   "type": "circle",
+   "length": 3.3092,
+   "start": [
+    -38.0,
+    -52.0,
+    -6.9249
+   ],
+   "end": [
+    -39.5154,
+    -52.0,
+    -4.0
+   ],
+   "center": [
+    -47.5154,
+    -52.0,
+    -10.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 10.0,
+   "arc_deg": 18.96,
+   "faces": [
+    30,
+    32
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 121,
+   "step_id": 691,
+   "type": "circle",
+   "length": 3.3092,
+   "start": [
+    -38.0,
+    -42.0,
+    -6.9249
+   ],
+   "end": [
+    -39.5154,
+    -42.0,
+    -4.0
+   ],
+   "center": [
+    -47.5154,
+    -42.0,
+    -10.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 10.0,
+   "arc_deg": 18.96,
+   "faces": [
+    31,
+    32
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 122,
+   "step_id": 1871,
+   "type": "line",
+   "length": 30.5154,
+   "start": [
+    -39.5154,
+    -42.0,
+    -4.0
+   ],
+   "end": [
+    -9.0,
+    -42.0,
+    -4.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    31,
+    47
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 123,
+   "step_id": 1627,
+   "type": "line",
+   "length": 57.7712,
+   "start": [
+    -9.0,
+    -42.0,
+    -4.0
+   ],
+   "end": [
+    -9.0,
+    -42.0,
+    -61.7712
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    31,
+    51
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 124,
+   "step_id": 1632,
+   "type": "bspline",
+   "length": 10.2258,
+   "start": [
+    -47.5154,
+    -38.0,
+    0.0
+   ],
+   "end": [
+    -39.5154,
+    -42.0,
+    -4.0
+   ],
+   "faces": [
+    32,
+    47
+   ],
+   "convexity": "convex",
+   "angle_deg": 46.394
+  },
+  {
+   "id": 125,
+   "step_id": 1300,
+   "type": "bspline",
+   "length": 10.2258,
+   "start": [
+    -39.5154,
+    -52.0,
+    -4.0
+   ],
+   "end": [
+    -47.5154,
+    -56.0,
+    0.0
+   ],
+   "faces": [
+    32,
+    41
+   ],
+   "convexity": "convex",
+   "angle_deg": 46.394
+  },
+  {
+   "id": 126,
+   "step_id": 87,
+   "type": "line",
+   "length": 71.5418,
+   "start": [
+    38.0,
+    -52.0,
+    -6.9249
+   ],
+   "end": [
+    16.0,
+    -52.0,
+    -75.0
+   ],
+   "direction": [
+    0.307513,
+    0.0,
+    0.951544
+   ],
+   "faces": [
+    33,
+    36
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 127,
+   "step_id": 239,
+   "type": "line",
+   "length": 71.5418,
+   "start": [
+    38.0,
+    -42.0,
+    -6.9249
+   ],
+   "end": [
+    16.0,
+    -42.0,
+    -75.0
+   ],
+   "direction": [
+    0.307513,
+    0.0,
+    0.951544
+   ],
+   "faces": [
+    33,
+    35
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 128,
+   "step_id": 1830,
+   "type": "line",
+   "length": 10.0,
+   "start": [
+    38.0,
+    -42.0,
+    -6.9249
+   ],
+   "end": [
+    38.0,
+    -52.0,
+    -6.9249
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": [
+    33,
+    34
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 129,
+   "step_id": 856,
+   "type": "bspline",
+   "length": 10.2258,
+   "start": [
+    39.5154,
+    -42.0,
+    -4.0
+   ],
+   "end": [
+    47.5154,
+    -38.0,
+    0.0
+   ],
+   "faces": [
+    34,
+    42
+   ],
+   "convexity": "convex",
+   "angle_deg": 46.394
+  },
+  {
+   "id": 130,
+   "step_id": 107,
+   "type": "circle",
+   "length": 3.3092,
+   "start": [
+    39.5154,
+    -42.0,
+    -4.0
+   ],
+   "end": [
+    38.0,
+    -42.0,
+    -6.9249
+   ],
+   "center": [
+    47.5154,
+    -42.0,
+    -10.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 10.0,
+   "arc_deg": 18.96,
+   "faces": [
+    34,
+    35
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 131,
+   "step_id": 948,
+   "type": "circle",
+   "length": 3.3092,
+   "start": [
+    39.5154,
+    -52.0,
+    -4.0
+   ],
+   "end": [
+    38.0,
+    -52.0,
+    -6.9249
+   ],
+   "center": [
+    47.5154,
+    -52.0,
+    -10.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 10.0,
+   "arc_deg": 18.96,
+   "faces": [
+    34,
+    36
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 132,
+   "step_id": 2040,
+   "type": "bspline",
+   "length": 10.2258,
+   "start": [
+    47.5154,
+    -56.0,
+    0.0
+   ],
+   "end": [
+    39.5154,
+    -52.0,
+    -4.0
+   ],
+   "faces": [
+    34,
+    54
+   ],
+   "convexity": "convex",
+   "angle_deg": 46.394
+  },
+  {
+   "id": 133,
+   "step_id": 2013,
+   "type": "line",
+   "length": 57.7712,
+   "start": [
+    9.0,
+    -42.0,
+    -61.7712
+   ],
+   "end": [
+    9.0,
+    -42.0,
+    -4.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    35,
+    45
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 134,
+   "step_id": 699,
+   "type": "line",
+   "length": 30.5154,
+   "start": [
+    9.0,
+    -42.0,
+    -4.0
+   ],
+   "end": [
+    39.5154,
+    -42.0,
+    -4.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    35,
+    42
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 135,
+   "step_id": 1471,
+   "type": "line",
+   "length": 30.5154,
+   "start": [
+    39.5154,
+    -52.0,
+    -4.0
+   ],
+   "end": [
+    9.0,
+    -52.0,
+    -4.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "faces": [
+    36,
+    54
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 136,
+   "step_id": 1692,
+   "type": "line",
+   "length": 57.7712,
+   "start": [
+    9.0,
+    -52.0,
+    -4.0
+   ],
+   "end": [
+    9.0,
+    -52.0,
+    -61.7712
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "faces": [
+    36,
+    58
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 137,
+   "step_id": 586,
+   "type": "circle",
+   "length": 115.5565,
+   "start": [
+    5.0,
+    -18.0,
+    -55.6351
+   ],
+   "end": [
+    -5.0,
+    -18.0,
+    -55.6351
+   ],
+   "center": [
+    0.0,
+    -18.0,
+    -75.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 20.0,
+   "arc_deg": 331.045,
+   "faces": [
+    37,
+    50
+   ],
+   "convexity": "convex",
+   "angle_deg": 90.0
+  },
+  {
+   "id": 138,
+   "step_id": 1795,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    -9.0,
+    -56.0,
+    0.0
+   ],
+   "end": [
+    -5.0,
+    -56.0,
+    -4.0
+   ],
+   "center": [
+    -9.0,
+    -56.0,
+    -4.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    40,
+    57
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 139,
+   "step_id": 1228,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    -9.0,
+    -52.0,
+    -4.0
+   ],
+   "end": [
+    -9.0,
+    -56.0,
+    0.0
+   ],
+   "center": [
+    -9.0,
+    -56.0,
+    -4.0
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    41,
+    57
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 140,
+   "step_id": 1270,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    9.0,
+    -38.0,
+    0.0
+   ],
+   "end": [
+    9.0,
+    -42.0,
+    -4.0
+   ],
+   "center": [
+    9.0,
+    -38.0,
+    -4.0
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    42,
+    44
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 141,
+   "step_id": 925,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    5.0,
+    -38.0,
+    -4.0
+   ],
+   "end": [
+    9.0,
+    -38.0,
+    0.0
+   ],
+   "center": [
+    9.0,
+    -38.0,
+    -4.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    43,
+    44
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 142,
+   "step_id": 1171,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    5.0,
+    -38.0,
+    -4.0
+   ],
+   "end": [
+    9.0,
+    -42.0,
+    -4.0
+   ],
+   "center": [
+    9.0,
+    -38.0,
+    -4.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    44,
+    45
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 143,
+   "step_id": null,
+   "type": "point",
+   "length": 0.0,
+   "faces": [
+    44
+   ],
+   "degenerated": true
+  },
+  {
+   "id": 144,
+   "step_id": 1011,
+   "type": "bspline",
+   "length": 5.7103,
+   "start": [
+    5.0,
+    -38.0,
+    -57.1394
+   ],
+   "end": [
+    7.2,
+    -41.5721,
+    -60.7115
+   ],
+   "faces": [
+    45,
+    48
+   ],
+   "convexity": "concave",
+   "angle_deg": 43.531
+  },
+  {
+   "id": 145,
+   "step_id": 1324,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    -9.0,
+    -38.0,
+    0.0
+   ],
+   "end": [
+    -5.0,
+    -38.0,
+    -4.0
+   ],
+   "center": [
+    -9.0,
+    -38.0,
+    -4.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    46,
+    49
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 146,
+   "step_id": 592,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    -9.0,
+    -42.0,
+    -4.0
+   ],
+   "end": [
+    -9.0,
+    -38.0,
+    0.0
+   ],
+   "center": [
+    -9.0,
+    -38.0,
+    -4.0
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    47,
+    49
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 147,
+   "step_id": 230,
+   "type": "bspline",
+   "length": 5.8339,
+   "start": [
+    5.0,
+    -18.2731,
+    -57.1394
+   ],
+   "end": [
+    7.2,
+    -22.0,
+    -60.7115
+   ],
+   "faces": [
+    48,
+    50
+   ],
+   "convexity": "concave",
+   "angle_deg": 46.187
+  },
+  {
+   "id": 148,
+   "step_id": null,
+   "type": "point",
+   "length": 0.0,
+   "faces": [
+    49
+   ],
+   "degenerated": true
+  },
+  {
+   "id": 149,
+   "step_id": 771,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    -9.0,
+    -42.0,
+    -4.0
+   ],
+   "end": [
+    -5.0,
+    -38.0,
+    -4.0
+   ],
+   "center": [
+    -9.0,
+    -38.0,
+    -4.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    49,
+    51
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 150,
+   "step_id": 791,
+   "type": "bspline",
+   "length": 5.8339,
+   "start": [
+    -5.0,
+    -18.2731,
+    -57.1394
+   ],
+   "end": [
+    -7.2,
+    -22.0,
+    -60.7115
+   ],
+   "faces": [
+    50,
+    52
+   ],
+   "convexity": "concave",
+   "angle_deg": 46.187
+  },
+  {
+   "id": 151,
+   "step_id": 1129,
+   "type": "bspline",
+   "length": 5.7103,
+   "start": [
+    -7.2,
+    -41.5721,
+    -60.7115
+   ],
+   "end": [
+    -5.0,
+    -38.0,
+    -57.1394
+   ],
+   "faces": [
+    51,
+    52
+   ],
+   "convexity": "concave",
+   "angle_deg": 43.531
+  },
+  {
+   "id": 152,
+   "step_id": 975,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    5.0,
+    -56.0,
+    -4.0
+   ],
+   "end": [
+    9.0,
+    -56.0,
+    0.0
+   ],
+   "center": [
+    9.0,
+    -56.0,
+    -4.0
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    53,
+    59
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 153,
+   "step_id": 1760,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    9.0,
+    -56.0,
+    0.0
+   ],
+   "end": [
+    9.0,
+    -52.0,
+    -4.0
+   ],
+   "center": [
+    9.0,
+    -56.0,
+    -4.0
+   ],
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    54,
+    59
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 154,
+   "step_id": 1956,
+   "type": "bspline",
+   "length": 9.3092,
+   "start": [
+    -5.0,
+    -56.0,
+    -55.6351
+   ],
+   "end": [
+    -9.0,
+    -52.0,
+    -61.7712
+   ],
+   "faces": [
+    55,
+    56
+   ],
+   "convexity": "concave",
+   "angle_deg": 89.689
+  },
+  {
+   "id": 155,
+   "step_id": 1261,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    -9.0,
+    -52.0,
+    -4.0
+   ],
+   "end": [
+    -5.0,
+    -56.0,
+    -4.0
+   ],
+   "center": [
+    -9.0,
+    -56.0,
+    -4.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    56,
+    57
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 156,
+   "step_id": null,
+   "type": "point",
+   "length": 0.0,
+   "faces": [
+    57
+   ],
+   "degenerated": true
+  },
+  {
+   "id": 157,
+   "step_id": 1526,
+   "type": "circle",
+   "length": 6.2832,
+   "start": [
+    5.0,
+    -56.0,
+    -4.0
+   ],
+   "end": [
+    9.0,
+    -52.0,
+    -4.0
+   ],
+   "center": [
+    9.0,
+    -56.0,
+    -4.0
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "radius": 4.0,
+   "arc_deg": 90.0,
+   "faces": [
+    58,
+    59
+   ],
+   "convexity": "smooth",
+   "angle_deg": 0.0
+  },
+  {
+   "id": 158,
+   "step_id": null,
+   "type": "point",
+   "length": 0.0,
+   "faces": [
+    59
+   ],
+   "degenerated": true
+  }
+ ],
+ "features": [
+  {
+   "id": 0,
+   "kind": "hole",
+   "source": "geometry",
+   "faces": [
+    1,
+    39
+   ],
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "through": true,
+   "open_ends": 2,
+   "entry_point": [
+    0.0,
+    -64.0,
+    -75.0
+   ],
+   "into_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "segments": [
+    {
+     "type": "cylinder",
+     "faces": [
+      1,
+      39
+     ],
+     "axial_range": [
+      -64.0,
+      -10.0
+     ],
+     "length": 54.0,
+     "diameter": 20.0
+    }
+   ],
+   "diameter": 20.0,
+   "subtype": "simple",
+   "edges": [
+    5,
+    6,
+    7,
+    8,
+    89,
+    102
+   ],
+   "gnn_classes": {
+    "Through hole": 2
+   }
+  },
+  {
+   "id": 1,
+   "kind": "hole",
+   "source": "geometry",
+   "faces": [
+    3,
+    21
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    -38.0,
+    -20.0,
+    0.0
+   ],
+   "through": true,
+   "open_ends": 2,
+   "entry_point": [
+    -38.0,
+    -20.0,
+    0.0
+   ],
+   "into_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "segments": [
+    {
+     "type": "cylinder",
+     "faces": [
+      3,
+      21
+     ],
+     "axial_range": [
+      0.0,
+      10.0
+     ],
+     "length": 10.0,
+     "diameter": 16.0
+    }
+   ],
+   "diameter": 16.0,
+   "subtype": "simple",
+   "edges": [
+    13,
+    14,
+    15,
+    16,
+    56,
+    79
+   ],
+   "gnn_classes": {
+    "Through hole": 2
+   }
+  },
+  {
+   "id": 2,
+   "kind": "hole",
+   "source": "geometry",
+   "faces": [
+    4,
+    20
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "through": true,
+   "open_ends": 2,
+   "entry_point": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "into_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "segments": [
+    {
+     "type": "cylinder",
+     "faces": [
+      4,
+      20
+     ],
+     "axial_range": [
+      0.0,
+      10.0
+     ],
+     "length": 10.0,
+     "diameter": 16.0
+    }
+   ],
+   "diameter": 16.0,
+   "subtype": "simple",
+   "edges": [
+    17,
+    18,
+    19,
+    20,
+    46,
+    78
+   ],
+   "gnn_classes": {
+    "Stock": 2
+   }
+  },
+  {
+   "id": 3,
+   "kind": "hole",
+   "source": "geometry",
+   "faces": [
+    5,
+    19
+   ],
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    38.0,
+    -20.0,
+    0.0
+   ],
+   "through": true,
+   "open_ends": 2,
+   "entry_point": [
+    38.0,
+    -20.0,
+    0.0
+   ],
+   "into_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "segments": [
+    {
+     "type": "cylinder",
+     "faces": [
+      5,
+      19
+     ],
+     "axial_range": [
+      0.0,
+      10.0
+     ],
+     "length": 10.0,
+     "diameter": 16.0
+    }
+   ],
+   "diameter": 16.0,
+   "subtype": "simple",
+   "edges": [
+    21,
+    22,
+    23,
+    24,
+    55,
+    77
+   ],
+   "gnn_classes": {
+    "Through hole": 2
+   }
+  },
+  {
+   "id": 4,
+   "kind": "arc",
+   "source": "geometry",
+   "faces": [
+    0,
+    55
+   ],
+   "radius": 4.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    9,
+    26,
+    117,
+    154
+   ],
+   "gnn_classes": {
+    "Stock": 2
+   }
+  },
+  {
+   "id": 5,
+   "kind": "arc",
+   "source": "geometry",
+   "faces": [
+    2,
+    38
+   ],
+   "radius": 20.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "edges": [
+    4,
+    9,
+    10,
+    11,
+    12,
+    35,
+    103
+   ],
+   "gnn_classes": {
+    "Circular blind step": 1,
+    "Stock": 1
+   }
+  },
+  {
+   "id": 6,
+   "kind": "arc",
+   "source": "geometry",
+   "faces": [
+    6
+   ],
+   "radius": 16.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "edges": [
+    2,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "gnn_classes": {
+    "Circular blind step": 1
+   }
+  },
+  {
+   "id": 7,
+   "kind": "round",
+   "source": "geometry",
+   "faces": [
+    11
+   ],
+   "radius": 30.0,
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    0.0,
+    -118.0,
+    0.0
+   ],
+   "edges": [
+    47,
+    70,
+    80,
+    81
+   ],
+   "gnn_classes": {
+    "Through hole": 1
+   }
+  },
+  {
+   "id": 8,
+   "kind": "round",
+   "source": "geometry",
+   "faces": [
+    14
+   ],
+   "radius": 13.0,
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    45.0,
+    -13.0,
+    0.0
+   ],
+   "edges": [
+    50,
+    67,
+    83,
+    84
+   ],
+   "gnn_classes": {
+    "Through hole": 1
+   }
+  },
+  {
+   "id": 9,
+   "kind": "round",
+   "source": "geometry",
+   "faces": [
+    16
+   ],
+   "radius": 13.0,
+   "axis_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axis_point": [
+    -45.0,
+    -13.0,
+    0.0
+   ],
+   "edges": [
+    52,
+    73,
+    86,
+    87
+   ],
+   "gnn_classes": {
+    "Through hole": 1
+   }
+  },
+  {
+   "id": 10,
+   "kind": "arc",
+   "source": "geometry",
+   "faces": [
+    23
+   ],
+   "radius": 12.0,
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    2.0,
+    -11.8322
+   ],
+   "edges": [
+    85,
+    93,
+    94,
+    95,
+    96,
+    97
+   ],
+   "gnn_classes": {
+    "Through hole": 1
+   }
+  },
+  {
+   "id": 11,
+   "kind": "fillet",
+   "source": "geometry",
+   "faces": [
+    24
+   ],
+   "radius": 10.0,
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    -88.38,
+    -10.0
+   ],
+   "edges": [
+    38,
+    45,
+    60,
+    98,
+    99,
+    100
+   ],
+   "gnn_classes": {
+    "Stock": 1
+   }
+  },
+  {
+   "id": 12,
+   "kind": "fillet",
+   "source": "geometry",
+   "faces": [
+    32
+   ],
+   "radius": 10.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -47.5154,
+    0.0,
+    -10.0
+   ],
+   "edges": [
+    57,
+    115,
+    120,
+    121,
+    124,
+    125
+   ],
+   "gnn_classes": {
+    "Stock": 1
+   }
+  },
+  {
+   "id": 13,
+   "kind": "fillet",
+   "source": "geometry",
+   "faces": [
+    34
+   ],
+   "radius": 10.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    47.5154,
+    0.0,
+    -10.0
+   ],
+   "edges": [
+    63,
+    128,
+    129,
+    130,
+    131,
+    132
+   ],
+   "gnn_classes": {
+    "Stock": 1
+   }
+  },
+  {
+   "id": 14,
+   "kind": "arc",
+   "source": "geometry",
+   "faces": [
+    37
+   ],
+   "radius": 20.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "edges": [
+    91,
+    106,
+    109,
+    137
+   ],
+   "gnn_classes": {
+    "Through hole": 1
+   }
+  },
+  {
+   "id": 15,
+   "kind": "fillet",
+   "source": "geometry",
+   "faces": [
+    40,
+    41,
+    56,
+    57
+   ],
+   "radius": 4.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -9.0,
+    0.0,
+    -4.0
+   ],
+   "edges": [
+    41,
+    42,
+    58,
+    59,
+    100,
+    118,
+    119,
+    125,
+    138,
+    139,
+    154,
+    155,
+    156
+   ],
+   "gnn_classes": {
+    "Stock": 3,
+    "Circular blind step": 1
+   }
+  },
+  {
+   "id": 16,
+   "kind": "fillet",
+   "source": "geometry",
+   "faces": [
+    42,
+    43,
+    44,
+    45
+   ],
+   "radius": 4.0,
+   "axis_dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_point": [
+    0.0,
+    -38.0,
+    -4.0
+   ],
+   "edges": [
+    33,
+    64,
+    65,
+    95,
+    107,
+    108,
+    129,
+    133,
+    134,
+    140,
+    141,
+    142,
+    143,
+    144
+   ],
+   "gnn_classes": {
+    "Through hole": 4
+   }
+  },
+  {
+   "id": 17,
+   "kind": "fillet",
+   "source": "geometry",
+   "faces": [
+    46,
+    47,
+    49,
+    51
+   ],
+   "radius": 4.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -9.0,
+    0.0,
+    -4.0
+   ],
+   "edges": [
+    29,
+    75,
+    76,
+    96,
+    112,
+    113,
+    122,
+    123,
+    124,
+    145,
+    146,
+    148,
+    149,
+    151
+   ],
+   "gnn_classes": {
+    "Through hole": 3,
+    "Stock": 1
+   }
+  },
+  {
+   "id": 18,
+   "kind": "fillet",
+   "source": "geometry",
+   "faces": [
+    48
+   ],
+   "radius": 4.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    9.0,
+    0.0,
+    -57.1394
+   ],
+   "edges": [
+    32,
+    104,
+    144,
+    147
+   ],
+   "gnn_classes": {
+    "Through hole": 1
+   }
+  },
+  {
+   "id": 19,
+   "kind": "arc",
+   "source": "geometry",
+   "faces": [
+    50
+   ],
+   "radius": 4.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "edges": [
+    31,
+    105,
+    110,
+    137,
+    147,
+    150
+   ],
+   "gnn_classes": {
+    "Through hole": 1
+   }
+  },
+  {
+   "id": 20,
+   "kind": "fillet",
+   "source": "geometry",
+   "faces": [
+    52
+   ],
+   "radius": 4.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    -9.0,
+    0.0,
+    -57.1394
+   ],
+   "edges": [
+    30,
+    111,
+    150,
+    151
+   ],
+   "gnn_classes": {
+    "Through hole": 1
+   }
+  },
+  {
+   "id": 21,
+   "kind": "fillet",
+   "source": "geometry",
+   "faces": [
+    53,
+    54,
+    58,
+    59
+   ],
+   "radius": 4.0,
+   "axis_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_point": [
+    9.0,
+    0.0,
+    -4.0
+   ],
+   "edges": [
+    0,
+    36,
+    37,
+    61,
+    62,
+    98,
+    132,
+    135,
+    136,
+    152,
+    153,
+    157,
+    158
+   ],
+   "gnn_classes": {
+    "Stock": 3,
+    "Through hole": 1
+   }
+  },
+  {
+   "id": 22,
+   "kind": "gnn",
+   "source": "gnn",
+   "gnn_class": "Through hole",
+   "mean_confidence": 0.9908,
+   "faces": [
+    1,
+    3,
+    5,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    19,
+    21,
+    22,
+    23,
+    27,
+    28,
+    37,
+    39,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    50,
+    51,
+    52
+   ]
+  },
+  {
+   "id": 23,
+   "kind": "gnn",
+   "source": "gnn",
+   "gnn_class": "Circular blind step",
+   "mean_confidence": 1.0,
+   "faces": [
+    2
+   ]
+  },
+  {
+   "id": 24,
+   "kind": "gnn",
+   "source": "gnn",
+   "gnn_class": "Circular blind step",
+   "mean_confidence": 0.6967,
+   "faces": [
+    6
+   ]
+  },
+  {
+   "id": 25,
+   "kind": "gnn",
+   "source": "gnn",
+   "gnn_class": "Chamfer",
+   "mean_confidence": 0.9999,
+   "faces": [
+    12
+   ]
+  },
+  {
+   "id": 26,
+   "kind": "gnn",
+   "source": "gnn",
+   "gnn_class": "Circular blind step",
+   "mean_confidence": 0.9995,
+   "faces": [
+    57
+   ]
+  },
+  {
+   "id": 27,
+   "kind": "gnn",
+   "source": "gnn",
+   "gnn_class": "Through hole",
+   "mean_confidence": 1.0,
+   "faces": [
+    58
+   ]
+  }
+ ],
+ "dimensions": [
+  {
+   "id": 0,
+   "kind": "diameter",
+   "value": 20.0,
+   "faces": [
+    1,
+    39
+   ],
+   "feature": 0
+  },
+  {
+   "id": 1,
+   "kind": "diameter",
+   "value": 16.0,
+   "faces": [
+    3,
+    21
+   ],
+   "feature": 1
+  },
+  {
+   "id": 2,
+   "kind": "diameter",
+   "value": 16.0,
+   "faces": [
+    4,
+    20
+   ],
+   "feature": 2
+  },
+  {
+   "id": 3,
+   "kind": "diameter",
+   "value": 16.0,
+   "faces": [
+    5,
+    19
+   ],
+   "feature": 3
+  },
+  {
+   "id": 4,
+   "kind": "radius",
+   "value": 4.0,
+   "faces": [
+    0,
+    55
+   ],
+   "feature": 4
+  },
+  {
+   "id": 5,
+   "kind": "radius",
+   "value": 20.0,
+   "faces": [
+    2,
+    38
+   ],
+   "feature": 5
+  },
+  {
+   "id": 6,
+   "kind": "radius",
+   "value": 16.0,
+   "faces": [
+    6
+   ],
+   "feature": 6
+  },
+  {
+   "id": 7,
+   "kind": "radius",
+   "value": 30.0,
+   "faces": [
+    11
+   ],
+   "feature": 7
+  },
+  {
+   "id": 8,
+   "kind": "radius",
+   "value": 13.0,
+   "faces": [
+    14
+   ],
+   "feature": 8
+  },
+  {
+   "id": 9,
+   "kind": "radius",
+   "value": 13.0,
+   "faces": [
+    16
+   ],
+   "feature": 9
+  },
+  {
+   "id": 10,
+   "kind": "radius",
+   "value": 12.0,
+   "faces": [
+    23
+   ],
+   "feature": 10
+  },
+  {
+   "id": 11,
+   "kind": "radius",
+   "value": 10.0,
+   "faces": [
+    24
+   ],
+   "feature": 11
+  },
+  {
+   "id": 12,
+   "kind": "radius",
+   "value": 10.0,
+   "faces": [
+    32
+   ],
+   "feature": 12
+  },
+  {
+   "id": 13,
+   "kind": "radius",
+   "value": 10.0,
+   "faces": [
+    34
+   ],
+   "feature": 13
+  },
+  {
+   "id": 14,
+   "kind": "radius",
+   "value": 20.0,
+   "faces": [
+    37
+   ],
+   "feature": 14
+  },
+  {
+   "id": 15,
+   "kind": "radius",
+   "value": 4.0,
+   "faces": [
+    40,
+    41,
+    56,
+    57
+   ],
+   "feature": 15
+  },
+  {
+   "id": 16,
+   "kind": "radius",
+   "value": 4.0,
+   "faces": [
+    42,
+    43,
+    44,
+    45
+   ],
+   "feature": 16
+  },
+  {
+   "id": 17,
+   "kind": "radius",
+   "value": 4.0,
+   "faces": [
+    46,
+    47,
+    49,
+    51
+   ],
+   "feature": 17
+  },
+  {
+   "id": 18,
+   "kind": "radius",
+   "value": 4.0,
+   "faces": [
+    48
+   ],
+   "feature": 18
+  },
+  {
+   "id": 19,
+   "kind": "radius",
+   "value": 4.0,
+   "faces": [
+    50
+   ],
+   "feature": 19
+  },
+  {
+   "id": 20,
+   "kind": "radius",
+   "value": 4.0,
+   "faces": [
+    52
+   ],
+   "feature": 20
+  },
+  {
+   "id": 21,
+   "kind": "radius",
+   "value": 4.0,
+   "faces": [
+    53,
+    54,
+    58,
+    59
+   ],
+   "feature": 21
+  },
+  {
+   "id": 22,
+   "kind": "distance",
+   "value": 10.0,
+   "faces": [
+    7,
+    8,
+    27,
+    28
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 23,
+   "kind": "distance",
+   "value": 53.0,
+   "faces": [
+    7,
+    13,
+    27
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "relation": "step"
+  },
+  {
+   "id": 24,
+   "kind": "distance",
+   "value": 63.0,
+   "faces": [
+    7,
+    17,
+    27
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 25,
+   "kind": "distance",
+   "value": 63.0,
+   "faces": [
+    8,
+    13,
+    28
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 26,
+   "kind": "distance",
+   "value": 53.0,
+   "faces": [
+    8,
+    17,
+    28
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "relation": "step"
+  },
+  {
+   "id": 27,
+   "kind": "distance",
+   "value": 10.0,
+   "faces": [
+    9,
+    10
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 28,
+   "kind": "distance",
+   "value": 116.0,
+   "faces": [
+    13,
+    17
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 29,
+   "kind": "distance",
+   "value": 10.0,
+   "faces": [
+    15,
+    22
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "relation": "step"
+  },
+  {
+   "id": 30,
+   "kind": "distance",
+   "value": 64.0,
+   "faces": [
+    15,
+    26
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 31,
+   "kind": "distance",
+   "value": 52.0,
+   "faces": [
+    15,
+    30,
+    36
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 32,
+   "kind": "distance",
+   "value": 42.0,
+   "faces": [
+    15,
+    31,
+    35
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "relation": "step"
+  },
+  {
+   "id": 33,
+   "kind": "distance",
+   "value": 54.0,
+   "faces": [
+    22,
+    26
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 34,
+   "kind": "distance",
+   "value": 42.0,
+   "faces": [
+    22,
+    30,
+    36
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 35,
+   "kind": "distance",
+   "value": 32.0,
+   "faces": [
+    22,
+    31,
+    35
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "relation": "step"
+  },
+  {
+   "id": 36,
+   "kind": "distance",
+   "value": 12.0,
+   "faces": [
+    26,
+    30,
+    36
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "relation": "step"
+  },
+  {
+   "id": 37,
+   "kind": "distance",
+   "value": 22.0,
+   "faces": [
+    26,
+    31,
+    35
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 38,
+   "kind": "distance",
+   "value": 10.0,
+   "faces": [
+    30,
+    31,
+    35,
+    36
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "relation": "material"
+  },
+  {
+   "id": 39,
+   "kind": "position",
+   "value": 5.0,
+   "faces": [
+    7,
+    27
+   ],
+   "feature": 0,
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 40,
+   "kind": "position",
+   "value": 5.0,
+   "faces": [
+    8,
+    28
+   ],
+   "feature": 0,
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 41,
+   "kind": "position",
+   "value": 85.0,
+   "faces": [
+    9
+   ],
+   "feature": 0,
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 42,
+   "kind": "position",
+   "value": 75.0,
+   "faces": [
+    10
+   ],
+   "feature": 0,
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 43,
+   "kind": "position",
+   "value": 58.0,
+   "faces": [
+    13
+   ],
+   "feature": 0,
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 44,
+   "kind": "position",
+   "value": 58.0,
+   "faces": [
+    17
+   ],
+   "feature": 0,
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 45,
+   "kind": "position",
+   "value": 15.2247,
+   "faces": [
+    29
+   ],
+   "feature": 0,
+   "direction": [
+    -0.951544,
+    0.0,
+    -0.307513
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 46,
+   "kind": "position",
+   "value": 15.2247,
+   "faces": [
+    33
+   ],
+   "feature": 0,
+   "direction": [
+    0.951544,
+    0.0,
+    -0.307513
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 47,
+   "kind": "position",
+   "value": 43.0,
+   "faces": [
+    7,
+    27
+   ],
+   "feature": 1,
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 48,
+   "kind": "position",
+   "value": 33.0,
+   "faces": [
+    8,
+    28
+   ],
+   "feature": 1,
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 49,
+   "kind": "position",
+   "value": 101.0625,
+   "faces": [
+    12
+   ],
+   "feature": 1,
+   "direction": [
+    0.931412,
+    -0.363968,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 50,
+   "kind": "position",
+   "value": 96.0,
+   "faces": [
+    13
+   ],
+   "feature": 1,
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 51,
+   "kind": "position",
+   "value": 20.0,
+   "faces": [
+    15
+   ],
+   "feature": 1,
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 52,
+   "kind": "position",
+   "value": 20.0,
+   "faces": [
+    17
+   ],
+   "feature": 1,
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 53,
+   "kind": "position",
+   "value": 30.2752,
+   "faces": [
+    18
+   ],
+   "feature": 1,
+   "direction": [
+    -0.931412,
+    -0.363968,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 54,
+   "kind": "position",
+   "value": 10.0,
+   "faces": [
+    22
+   ],
+   "feature": 1,
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 55,
+   "kind": "position",
+   "value": 44.0,
+   "faces": [
+    26
+   ],
+   "feature": 1,
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 56,
+   "kind": "position",
+   "value": 32.0,
+   "faces": [
+    30,
+    36
+   ],
+   "feature": 1,
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 57,
+   "kind": "position",
+   "value": 22.0,
+   "faces": [
+    31,
+    35
+   ],
+   "feature": 1,
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 58,
+   "kind": "position",
+   "value": 5.0,
+   "faces": [
+    7,
+    27
+   ],
+   "feature": 2,
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 59,
+   "kind": "position",
+   "value": 5.0,
+   "faces": [
+    8,
+    28
+   ],
+   "feature": 2,
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 60,
+   "kind": "position",
+   "value": 30.0,
+   "faces": [
+    12
+   ],
+   "feature": 2,
+   "direction": [
+    0.931412,
+    -0.363968,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 61,
+   "kind": "position",
+   "value": 58.0,
+   "faces": [
+    13
+   ],
+   "feature": 2,
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 62,
+   "kind": "position",
+   "value": 118.0,
+   "faces": [
+    15
+   ],
+   "feature": 2,
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 63,
+   "kind": "position",
+   "value": 58.0,
+   "faces": [
+    17
+   ],
+   "feature": 2,
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 64,
+   "kind": "position",
+   "value": 30.0,
+   "faces": [
+    18
+   ],
+   "feature": 2,
+   "direction": [
+    -0.931412,
+    -0.363968,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 65,
+   "kind": "position",
+   "value": 108.0,
+   "faces": [
+    22
+   ],
+   "feature": 2,
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 66,
+   "kind": "position",
+   "value": 54.0,
+   "faces": [
+    26
+   ],
+   "feature": 2,
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 67,
+   "kind": "position",
+   "value": 66.0,
+   "faces": [
+    30,
+    36
+   ],
+   "feature": 2,
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 68,
+   "kind": "position",
+   "value": 76.0,
+   "faces": [
+    31,
+    35
+   ],
+   "feature": 2,
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 69,
+   "kind": "position",
+   "value": 33.0,
+   "faces": [
+    7,
+    27
+   ],
+   "feature": 3,
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 70,
+   "kind": "position",
+   "value": 43.0,
+   "faces": [
+    8,
+    28
+   ],
+   "feature": 3,
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 71,
+   "kind": "position",
+   "value": 30.2752,
+   "faces": [
+    12
+   ],
+   "feature": 3,
+   "direction": [
+    0.931412,
+    -0.363968,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 72,
+   "kind": "position",
+   "value": 20.0,
+   "faces": [
+    13
+   ],
+   "feature": 3,
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 73,
+   "kind": "position",
+   "value": 20.0,
+   "faces": [
+    15
+   ],
+   "feature": 3,
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 74,
+   "kind": "position",
+   "value": 96.0,
+   "faces": [
+    17
+   ],
+   "feature": 3,
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 75,
+   "kind": "position",
+   "value": 101.0625,
+   "faces": [
+    18
+   ],
+   "feature": 3,
+   "direction": [
+    -0.931412,
+    -0.363968,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 76,
+   "kind": "position",
+   "value": 10.0,
+   "faces": [
+    22
+   ],
+   "feature": 3,
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 77,
+   "kind": "position",
+   "value": 44.0,
+   "faces": [
+    26
+   ],
+   "feature": 3,
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 78,
+   "kind": "position",
+   "value": 32.0,
+   "faces": [
+    30,
+    36
+   ],
+   "feature": 3,
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 79,
+   "kind": "position",
+   "value": 22.0,
+   "faces": [
+    31,
+    35
+   ],
+   "feature": 3,
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "hole axis to flat face"
+  },
+  {
+   "id": 80,
+   "kind": "spacing",
+   "value": 105.1095,
+   "faces": [
+    3,
+    4,
+    20,
+    21
+   ],
+   "features": [
+    1,
+    2
+   ],
+   "offset": [
+    38.0,
+    -98.0,
+    0.0
+   ],
+   "note": "axis to axis"
+  },
+  {
+   "id": 81,
+   "kind": "spacing",
+   "value": 76.0,
+   "faces": [
+    3,
+    5,
+    19,
+    21
+   ],
+   "features": [
+    1,
+    3
+   ],
+   "offset": [
+    76.0,
+    0.0,
+    0.0
+   ],
+   "note": "axis to axis"
+  },
+  {
+   "id": 82,
+   "kind": "spacing",
+   "value": 105.1095,
+   "faces": [
+    4,
+    5,
+    19,
+    20
+   ],
+   "features": [
+    2,
+    3
+   ],
+   "offset": [
+    38.0,
+    98.0,
+    0.0
+   ],
+   "note": "axis to axis"
+  },
+  {
+   "id": 83,
+   "kind": "angle",
+   "value": 21.344,
+   "faces": [
+    12,
+    13
+   ],
+   "normals_angle_deg": 21.344,
+   "convexity": "convex"
+  },
+  {
+   "id": 84,
+   "kind": "angle",
+   "value": 21.344,
+   "faces": [
+    17,
+    18
+   ],
+   "normals_angle_deg": 21.344,
+   "convexity": "convex"
+  },
+  {
+   "id": 85,
+   "kind": "angle",
+   "value": 17.1805,
+   "faces": [
+    25,
+    26
+   ],
+   "normals_angle_deg": 17.18,
+   "convexity": "concave"
+  },
+  {
+   "id": 86,
+   "kind": "size",
+   "value": 116.0,
+   "faces": [
+    13,
+    17
+   ],
+   "axis": "x"
+  },
+  {
+   "id": 87,
+   "kind": "size",
+   "value": 148.0,
+   "faces": [
+    15
+   ],
+   "axis": "y"
+  },
+  {
+   "id": 88,
+   "kind": "size",
+   "value": 105.0,
+   "faces": [
+    9
+   ],
+   "axis": "z"
+  }
+ ]
+}
