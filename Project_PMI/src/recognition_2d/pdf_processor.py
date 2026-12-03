@@ -1,4 +1,5 @@
 import fitz
+import pymupdf
 from pathlib import Path
 
 
@@ -34,10 +35,9 @@ def pdf_to_images(pdf_path, output_dir, dpi=250):
 if __name__ == "__main__":
 
     images = pdf_to_images(
-        "datasets/drawings_2d/sample.pdf",
-        "outputs/2d/rendered"
-    )
-
+    r"D:\ank_2026\Project_PMI\datasets\drawings_2d\wall bracket 2d drawing.pdf",
+    r"D:\ank_2026\Project_PMI\outputs\2d\rendered"
+)
     print("Generated images:")
 
     for image in images:
