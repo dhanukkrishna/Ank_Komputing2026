@@ -26,3 +26,4 @@ Slot = open-ended channel across a face; pocket = closed rectangle.
 | `build_graphs.py` | Converts STEP models into graph data |
 | `gnn_face_classification.ipynb` | GNN training and experimentation notebook |
 | `results/` | Intended location for results |
+| `model_imp.ipynb` | Checked the external file for feature recognition |
