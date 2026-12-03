@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-from pdf_processor import pdf_to_images
-from image_processor import validate_image
-from qwen_client import recognize_drawing
+from .pdf_processor import pdf_to_images
+from .image_processor import validate_image
+from .qwen_client import recognize_drawing
 
 
 def run_2d_recognition(input_path):

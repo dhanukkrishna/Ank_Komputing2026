@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from step_processor import load_step
+from .step_processor import load_step
 
 
 def run_3d_recognition(step_path):
