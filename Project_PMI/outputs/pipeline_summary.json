@@ -1,0 +1,23 @@
+{
+    "project": "Project_PMI",
+    "timestamp": "2026-12-05T09:05:21.940794",
+    "inputs": {
+        "2d": "D:\\ank_2026\\Project_PMI\\datasets\\drawings_2d\\drawing.png",
+        "3d": "D:\\ank_2026\\Project_PMI\\datasets\\models_3d\\model.STEP",
+        "gcn_checkpoint": "D:\\ank_2026\\Project_PMI\\models\\gcn_mfcad.pt"
+    },
+    "execution": {
+        "2d": {
+            "status": "success",
+            "total_pages": 1,
+            "successful_pages": 1,
+            "output": "D:\\ank_2026\\Project_PMI\\outputs\\2d\\2d_recognition.json"
+        },
+        "3d": {
+            "status": "success",
+            "total_faces": 60,
+            "recognized_faces": 60,
+            "output": "D:\\ank_2026\\Project_PMI\\outputs\\3d\\3d_recognition.json"
+        }
+    }
+}

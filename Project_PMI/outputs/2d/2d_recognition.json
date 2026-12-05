@@ -313,9 +313,9 @@
             "Some leader-line associations (e.g., which Ø16 hole) are inferred from geometry."
         ],
         "page_number": 1,
-        "source_image": "D:\\ank_2026\\Project_PMI\\outputs\\2d\\rendered\\page_1.png",
+        "source_image": "D:\\ank_2026\\Project_PMI\\datasets\\drawings_2d\\drawing.png",
         "image_info": {
-            "filename": "page_1.png",
+            "filename": "drawing.png",
             "width": 2750,
             "height": 2125,
             "format": "PNG",
