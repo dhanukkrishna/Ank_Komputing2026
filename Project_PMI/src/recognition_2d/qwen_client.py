@@ -132,9 +132,9 @@ Requirements:
 
         content = choice["message"]["content"]
 
-        print("\n========== RAW QWEN RESPONSE ==========")
+        print("\n RAW QWEN RESPONSE ")
         print(content)
-        print("\n========== END RAW RESPONSE ==========")
+        print("\n END RAW RESPONSE ")
 
         return extract_json(content)
 
