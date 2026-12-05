@@ -53,9 +53,9 @@ from src.recognition_3d.recognize_3d import Recognize3D
 
 def main():
 
-    print("\n" + "=" * 60)
+    
     print("       2D-3D CAD FEATURE RECOGNITION PIPELINE")
-    print("=" * 60)
+   
 
     if not RUN_2D and not RUN_3D:
         raise ValueError("Both RUN_2D and RUN_3D are disabled.")
@@ -74,9 +74,9 @@ def main():
     
     if RUN_2D:
 
-        print("\n" + "-" * 50)
+        
         print("STARTING 2D RECOGNITION")
-        print("-" * 50)
+        
 
         try:
 
@@ -121,9 +121,9 @@ def main():
     
     if RUN_3D:
 
-        print("\n" + "-" * 50)
+        
         print("STARTING 3D RECOGNITION")
-        print("-" * 50)
+       
 
         try:
 
@@ -183,9 +183,9 @@ def main():
 
     #  FINAL STATUS
     
-    # print("\n" + "=" * 60)
+    
     print("PIPELINE EXECUTION SUMMARY")
-    # print("=" * 60)
+    
 
     for stage, result in summary["execution"].items():
         print(f"{stage.upper()}: {result['status']}")
