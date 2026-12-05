@@ -1,0 +1,326 @@
+[
+    {
+        "drawing_metadata": {
+            "title": "Wall Bracket",
+            "project": "Wall Bracket",
+            "part_number": "001",
+            "material": "Cast Stainless Steel",
+            "weight": "1790.03g",
+            "scale": "1:2",
+            "units": "MMGS",
+            "sheet": "1 of 1",
+            "date": "11/29/26",
+            "revision": null,
+            "standard": "ISO",
+            "sheet_size": "A3",
+            "drawn_by": "Z 7 X",
+            "checked_approved_by": "Z 7 X",
+            "design_by": null,
+            "client": null,
+            "company": "Z 7 X CAD",
+            "contact": "z7xcad@gmail.com",
+            "finish": "No Finish"
+        },
+        "views": [
+            {
+                "view_id": "V1",
+                "type": "front/mounting-face view",
+                "location": "upper left",
+                "description": "Mounting plate face with three holes and central boss/pin"
+            },
+            {
+                "view_id": "V2",
+                "type": "side view",
+                "location": "top center",
+                "description": "Profile showing plate thickness, boss and gusset"
+            },
+            {
+                "view_id": "V3",
+                "type": "bottom/end view",
+                "location": "lower left",
+                "description": "View along boss axis showing Ø20 hole and gusset"
+            },
+            {
+                "view_id": "V4",
+                "type": "isometric view",
+                "location": "right",
+                "description": "3D shaded model of bracket"
+            }
+        ],
+        "geometric_features": [
+            {
+                "feature_id": "F1",
+                "view_id": "V1",
+                "type": "mounting plate",
+                "description": "Plate with rounded bottom (R30) and two top mounting holes plus one bottom hole"
+            },
+            {
+                "feature_id": "F2",
+                "view_id": "V1",
+                "type": "through holes",
+                "description": "Three Ø16 thru holes"
+            },
+            {
+                "feature_id": "F3",
+                "view_id": "V1",
+                "type": "central boss/pin",
+                "description": "Cylindrical boss Ø32 with rectangular slot/gusset"
+            },
+            {
+                "feature_id": "F4",
+                "view_id": "V2",
+                "type": "boss",
+                "description": "Cylindrical boss projecting from plate"
+            },
+            {
+                "feature_id": "F5",
+                "view_id": "V2",
+                "type": "gusset/rib",
+                "description": "Triangular rib with fillets R12 and R10"
+            },
+            {
+                "feature_id": "F6",
+                "view_id": "V3",
+                "type": "bore",
+                "description": "Ø20 hole through boss"
+            },
+            {
+                "feature_id": "F7",
+                "view_id": "V3",
+                "type": "gusset",
+                "description": "Triangular rib with R10 fillets at base"
+            }
+        ],
+        "dimensions": [
+            {
+                "view_id": "V1",
+                "value": "116",
+                "type": "linear",
+                "feature": "plate overall width"
+            },
+            {
+                "view_id": "V1",
+                "value": "10",
+                "type": "linear",
+                "feature": "top hole spacing (left to center)"
+            },
+            {
+                "view_id": "V1",
+                "value": "20",
+                "type": "linear",
+                "feature": "top hole spacing (center to right)"
+            },
+            {
+                "view_id": "V1",
+                "value": "20",
+                "type": "linear",
+                "feature": "top edge to hole center"
+            },
+            {
+                "view_id": "V1",
+                "value": "10",
+                "type": "linear",
+                "feature": "slot vertical offset"
+            },
+            {
+                "view_id": "V1",
+                "value": "98",
+                "type": "linear",
+                "feature": "top holes to bottom hole"
+            },
+            {
+                "view_id": "V1",
+                "value": "Ø16 THRU X 3",
+                "type": "diameter",
+                "feature": "mounting holes"
+            },
+            {
+                "view_id": "V1",
+                "value": "Ø32",
+                "type": "diameter",
+                "feature": "central boss"
+            },
+            {
+                "view_id": "V1",
+                "value": "R30",
+                "type": "radius",
+                "feature": "plate bottom"
+            },
+            {
+                "view_id": "V2",
+                "value": "85",
+                "type": "linear",
+                "feature": "boss length from plate"
+            },
+            {
+                "view_id": "V2",
+                "value": "10",
+                "type": "linear",
+                "feature": "plate thickness"
+            },
+            {
+                "view_id": "V2",
+                "value": "8",
+                "type": "linear",
+                "feature": "boss flange height"
+            },
+            {
+                "view_id": "V2",
+                "value": "54",
+                "type": "linear",
+                "feature": "boss outer diameter"
+            },
+            {
+                "view_id": "V2",
+                "value": "10",
+                "type": "linear",
+                "feature": "top hole vertical position"
+            },
+            {
+                "view_id": "V2",
+                "value": "42",
+                "type": "linear",
+                "feature": "gusset top offset"
+            },
+            {
+                "view_id": "V2",
+                "value": "148",
+                "type": "linear",
+                "feature": "plate overall height"
+            },
+            {
+                "view_id": "V2",
+                "value": "67.62",
+                "type": "linear",
+                "feature": "bottom hole to plate top"
+            },
+            {
+                "view_id": "V2",
+                "value": "R12",
+                "type": "radius",
+                "feature": "gusset top fillet"
+            },
+            {
+                "view_id": "V2",
+                "value": "R10",
+                "type": "radius",
+                "feature": "gusset bottom fillet"
+            },
+            {
+                "view_id": "V3",
+                "value": "Ø20",
+                "type": "diameter",
+                "feature": "boss bore"
+            },
+            {
+                "view_id": "V3",
+                "value": "R20",
+                "type": "radius",
+                "feature": "boss outer"
+            },
+            {
+                "view_id": "V3",
+                "value": "R10",
+                "type": "radius",
+                "feature": "gusset left fillet"
+            },
+            {
+                "view_id": "V3",
+                "value": "R10",
+                "type": "radius",
+                "feature": "gusset right fillet"
+            },
+            {
+                "view_id": "V3",
+                "value": "92",
+                "type": "linear",
+                "feature": "gusset base width"
+            }
+        ],
+        "gdt_annotations": [
+            {
+                "view_id": "V3",
+                "symbol": "position",
+                "tolerance": "0.2",
+                "datum_reference": "A",
+                "applied_to": "Ø20 bore"
+            },
+            {
+                "view_id": "V3",
+                "symbol": "datum",
+                "datum_reference": "A",
+                "applied_to": "mounting plate face"
+            }
+        ],
+        "text_annotations": [
+            {
+                "view_id": "V1",
+                "text": "Ø16 THRU X 3"
+            },
+            {
+                "view_id": "V1",
+                "text": "R30"
+            },
+            {
+                "view_id": "V2",
+                "text": "R12"
+            },
+            {
+                "view_id": "V2",
+                "text": "R10"
+            },
+            {
+                "view_id": "V3",
+                "text": "Ø20"
+            },
+            {
+                "view_id": "V3",
+                "text": "R20"
+            },
+            {
+                "view_id": "V3",
+                "text": "R10"
+            },
+            {
+                "view_id": "title_block",
+                "text": "GENERAL TOLERANCES - ISO 2768-1:1989, CLASS m"
+            },
+            {
+                "view_id": "title_block",
+                "text": "ALL UNTOLERANCED SHALL CONFORM TO ISO 2768-1:1989 TOLERANCE CLASS m"
+            },
+            {
+                "view_id": "title_block",
+                "text": "Finish: No Finish"
+            },
+            {
+                "view_id": "title_block",
+                "text": "REVISIONS (ZONE/REV./DESCRIPTION/DATE/APPROVED - empty)"
+            }
+        ],
+        "manufacturing_notes": [
+            "GENERAL TOLERANCES - ISO 2768-1:1989, CLASS m",
+            "ALL UNTOLERANCED SHALL CONFORM TO ISO 2768-1:1989 TOLERANCE CLASS m",
+            "Finish: No Finish",
+            "General tolerance table: 0.5-3 = ±0.1; 3-6 = ±0.1; 6-30 = ±0.2; 30-120 = ±0.3; 120-400 = ±0.5"
+        ],
+        "uncertainties": [
+            "View names (front/side/bottom) are inferred from projection layout.",
+            "Datum A is shown in V3; its association with the plate face is inferred.",
+            "The 'UNITES' label in title block is likely a typo for 'UNITS'.",
+            "Date '11/29/26' format and year interpretation uncertain.",
+            "Revision field is empty; no revision number available.",
+            "Some leader-line associations (e.g., which Ø16 hole) are inferred from geometry."
+        ],
+        "page_number": 1,
+        "source_image": "D:\\ank_2026\\Project_PMI\\outputs\\2d\\rendered\\page_1.png",
+        "image_info": {
+            "filename": "page_1.png",
+            "width": 2750,
+            "height": 2125,
+            "format": "PNG",
+            "mode": "RGB"
+        },
+        "status": "success"
+    }
+]
