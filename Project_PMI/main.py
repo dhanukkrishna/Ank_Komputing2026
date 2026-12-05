@@ -1,48 +1,200 @@
 
-import argparse
+# Project_PMI/main.py
+
+import json
+from pathlib import Path
+from datetime import datetime
+
+# PROJECT CONFIGURATION
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+# Input files
+DRAWING_2D = (
+    PROJECT_ROOT
+    / "datasets"
+    / "drawings_2d"
+    / "drawing.png"
+)
+
+MODEL_3D = (
+    PROJECT_ROOT
+    / "datasets"
+    / "models_3d"
+    / "model.STEP"
+)
+
+# Trained GCN checkpoint
+GCN_CHECKPOINT = (
+    PROJECT_ROOT
+    / "models"
+    / "gcn_mfcad.pt"
+)
+
+# Output directories
+OUTPUT_ROOT = PROJECT_ROOT / "outputs"
+OUTPUT_2D = OUTPUT_ROOT / "2d"
+OUTPUT_3D = OUTPUT_ROOT / "3d"
+
+# Execution settings
+RUN_2D = True
+RUN_3D = True
+
+DEVICE = "cpu"
+
+
+# IMPORT RECOGNITION MODULES
 
 from src.recognition_2d.recognize_2d import run_2d_recognition
+from src.recognition_3d.recognize_3d import Recognize3D
 
+
+#  MAIN PIPELINE
 
 def main():
 
-    parser = argparse.ArgumentParser(
-        description="2D-3D CAD Feature Recognition"
-    )
+    print("\n" + "=" * 60)
+    print("       2D-3D CAD FEATURE RECOGNITION PIPELINE")
+    print("=" * 60)
 
-    parser.add_argument(
-        "--mode",
-        choices=["2d", "3d", "both"],
-        required=True
-    )
+    if not RUN_2D and not RUN_3D:
+        raise ValueError("Both RUN_2D and RUN_3D are disabled.")
 
-    parser.add_argument("--drawing")
-    parser.add_argument("--step")
+    OUTPUT_2D.mkdir(parents=True, exist_ok=True)
+    OUTPUT_3D.mkdir(parents=True, exist_ok=True)
 
-    args = parser.parse_args()
+    summary = {
+        "project": "Project_PMI",
+        "timestamp": datetime.now().isoformat(),
+        "inputs": {},
+        "execution": {}
+    }
 
-    # 2D recognition
-    if args.mode in ["2d", "both"]:
+    # 2D RECOGNITION USING QWEN VISION
+    
+    if RUN_2D:
 
-        if not args.drawing:
-            parser.error("--drawing is required for 2D recognition")
+        print("\n" + "-" * 50)
+        print("STARTING 2D RECOGNITION")
+        print("-" * 50)
 
-        print("\nStarting 2D recognition...")
+        try:
 
-        run_2d_recognition(args.drawing)
+            if not DRAWING_2D.is_file():
+                raise FileNotFoundError(
+                    f"2D drawing not found: {DRAWING_2D}"
+                )
 
-    # Import the 3D module only when needed
-    if args.mode in ["3d", "both"]:
+            summary["inputs"]["2d"] = str(DRAWING_2D)
 
-        if not args.step:
-            parser.error("--step is required for 3D recognition")
+            results_2d = run_2d_recognition(DRAWING_2D)
 
-        from src.recognition_3d.recognize_3d import run_3d_recognition
+            successful = sum(
+                page.get("status") == "success"
+                for page in results_2d
+            )
 
-        print("\nStarting 3D recognition...")
+            summary["execution"]["2d"] = {
+                "status": (
+                    "success"
+                    if successful == len(results_2d)
+                    else "completed_with_errors"
+                ),
+                "total_pages": len(results_2d),
+                "successful_pages": successful,
+                "output": str(
+                    OUTPUT_2D / "2d_recognition.json"
+                )
+            }
 
-        run_3d_recognition(args.step)
+        except Exception as error:
 
+            print("\n2D recognition failed:", error)
+
+            summary["execution"]["2d"] = {
+                "status": "failed",
+                "error": str(error)
+            }
+
+    
+    #  3D RECOGNITION USING TRAINED GCN
+    
+    if RUN_3D:
+
+        print("\n" + "-" * 50)
+        print("STARTING 3D RECOGNITION")
+        print("-" * 50)
+
+        try:
+
+            if not MODEL_3D.is_file():
+                raise FileNotFoundError(
+                    f"3D STEP file not found: {MODEL_3D}"
+                )
+
+            if not GCN_CHECKPOINT.is_file():
+                raise FileNotFoundError(
+                    f"GCN checkpoint not found: {GCN_CHECKPOINT}"
+                )
+
+            summary["inputs"]["3d"] = str(MODEL_3D)
+            summary["inputs"]["gcn_checkpoint"] = str(
+                GCN_CHECKPOINT
+            )
+
+            recognizer = Recognize3D(
+                step_path=MODEL_3D,
+                checkpoint_path=GCN_CHECKPOINT,
+                output_dir=OUTPUT_3D,
+                device=DEVICE
+            )
+
+            results_3d = recognizer.run()
+
+            summary["execution"]["3d"] = {
+                "status": "success",
+                "total_faces": results_3d["statistics"]["total_faces"],
+                "recognized_faces": results_3d["statistics"]["recognized_faces"],
+                "output": str(
+                    OUTPUT_3D / "3d_recognition.json"
+                )
+            }
+
+        except Exception as error:
+
+            print("\n3D recognition failed:", error)
+
+            summary["execution"]["3d"] = {
+                "status": "failed",
+                "error": str(error)
+            }
+
+    #  SAVE PIPELINE SUMMARY
+    
+    summary_path = OUTPUT_ROOT / "pipeline_summary.json"
+
+    with open(summary_path, "w", encoding="utf-8") as file:
+        json.dump(
+            summary,
+            file,
+            indent=4,
+            ensure_ascii=False
+        )
+
+    #  FINAL STATUS
+    
+    # print("\n" + "=" * 60)
+    print("PIPELINE EXECUTION SUMMARY")
+    # print("=" * 60)
+
+    for stage, result in summary["execution"].items():
+        print(f"{stage.upper()}: {result['status']}")
+
+    print("\nPipeline summary:", summary_path)
+    print("\nExecution finished.")
+
+
+# ENTRY POINT
 
 if __name__ == "__main__":
     main()
