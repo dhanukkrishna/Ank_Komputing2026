@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D–3D PMI Viewer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: #f9fafb;
+        }
+
+        header {
+            padding: 14px 22px;
+            background: #1f2937;
+            border-bottom: 1px solid #374151;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        #layout {
+            display: flex;
+            height: calc(100vh - 54px);
+        }
+
+        #viewer {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #panel {
+            width: 280px;
+            padding: 20px;
+            background: #1f2937;
+            border-left: 1px solid #374151;
+            overflow-y: auto;
+        }
+
+        #panel h3 {
+            margin-top: 0;
+        }
+
+        .property {
+            margin: 14px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #374151;
+        }
+
+        .key {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .value {
+            margin-top: 5px;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        #status {
+            color: #9ca3af;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 700px) {
+            #layout {
+                flex-direction: column;
+            }
+
+            #viewer {
+                min-height: 60vh;
+            }
+
+            #panel {
+                width: auto;
+                height: 230px;
+            }
+        }
+    </style>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <h2>2D–3D PMI Visualization — Wall Bracket</h2>
+</header>
+
+<div id="layout">
+    <div id="viewer"></div>
+
+    <aside id="panel">
+        <h3>Face Information</h3>
+
+        <div class="property">
+            <div class="key">Selection</div>
+            <div class="value" id="faceId">No face selected</div>
+        </div>
+
+        <div class="property">
+            <div class="key">Surface Type</div>
+            <div class="value" id="surfaceType">—</div>
+        </div>
+
+        <div class="property">
+            <div class="key">Radius</div>
+            <div class="value" id="radius">—</div>
+        </div>
+
+        <div class="property">
+            <div class="key">Triangles</div>
+            <div class="value" id="triangles">—</div>
+        </div>
+
+        <div class="property">
+            <div class="key">Vertices</div>
+            <div class="value" id="vertices">—</div>
+        </div>
+
+        <div id="status">Loading model...</div>
+    </aside>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const viewer = document.getElementById("viewer");
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x111827);
+
+const camera = new THREE.PerspectiveCamera(
+    45,
+    viewer.clientWidth / viewer.clientHeight,
+    0.1,
+    100000
+);
+
+camera.position.set(200, 200, 200);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(viewer.clientWidth, viewer.clientHeight);
+viewer.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x475569, 2));
+
+const light = new THREE.DirectionalLight(0xffffff, 2);
+light.position.set(200, 300, 200);
+scene.add(light);
+
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+let faceMetadata = {};
+let selectableMeshes = [];
+let selectedMesh = null;
+let originalMaterial = null;
+
+const status = document.getElementById("status");
+
+function updatePanel(face) {
+    const id = face.userData.faceId;
+    const data = faceMetadata[String(id)];
+
+    document.getElementById("faceId").textContent =
+        `Face ${id}`;
+
+    if (!data) {
+        document.getElementById("surfaceType").textContent = "Metadata unavailable";
+        document.getElementById("radius").textContent = "—";
+        document.getElementById("triangles").textContent = "—";
+        document.getElementById("vertices").textContent = "—";
+        return;
+    }
+
+    document.getElementById("surfaceType").textContent =
+        data.surface_type ?? "Unknown";
+
+    document.getElementById("radius").textContent =
+        data.radius === null || data.radius === undefined
+            ? "Not applicable"
+            : `${Number(data.radius).toFixed(3)} model units`;
+
+    document.getElementById("triangles").textContent =
+        data.triangle_count ?? "—";
+
+    document.getElementById("vertices").textContent =
+        data.vertex_count ?? "—";
+}
+
+function restoreSelection() {
+    if (selectedMesh && originalMaterial) {
+        selectedMesh.material = originalMaterial;
+    }
+
+    selectedMesh = null;
+    originalMaterial = null;
+}
+
+const loader = new GLTFLoader();
+
+Promise.all([
+    new Promise((resolve, reject) => {
+        loader.load(
+            "../outputs/visualization/model.glb",
+            resolve,
+            undefined,
+            reject
+        );
+    }),
+    fetch("../outputs/visualization/face_metadata.json")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not load face metadata.");
+            }
+            return response.json();
+        })
+])
+.then(([gltf, metadata]) => {
+    faceMetadata = metadata;
+
+    const model = gltf.scene;
+    scene.add(model);
+
+    model.traverse(object => {
+        if (!object.isMesh) return;
+
+        const match = object.name.match(/face_(\d+)/i);
+
+        if (match) {
+            object.userData.faceId = Number(match[1]);
+            selectableMeshes.push(object);
+        }
+    });
+
+    const bounds = new THREE.Box3().setFromObject(model);
+    const center = bounds.getCenter(new THREE.Vector3());
+    const size = bounds.getSize(new THREE.Vector3());
+    const maxDimension = Math.max(size.x, size.y, size.z);
+
+    model.position.sub(center);
+
+    camera.position.set(
+        maxDimension * 1.5,
+        maxDimension * 1.5,
+        maxDimension * 1.5
+    );
+
+    camera.near = Math.max(maxDimension / 1000, 0.01);
+    camera.far = maxDimension * 100;
+    camera.updateProjectionMatrix();
+
+    controls.target.set(0, 0, 0);
+    controls.update();
+
+    status.textContent =
+        `Model loaded: ${selectableMeshes.length} selectable faces`;
+})
+.catch(error => {
+    console.error(error);
+    status.textContent = `Loading error: ${error.message}`;
+});
+
+renderer.domElement.addEventListener("click", event => {
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(mouse, camera);
+
+    const hits = raycaster.intersectObjects(selectableMeshes, false);
+
+    if (hits.length === 0) return;
+
+    const mesh = hits[0].object;
+
+    restoreSelection();
+
+    selectedMesh = mesh;
+    originalMaterial = mesh.material;
+
+    mesh.material = mesh.material.clone();
+    mesh.material.color.set(0xffa500);
+    mesh.material.emissive.set(0x553300);
+
+    updatePanel(mesh);
+});
+
+window.addEventListener("resize", () => {
+    const width = viewer.clientWidth;
+    const height = viewer.clientHeight;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
+});
+
+function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+}
+
+animate();
+</script>
+
+</body>
+</html>
