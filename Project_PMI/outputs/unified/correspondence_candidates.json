@@ -15,7 +15,7 @@
             "dimension_text": "\u00d816 THRU X 3",
             "target_diameter": 16.0,
             "expected_count": 3,
-            "view": null,
+            "view": "V1",
             "status": "candidate_count_matches",
             "candidates": [
                 {
@@ -103,7 +103,7 @@
             "dimension_text": "\u00d832",
             "target_diameter": 32.0,
             "expected_count": 1,
-            "view": null,
+            "view": "V1",
             "status": "likely_single_match",
             "candidates": [
                 {
@@ -138,7 +138,7 @@
             "dimension_text": "\u00d820",
             "target_diameter": 20.0,
             "expected_count": 1,
-            "view": null,
+            "view": "V3",
             "status": "likely_single_match",
             "candidates": [
                 {
