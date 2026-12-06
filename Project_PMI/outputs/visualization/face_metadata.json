@@ -1,0 +1,482 @@
+{
+    "1": {
+        "face_id": 1,
+        "mesh_name": "face_001",
+        "surface_type": "Torus",
+        "radius": null,
+        "triangle_count": 277,
+        "vertex_count": 159
+    },
+    "2": {
+        "face_id": 2,
+        "mesh_name": "face_002",
+        "surface_type": "Cylinder",
+        "radius": 9.999999999999995,
+        "triangle_count": 26,
+        "vertex_count": 28
+    },
+    "3": {
+        "face_id": 3,
+        "mesh_name": "face_003",
+        "surface_type": "Cylinder",
+        "radius": 20.000000000000018,
+        "triangle_count": 24,
+        "vertex_count": 26
+    },
+    "4": {
+        "face_id": 4,
+        "mesh_name": "face_004",
+        "surface_type": "Cylinder",
+        "radius": 8.0,
+        "triangle_count": 26,
+        "vertex_count": 28
+    },
+    "5": {
+        "face_id": 5,
+        "mesh_name": "face_005",
+        "surface_type": "Cylinder",
+        "radius": 8.000000000000009,
+        "triangle_count": 26,
+        "vertex_count": 28
+    },
+    "6": {
+        "face_id": 6,
+        "mesh_name": "face_006",
+        "surface_type": "Cylinder",
+        "radius": 8.0,
+        "triangle_count": 26,
+        "vertex_count": 28
+    },
+    "7": {
+        "face_id": 7,
+        "mesh_name": "face_007",
+        "surface_type": "Cylinder",
+        "radius": 16.0,
+        "triangle_count": 52,
+        "vertex_count": 54
+    },
+    "8": {
+        "face_id": 8,
+        "mesh_name": "face_008",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 6,
+        "vertex_count": 8
+    },
+    "9": {
+        "face_id": 9,
+        "mesh_name": "face_009",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 6,
+        "vertex_count": 8
+    },
+    "10": {
+        "face_id": 10,
+        "mesh_name": "face_010",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 111,
+        "vertex_count": 107
+    },
+    "11": {
+        "face_id": 11,
+        "mesh_name": "face_011",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 123,
+        "vertex_count": 119
+    },
+    "12": {
+        "face_id": 12,
+        "mesh_name": "face_012",
+        "surface_type": "Cylinder",
+        "radius": 29.999999999999996,
+        "triangle_count": 20,
+        "vertex_count": 22
+    },
+    "13": {
+        "face_id": 13,
+        "mesh_name": "face_013",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 2,
+        "vertex_count": 4
+    },
+    "14": {
+        "face_id": 14,
+        "mesh_name": "face_014",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 2,
+        "vertex_count": 4
+    },
+    "15": {
+        "face_id": 15,
+        "mesh_name": "face_015",
+        "surface_type": "Cylinder",
+        "radius": 13.000000000000005,
+        "triangle_count": 14,
+        "vertex_count": 16
+    },
+    "16": {
+        "face_id": 16,
+        "mesh_name": "face_016",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 4,
+        "vertex_count": 6
+    },
+    "17": {
+        "face_id": 17,
+        "mesh_name": "face_017",
+        "surface_type": "Cylinder",
+        "radius": 13.000000000000005,
+        "triangle_count": 14,
+        "vertex_count": 16
+    },
+    "18": {
+        "face_id": 18,
+        "mesh_name": "face_018",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 2,
+        "vertex_count": 4
+    },
+    "19": {
+        "face_id": 19,
+        "mesh_name": "face_019",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 2,
+        "vertex_count": 4
+    },
+    "20": {
+        "face_id": 20,
+        "mesh_name": "face_020",
+        "surface_type": "Cylinder",
+        "radius": 8.0,
+        "triangle_count": 26,
+        "vertex_count": 28
+    },
+    "21": {
+        "face_id": 21,
+        "mesh_name": "face_021",
+        "surface_type": "Cylinder",
+        "radius": 8.000000000000009,
+        "triangle_count": 26,
+        "vertex_count": 28
+    },
+    "22": {
+        "face_id": 22,
+        "mesh_name": "face_022",
+        "surface_type": "Cylinder",
+        "radius": 8.0,
+        "triangle_count": 26,
+        "vertex_count": 28
+    },
+    "23": {
+        "face_id": 23,
+        "mesh_name": "face_023",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 53,
+        "vertex_count": 53
+    },
+    "24": {
+        "face_id": 24,
+        "mesh_name": "face_024",
+        "surface_type": "Cylinder",
+        "radius": 12.0,
+        "triangle_count": 25,
+        "vertex_count": 27
+    },
+    "25": {
+        "face_id": 25,
+        "mesh_name": "face_025",
+        "surface_type": "Cylinder",
+        "radius": 9.999999999999998,
+        "triangle_count": 17,
+        "vertex_count": 19
+    },
+    "26": {
+        "face_id": 26,
+        "mesh_name": "face_026",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 2,
+        "vertex_count": 4
+    },
+    "27": {
+        "face_id": 27,
+        "mesh_name": "face_027",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 53,
+        "vertex_count": 53
+    },
+    "28": {
+        "face_id": 28,
+        "mesh_name": "face_028",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 9,
+        "vertex_count": 11
+    },
+    "29": {
+        "face_id": 29,
+        "mesh_name": "face_029",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 9,
+        "vertex_count": 11
+    },
+    "30": {
+        "face_id": 30,
+        "mesh_name": "face_030",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 2,
+        "vertex_count": 4
+    },
+    "31": {
+        "face_id": 31,
+        "mesh_name": "face_031",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 8,
+        "vertex_count": 10
+    },
+    "32": {
+        "face_id": 32,
+        "mesh_name": "face_032",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 8,
+        "vertex_count": 10
+    },
+    "33": {
+        "face_id": 33,
+        "mesh_name": "face_033",
+        "surface_type": "Cylinder",
+        "radius": 10.000000000000004,
+        "triangle_count": 17,
+        "vertex_count": 19
+    },
+    "34": {
+        "face_id": 34,
+        "mesh_name": "face_034",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 2,
+        "vertex_count": 4
+    },
+    "35": {
+        "face_id": 35,
+        "mesh_name": "face_035",
+        "surface_type": "Cylinder",
+        "radius": 10.000000000000004,
+        "triangle_count": 17,
+        "vertex_count": 19
+    },
+    "36": {
+        "face_id": 36,
+        "mesh_name": "face_036",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 8,
+        "vertex_count": 10
+    },
+    "37": {
+        "face_id": 37,
+        "mesh_name": "face_037",
+        "surface_type": "Plane",
+        "radius": null,
+        "triangle_count": 8,
+        "vertex_count": 10
+    },
+    "38": {
+        "face_id": 38,
+        "mesh_name": "face_038",
+        "surface_type": "Cylinder",
+        "radius": 20.000000000000004,
+        "triangle_count": 48,
+        "vertex_count": 50
+    },
+    "39": {
+        "face_id": 39,
+        "mesh_name": "face_039",
+        "surface_type": "Cylinder",
+        "radius": 20.000000000000018,
+        "triangle_count": 24,
+        "vertex_count": 26
+    },
+    "40": {
+        "face_id": 40,
+        "mesh_name": "face_040",
+        "surface_type": "Cylinder",
+        "radius": 9.999999999999995,
+        "triangle_count": 26,
+        "vertex_count": 28
+    },
+    "41": {
+        "face_id": 41,
+        "mesh_name": "face_041",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 12,
+        "vertex_count": 14
+    },
+    "42": {
+        "face_id": 42,
+        "mesh_name": "face_042",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 13,
+        "vertex_count": 15
+    },
+    "43": {
+        "face_id": 43,
+        "mesh_name": "face_043",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 13,
+        "vertex_count": 15
+    },
+    "44": {
+        "face_id": 44,
+        "mesh_name": "face_044",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 17,
+        "vertex_count": 19
+    },
+    "45": {
+        "face_id": 45,
+        "mesh_name": "face_045",
+        "surface_type": "Sphere",
+        "radius": 4.0,
+        "triangle_count": 56,
+        "vertex_count": 40
+    },
+    "46": {
+        "face_id": 46,
+        "mesh_name": "face_046",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 15,
+        "vertex_count": 17
+    },
+    "47": {
+        "face_id": 47,
+        "mesh_name": "face_047",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 16,
+        "vertex_count": 18
+    },
+    "48": {
+        "face_id": 48,
+        "mesh_name": "face_048",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 12,
+        "vertex_count": 14
+    },
+    "49": {
+        "face_id": 49,
+        "mesh_name": "face_049",
+        "surface_type": "Cylinder",
+        "radius": 4.0000000000000036,
+        "triangle_count": 11,
+        "vertex_count": 13
+    },
+    "50": {
+        "face_id": 50,
+        "mesh_name": "face_050",
+        "surface_type": "Sphere",
+        "radius": 4.0,
+        "triangle_count": 56,
+        "vertex_count": 40
+    },
+    "51": {
+        "face_id": 51,
+        "mesh_name": "face_051",
+        "surface_type": "Torus",
+        "radius": null,
+        "triangle_count": 370,
+        "vertex_count": 218
+    },
+    "52": {
+        "face_id": 52,
+        "mesh_name": "face_052",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 16,
+        "vertex_count": 18
+    },
+    "53": {
+        "face_id": 53,
+        "mesh_name": "face_053",
+        "surface_type": "Cylinder",
+        "radius": 4.0000000000000036,
+        "triangle_count": 12,
+        "vertex_count": 14
+    },
+    "54": {
+        "face_id": 54,
+        "mesh_name": "face_054",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 13,
+        "vertex_count": 15
+    },
+    "55": {
+        "face_id": 55,
+        "mesh_name": "face_055",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 12,
+        "vertex_count": 14
+    },
+    "56": {
+        "face_id": 56,
+        "mesh_name": "face_056",
+        "surface_type": "Torus",
+        "radius": null,
+        "triangle_count": 273,
+        "vertex_count": 157
+    },
+    "57": {
+        "face_id": 57,
+        "mesh_name": "face_057",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 16,
+        "vertex_count": 18
+    },
+    "58": {
+        "face_id": 58,
+        "mesh_name": "face_058",
+        "surface_type": "Sphere",
+        "radius": 4.0,
+        "triangle_count": 56,
+        "vertex_count": 40
+    },
+    "59": {
+        "face_id": 59,
+        "mesh_name": "face_059",
+        "surface_type": "Cylinder",
+        "radius": 4.0,
+        "triangle_count": 16,
+        "vertex_count": 18
+    },
+    "60": {
+        "face_id": 60,
+        "mesh_name": "face_060",
+        "surface_type": "Sphere",
+        "radius": 4.0,
+        "triangle_count": 56,
+        "vertex_count": 40
+    }
+}

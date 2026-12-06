@@ -1,0 +1,197 @@
+{
+    "method": "cylindrical_radius_and_axis_grouping",
+    "total_cylindrical_groups": 23,
+    "correspondences": [
+        {
+            "drawing_feature": "mounting holes",
+            "drawing_dimension": "\u00d816 THRU X 3",
+            "expected_diameter": 16.0,
+            "expected_count": 3,
+            "candidate_groups": [
+                {
+                    "face_ids": [
+                        3,
+                        21
+                    ],
+                    "radius": 8.0,
+                    "diameter": 16.0,
+                    "axis_origin": [
+                        -38.00000000000001,
+                        -20.000000000000004,
+                        10.0
+                    ],
+                    "axis_direction": [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ],
+                    "face_count": 2,
+                    "radius_error": 0.0,
+                    "score": 1.0
+                },
+                {
+                    "face_ids": [
+                        4,
+                        20
+                    ],
+                    "radius": 8.000000000000009,
+                    "diameter": 16.000000000000018,
+                    "axis_origin": [
+                        1.9745261801896825e-14,
+                        -118.0,
+                        10.0
+                    ],
+                    "axis_direction": [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ],
+                    "face_count": 2,
+                    "radius_error": 8.881784197001252e-15,
+                    "score": 0.9999999999998224
+                },
+                {
+                    "face_ids": [
+                        5,
+                        19
+                    ],
+                    "radius": 8.0,
+                    "diameter": 16.0,
+                    "axis_origin": [
+                        38.00000000000001,
+                        -20.000000000000004,
+                        10.0
+                    ],
+                    "axis_direction": [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ],
+                    "face_count": 2,
+                    "radius_error": 0.0,
+                    "score": 1.0
+                }
+            ],
+            "status": "candidate_found"
+        },
+        {
+            "drawing_feature": "central boss",
+            "drawing_dimension": "\u00d832",
+            "expected_diameter": 32.0,
+            "expected_count": 1,
+            "candidate_groups": [
+                {
+                    "face_ids": [
+                        6
+                    ],
+                    "radius": 16.0,
+                    "diameter": 32.0,
+                    "axis_origin": [
+                        0.0,
+                        -64.0,
+                        -75.00000000000001
+                    ],
+                    "axis_direction": [
+                        0.0,
+                        1.0,
+                        0.0
+                    ],
+                    "face_count": 1,
+                    "radius_error": 0.0,
+                    "score": 1.0
+                }
+            ],
+            "status": "candidate_found"
+        },
+        {
+            "drawing_feature": "boss bore",
+            "drawing_dimension": "\u00d820",
+            "expected_diameter": 20.0,
+            "expected_count": 1,
+            "candidate_groups": [
+                {
+                    "face_ids": [
+                        1,
+                        39
+                    ],
+                    "radius": 9.999999999999995,
+                    "diameter": 19.99999999999999,
+                    "axis_origin": [
+                        0.0,
+                        -148.0,
+                        -75.00000000000001
+                    ],
+                    "axis_direction": [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ],
+                    "face_count": 2,
+                    "radius_error": 5.329070518200751e-15,
+                    "score": 0.9999999999998934
+                },
+                {
+                    "face_ids": [
+                        24
+                    ],
+                    "radius": 9.999999999999998,
+                    "diameter": 19.999999999999996,
+                    "axis_origin": [
+                        5.0,
+                        -88.38,
+                        -10.0
+                    ],
+                    "axis_direction": [
+                        -1.0,
+                        -0.0,
+                        -0.0
+                    ],
+                    "face_count": 1,
+                    "radius_error": 1.7763568394002505e-15,
+                    "score": 0.9999999999999645
+                },
+                {
+                    "face_ids": [
+                        32
+                    ],
+                    "radius": 10.000000000000004,
+                    "diameter": 20.000000000000007,
+                    "axis_origin": [
+                        -47.51543970876103,
+                        -41.99999999999999,
+                        -10.0
+                    ],
+                    "axis_direction": [
+                        -0.0,
+                        -1.0,
+                        -0.0
+                    ],
+                    "face_count": 1,
+                    "radius_error": 3.552713678800501e-15,
+                    "score": 0.999999999999929
+                },
+                {
+                    "face_ids": [
+                        34
+                    ],
+                    "radius": 10.000000000000004,
+                    "diameter": 20.000000000000007,
+                    "axis_origin": [
+                        47.51543970876103,
+                        -41.99999999999999,
+                        -10.0
+                    ],
+                    "axis_direction": [
+                        -0.0,
+                        -1.0,
+                        -0.0
+                    ],
+                    "face_count": 1,
+                    "radius_error": 3.552713678800501e-15,
+                    "score": 0.999999999999929
+                }
+            ],
+            "status": "candidate_found"
+        }
+    ]
+}
