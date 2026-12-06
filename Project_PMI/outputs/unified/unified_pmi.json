@@ -2,14 +2,15 @@
     "metadata": {
         "project": "Wall Bracket",
         "part_number": "001",
-        "created_at": "2026-12-06T05:36:03.234421+00:00",
-        "integration_version": "1.0",
+        "created_at": "2026-12-06T15:40:35.254389+00:00",
+        "integration_version": "1.1",
         "units": "MMGS",
         "source": {
             "drawing": "D:\\ank_2026\\Project_PMI\\outputs\\2d\\2d_recognition.json",
             "analytic_geometry": "D:\\ank_2026\\Project_PMI\\outputs\\3d\\analytic_geometry.json",
             "recognition": "D:\\ank_2026\\Project_PMI\\outputs\\3d\\3d_recognition.json",
-            "correspondence": "D:\\ank_2026\\Project_PMI\\outputs\\unified\\correspondence_candidates.json"
+            "correspondence": "D:\\ank_2026\\Project_PMI\\outputs\\unified\\correspondence_candidates.json",
+            "radius_correspondence": "D:\\ank_2026\\Project_PMI\\outputs\\unified\\radius_correspondence_candidates.json"
         }
     },
     "drawing_metadata": {
@@ -3889,6 +3890,1028 @@
             "interpretation": "Candidate matches generated from geometric evidence. Scores are heuristic and are not probabilities."
         }
     ],
+    "3d_radius_correspondences": [
+        {
+            "annotation_id": "DIM_009",
+            "annotation_type": "radius_dimension",
+            "view_id": "V1",
+            "drawing_value": "R30",
+            "expected_radius": 30.0,
+            "drawing_feature_description": "plate bottom",
+            "status": "single_geometric_candidate",
+            "matching_method": [
+                "radius_value",
+                "view_axis_compatibility",
+                "cylindrical_surface_grouping",
+                "coaxial_axis_analysis"
+            ],
+            "semantic_assignment": "not_established",
+            "score_interpretation": "No probability or calibrated confidence is assigned.",
+            "candidates": [
+                {
+                    "face_ids": [
+                        11
+                    ],
+                    "face_count": 1,
+                    "radius_values": [
+                        29.999999999999996
+                    ],
+                    "mean_radius": 29.999999999999996,
+                    "total_area": 718.9632281779535,
+                    "axis": {
+                        "origin": [
+                            1.9745261801896825e-14,
+                            -118.0,
+                            10.0
+                        ],
+                        "direction": [
+                            -0.0,
+                            -0.0,
+                            -1.0
+                        ]
+                    },
+                    "connected_surface_groups": null,
+                    "candidate_type": null,
+                    "interpretation": null,
+                    "faces": [
+                        {
+                            "face_id": 11,
+                            "analytic_geometry": {
+                                "face_id": 11,
+                                "surface_type": "cylinder",
+                                "area": 718.9632281779535,
+                                "centroid": [
+                                    2.478757939646433e-14,
+                                    -141.3188671972974,
+                                    5.0
+                                ],
+                                "radius": 29.999999999999996,
+                                "axis_origin": [
+                                    1.9745261801896825e-14,
+                                    -118.0,
+                                    10.0
+                                ],
+                                "axis_direction": [
+                                    -0.0,
+                                    -0.0,
+                                    -1.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "excluded_candidates": []
+        },
+        {
+            "annotation_id": "DIM_018",
+            "annotation_type": "radius_dimension",
+            "view_id": "V2",
+            "drawing_value": "R12",
+            "expected_radius": 12.0,
+            "drawing_feature_description": "gusset top fillet",
+            "status": "single_geometric_candidate",
+            "matching_method": [
+                "radius_value",
+                "view_axis_compatibility",
+                "cylindrical_surface_grouping",
+                "coaxial_axis_analysis"
+            ],
+            "semantic_assignment": "not_established",
+            "score_interpretation": "No probability or calibrated confidence is assigned.",
+            "candidates": [
+                {
+                    "face_ids": [
+                        23
+                    ],
+                    "face_count": 1,
+                    "radius_values": [
+                        12.0
+                    ],
+                    "mean_radius": 12.0,
+                    "total_area": 188.82729940065275,
+                    "axis": {
+                        "origin": [
+                            5.0,
+                            2.0,
+                            -11.832159566199234
+                        ],
+                        "direction": [
+                            -1.0,
+                            -0.0,
+                            -0.0
+                        ]
+                    },
+                    "connected_surface_groups": null,
+                    "candidate_type": null,
+                    "interpretation": null,
+                    "faces": [
+                        {
+                            "face_id": 23,
+                            "analytic_geometry": {
+                                "face_id": 23,
+                                "surface_type": "cylinder",
+                                "area": 188.82729940065275,
+                                "centroid": [
+                                    1.645412233591953e-05,
+                                    -5.955700071745058,
+                                    -4.267790593891222
+                                ],
+                                "radius": 12.0,
+                                "axis_origin": [
+                                    5.0,
+                                    2.0,
+                                    -11.832159566199234
+                                ],
+                                "axis_direction": [
+                                    -1.0,
+                                    -0.0,
+                                    -0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "excluded_candidates": []
+        },
+        {
+            "annotation_id": "DIM_019",
+            "annotation_type": "radius_dimension",
+            "view_id": "V2",
+            "drawing_value": "R10",
+            "expected_radius": 10.0,
+            "drawing_feature_description": "gusset bottom fillet",
+            "status": "single_geometric_candidate",
+            "matching_method": [
+                "radius_value",
+                "view_axis_compatibility",
+                "cylindrical_surface_grouping",
+                "coaxial_axis_analysis"
+            ],
+            "semantic_assignment": "not_established",
+            "score_interpretation": "No probability or calibrated confidence is assigned.",
+            "candidates": [
+                {
+                    "face_ids": [
+                        24
+                    ],
+                    "face_count": 1,
+                    "radius_values": [
+                        9.999999999999998
+                    ],
+                    "mean_radius": 9.999999999999998,
+                    "total_area": 155.3806830574589,
+                    "axis": {
+                        "origin": [
+                            5.0,
+                            -88.38,
+                            -10.0
+                        ],
+                        "direction": [
+                            -1.0,
+                            -0.0,
+                            -0.0
+                        ]
+                    },
+                    "connected_surface_groups": null,
+                    "candidate_type": null,
+                    "interpretation": null,
+                    "faces": [
+                        {
+                            "face_id": 24,
+                            "analytic_geometry": {
+                                "face_id": 24,
+                                "surface_type": "cylinder",
+                                "area": 155.3806830574589,
+                                "centroid": [
+                                    6.074237931062974e-07,
+                                    -83.40327171852817,
+                                    -2.1179729721754175
+                                ],
+                                "radius": 9.999999999999998,
+                                "axis_origin": [
+                                    5.0,
+                                    -88.38,
+                                    -10.0
+                                ],
+                                "axis_direction": [
+                                    -1.0,
+                                    -0.0,
+                                    -0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "excluded_candidates": []
+        },
+        {
+            "annotation_id": "DIM_021",
+            "annotation_type": "radius_dimension",
+            "view_id": "V3",
+            "drawing_value": "R20",
+            "expected_radius": 20.0,
+            "drawing_feature_description": "boss outer",
+            "status": "single_geometric_candidate",
+            "matching_method": [
+                "radius_value",
+                "view_axis_compatibility",
+                "cylindrical_surface_grouping",
+                "coaxial_axis_analysis"
+            ],
+            "semantic_assignment": "not_established",
+            "score_interpretation": "No probability or calibrated confidence is assigned.",
+            "candidates": [
+                {
+                    "face_ids": [
+                        2,
+                        37,
+                        38
+                    ],
+                    "face_count": 3,
+                    "radius_values": [
+                        20.000000000000018,
+                        20.000000000000004,
+                        20.000000000000018
+                    ],
+                    "mean_radius": 20.000000000000014,
+                    "total_area": 1848.9039350065389,
+                    "axis": {
+                        "origin": [
+                            0.0,
+                            -56.0,
+                            -75.00000000000001
+                        ],
+                        "direction": [
+                            0.0,
+                            -1.0,
+                            0.0
+                        ]
+                    },
+                    "connected_surface_groups": [
+                        [
+                            2,
+                            38
+                        ],
+                        [
+                            37
+                        ]
+                    ],
+                    "candidate_type": "projected_feature",
+                    "interpretation": "Separate coaxial cylindrical surface groups are combined as one projected geometric feature candidate.",
+                    "faces": [
+                        {
+                            "face_id": 2,
+                            "analytic_geometry": {
+                                "face_id": 2,
+                                "surface_type": "cylinder",
+                                "area": 462.22598375163483,
+                                "centroid": [
+                                    -13.626206440939114,
+                                    -60.0,
+                                    -76.73075514601506
+                                ],
+                                "radius": 20.000000000000018,
+                                "axis_origin": [
+                                    0.0,
+                                    -56.0,
+                                    -75.00000000000001
+                                ],
+                                "axis_direction": [
+                                    0.0,
+                                    -1.0,
+                                    0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        },
+                        {
+                            "face_id": 37,
+                            "analytic_geometry": {
+                                "face_id": 37,
+                                "surface_type": "cylinder",
+                                "area": 924.4519675032693,
+                                "centroid": [
+                                    -6.7723604502134545e-16,
+                                    -14.000000000000002,
+                                    -76.73075514601504
+                                ],
+                                "radius": 20.000000000000004,
+                                "axis_origin": [
+                                    0.0,
+                                    -18.000000000000004,
+                                    -75.00000000000001
+                                ],
+                                "axis_direction": [
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        },
+                        {
+                            "face_id": 38,
+                            "analytic_geometry": {
+                                "face_id": 38,
+                                "surface_type": "cylinder",
+                                "area": 462.2259837516348,
+                                "centroid": [
+                                    13.626206440939114,
+                                    -60.0,
+                                    -76.73075514601504
+                                ],
+                                "radius": 20.000000000000018,
+                                "axis_origin": [
+                                    0.0,
+                                    -56.0,
+                                    -75.00000000000001
+                                ],
+                                "axis_direction": [
+                                    0.0,
+                                    -1.0,
+                                    0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "excluded_candidates": []
+        },
+        {
+            "annotation_id": "DIM_022",
+            "annotation_type": "radius_dimension",
+            "view_id": "V3",
+            "drawing_value": "R10",
+            "expected_radius": 10.0,
+            "drawing_feature_description": "gusset left fillet",
+            "status": "geometric_pair_unresolved_semantics",
+            "matching_method": [
+                "radius_value",
+                "view_axis_compatibility",
+                "cylindrical_surface_grouping",
+                "coaxial_axis_analysis"
+            ],
+            "semantic_assignment": "unresolved",
+            "score_interpretation": "No probability or calibrated confidence is assigned.",
+            "candidates": [
+                {
+                    "face_ids": [
+                        32
+                    ],
+                    "face_count": 1,
+                    "radius_values": [
+                        10.000000000000004
+                    ],
+                    "mean_radius": 10.000000000000004,
+                    "total_area": 154.10855117673324,
+                    "axis": {
+                        "origin": [
+                            -47.51543970876103,
+                            -41.99999999999999,
+                            -10.0
+                        ],
+                        "direction": [
+                            -0.0,
+                            -1.0,
+                            -0.0
+                        ]
+                    },
+                    "connected_surface_groups": null,
+                    "candidate_type": null,
+                    "interpretation": null,
+                    "faces": [
+                        {
+                            "face_id": 32,
+                            "analytic_geometry": {
+                                "face_id": 32,
+                                "surface_type": "cylinder",
+                                "area": 154.10855117673324,
+                                "centroid": [
+                                    -42.57634263335457,
+                                    -47.0000005203556,
+                                    -2.0777861761219887
+                                ],
+                                "radius": 10.000000000000004,
+                                "axis_origin": [
+                                    -47.51543970876103,
+                                    -41.99999999999999,
+                                    -10.0
+                                ],
+                                "axis_direction": [
+                                    -0.0,
+                                    -1.0,
+                                    -0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "face_ids": [
+                        34
+                    ],
+                    "face_count": 1,
+                    "radius_values": [
+                        10.000000000000004
+                    ],
+                    "mean_radius": 10.000000000000004,
+                    "total_area": 154.1083301253543,
+                    "axis": {
+                        "origin": [
+                            47.51543970876103,
+                            -41.99999999999999,
+                            -10.0
+                        ],
+                        "direction": [
+                            -0.0,
+                            -1.0,
+                            -0.0
+                        ]
+                    },
+                    "connected_surface_groups": null,
+                    "candidate_type": null,
+                    "interpretation": null,
+                    "faces": [
+                        {
+                            "face_id": 34,
+                            "analytic_geometry": {
+                                "face_id": 34,
+                                "surface_type": "cylinder",
+                                "area": 154.1083301253543,
+                                "centroid": [
+                                    42.57634344323405,
+                                    -46.99999938756353,
+                                    -2.077785660338529
+                                ],
+                                "radius": 10.000000000000004,
+                                "axis_origin": [
+                                    47.51543970876103,
+                                    -41.99999999999999,
+                                    -10.0
+                                ],
+                                "axis_direction": [
+                                    -0.0,
+                                    -1.0,
+                                    -0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "excluded_candidates": [
+                {
+                    "face_ids": [
+                        1,
+                        39
+                    ],
+                    "reason": "coaxial_with_boss_axis",
+                    "faces": [
+                        {
+                            "face_id": 1,
+                            "analytic_geometry": {
+                                "face_id": 1,
+                                "surface_type": "cylinder",
+                                "area": 1696.4600329384875,
+                                "centroid": [
+                                    -6.3661977236758105,
+                                    -37.0,
+                                    -75.00000000000001
+                                ],
+                                "radius": 9.999999999999995,
+                                "axis_origin": [
+                                    0.0,
+                                    -148.0,
+                                    -75.00000000000001
+                                ],
+                                "axis_direction": [
+                                    -0.0,
+                                    1.0,
+                                    -0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        },
+                        {
+                            "face_id": 39,
+                            "analytic_geometry": {
+                                "face_id": 39,
+                                "surface_type": "cylinder",
+                                "area": 1696.4600329384875,
+                                "centroid": [
+                                    6.366197723675812,
+                                    -37.0,
+                                    -75.00000000000001
+                                ],
+                                "radius": 9.999999999999995,
+                                "axis_origin": [
+                                    0.0,
+                                    -148.0,
+                                    -75.00000000000001
+                                ],
+                                "axis_direction": [
+                                    -0.0,
+                                    1.0,
+                                    -0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "annotation_id": "DIM_023",
+            "annotation_type": "radius_dimension",
+            "view_id": "V3",
+            "drawing_value": "R10",
+            "expected_radius": 10.0,
+            "drawing_feature_description": "gusset right fillet",
+            "status": "geometric_pair_unresolved_semantics",
+            "matching_method": [
+                "radius_value",
+                "view_axis_compatibility",
+                "cylindrical_surface_grouping",
+                "coaxial_axis_analysis"
+            ],
+            "semantic_assignment": "unresolved",
+            "score_interpretation": "No probability or calibrated confidence is assigned.",
+            "candidates": [
+                {
+                    "face_ids": [
+                        32
+                    ],
+                    "face_count": 1,
+                    "radius_values": [
+                        10.000000000000004
+                    ],
+                    "mean_radius": 10.000000000000004,
+                    "total_area": 154.10855117673324,
+                    "axis": {
+                        "origin": [
+                            -47.51543970876103,
+                            -41.99999999999999,
+                            -10.0
+                        ],
+                        "direction": [
+                            -0.0,
+                            -1.0,
+                            -0.0
+                        ]
+                    },
+                    "connected_surface_groups": null,
+                    "candidate_type": null,
+                    "interpretation": null,
+                    "faces": [
+                        {
+                            "face_id": 32,
+                            "analytic_geometry": {
+                                "face_id": 32,
+                                "surface_type": "cylinder",
+                                "area": 154.10855117673324,
+                                "centroid": [
+                                    -42.57634263335457,
+                                    -47.0000005203556,
+                                    -2.0777861761219887
+                                ],
+                                "radius": 10.000000000000004,
+                                "axis_origin": [
+                                    -47.51543970876103,
+                                    -41.99999999999999,
+                                    -10.0
+                                ],
+                                "axis_direction": [
+                                    -0.0,
+                                    -1.0,
+                                    -0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "face_ids": [
+                        34
+                    ],
+                    "face_count": 1,
+                    "radius_values": [
+                        10.000000000000004
+                    ],
+                    "mean_radius": 10.000000000000004,
+                    "total_area": 154.1083301253543,
+                    "axis": {
+                        "origin": [
+                            47.51543970876103,
+                            -41.99999999999999,
+                            -10.0
+                        ],
+                        "direction": [
+                            -0.0,
+                            -1.0,
+                            -0.0
+                        ]
+                    },
+                    "connected_surface_groups": null,
+                    "candidate_type": null,
+                    "interpretation": null,
+                    "faces": [
+                        {
+                            "face_id": 34,
+                            "analytic_geometry": {
+                                "face_id": 34,
+                                "surface_type": "cylinder",
+                                "area": 154.1083301253543,
+                                "centroid": [
+                                    42.57634344323405,
+                                    -46.99999938756353,
+                                    -2.077785660338529
+                                ],
+                                "radius": 10.000000000000004,
+                                "axis_origin": [
+                                    47.51543970876103,
+                                    -41.99999999999999,
+                                    -10.0
+                                ],
+                                "axis_direction": [
+                                    -0.0,
+                                    -1.0,
+                                    -0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "excluded_candidates": [
+                {
+                    "face_ids": [
+                        1,
+                        39
+                    ],
+                    "reason": "coaxial_with_boss_axis",
+                    "faces": [
+                        {
+                            "face_id": 1,
+                            "analytic_geometry": {
+                                "face_id": 1,
+                                "surface_type": "cylinder",
+                                "area": 1696.4600329384875,
+                                "centroid": [
+                                    -6.3661977236758105,
+                                    -37.0,
+                                    -75.00000000000001
+                                ],
+                                "radius": 9.999999999999995,
+                                "axis_origin": [
+                                    0.0,
+                                    -148.0,
+                                    -75.00000000000001
+                                ],
+                                "axis_direction": [
+                                    -0.0,
+                                    1.0,
+                                    -0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        },
+                        {
+                            "face_id": 39,
+                            "analytic_geometry": {
+                                "face_id": 39,
+                                "surface_type": "cylinder",
+                                "area": 1696.4600329384875,
+                                "centroid": [
+                                    6.366197723675812,
+                                    -37.0,
+                                    -75.00000000000001
+                                ],
+                                "radius": 9.999999999999995,
+                                "axis_origin": [
+                                    0.0,
+                                    -148.0,
+                                    -75.00000000000001
+                                ],
+                                "axis_direction": [
+                                    -0.0,
+                                    1.0,
+                                    -0.0
+                                ]
+                            },
+                            "recognition": {
+                                "predicted_class": null,
+                                "confidence": 1.0,
+                                "class_probabilities": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
     "datum_references": [
         {
             "datum_reference": "A",
@@ -3910,7 +4933,10 @@
         "total_2d_dimensions": 24,
         "total_text_annotations": 11,
         "total_gdt_annotations": 2,
+        "total_manufacturing_notes": 4,
         "total_3d_faces": 60,
-        "total_correspondence_features": 3
+        "total_correspondence_features": 3,
+        "total_radius_correspondence_features": 6,
+        "total_radius_candidate_groups": 8
     }
 }
