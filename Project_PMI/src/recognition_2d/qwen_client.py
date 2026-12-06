@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .image_processor import encode_image
 
-# Load API configuration from project .env
+# Load API configuration
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(PROJECT_ROOT / ".env")
 
@@ -18,7 +18,7 @@ MODEL = os.getenv("QWEN_MODEL")
 
 
 def extract_json(content):
-    """Extract JSON from the model response."""
+    """Extract and validate JSON from model response."""
 
     if isinstance(content, list):
         content = "\n".join(
@@ -29,7 +29,6 @@ def extract_json(content):
 
     content = content.strip()
 
-    # Remove Markdown code fences
     if content.startswith("```"):
         content = content.split("\n", 1)[-1]
         content = content.rsplit("```", 1)[0]
@@ -38,51 +37,55 @@ def extract_json(content):
     end = content.rfind("}")
 
     if start == -1 or end == -1:
-        raise ValueError(
-            "No valid JSON object found in Qwen response"
-        )
+        raise ValueError("No JSON object found in model response.")
 
-    return json.loads(content[start:end + 1])
+    try:
+        return json.loads(content[start:end + 1])
+    except json.JSONDecodeError as error:
+        raise ValueError(
+            f"Model returned incomplete or invalid JSON: {error}"
+        ) from error
 
 
 def recognize_drawing(image_path):
 
     if not API_URL or not API_KEY or not MODEL:
         raise ValueError(
-            "Missing Qwen API configuration. "
-            "Check QWEN_API_URL, QWEN_API_KEY and QWEN_MODEL in .env"
+            "Missing Qwen API configuration. Check your .env file."
         )
 
     image_data = encode_image(image_path)
 
-    
     prompt = """
-Analyze this mechanical engineering drawing and extract its information.
+Analyze this mechanical engineering drawing.
 
-Return one complete, valid JSON object with these keys:
+Return one complete, valid JSON object with exactly these keys:
 
-1. drawing_metadata
-2. views
-3. geometric_features
-4. dimensions
-5. gdt_annotations
-6. text_annotations
-7. manufacturing_notes
-8. uncertainties
+{
+  "drawing_metadata": {},
+  "views": [],
+  "geometric_features": [],
+  "dimensions": [],
+  "gdt_annotations": [],
+  "text_annotations": [],
+  "manufacturing_notes": [],
+  "uncertainties": []
+}
 
 Requirements:
-- Extract only information visible in the drawing.
-- Preserve original dimension values, units, symbols and text.
-- Identify which drawing view contains each feature or dimension.
-- Include GD&T symbols and datum references where readable.
-- Distinguish observed information from inferred interpretations.
-- Use null for unreadable or unavailable values.
-- Keep descriptions concise.
-- Do not repeat information unnecessarily.
-- Do not invent dimensions or tolerances.
-- Return complete JSON only. No Markdown or explanations.
-"""
 
+- Extract only information visible in the drawing.
+- Preserve original dimension values, symbols and units.
+- Identify the drawing view for each annotation.
+- Extract GD&T symbols and datum references.
+- Do not invent missing dimensions or tolerances.
+- Use null for unreadable values.
+- Keep descriptions concise.
+- Avoid duplicate annotations.
+- Distinguish observed information from inferred interpretations.
+- Return complete JSON only.
+- Do not include Markdown or explanations.
+"""
 
     payload = {
         "model": MODEL,
@@ -104,7 +107,7 @@ Requirements:
             }
         ],
         "temperature": 0.1,
-        "max_tokens": 4000
+        "max_tokens": 8192
     }
 
     headers = {
@@ -117,43 +120,39 @@ Requirements:
             API_URL,
             headers=headers,
             json=payload,
-            timeout=(15, 180)
+            timeout=(15, 240)
         )
 
         print("Qwen HTTP status:", response.status_code)
 
         if not response.ok:
-          print("Qwen API error details:")
-          print(response.text[:1500])
+            print("Qwen API error:", response.text[:1500])
 
         response.raise_for_status()
 
         result = response.json()
-
         choice = result["choices"][0]
 
-        print("Finish reason:", choice.get("finish_reason"))
+        finish_reason = choice.get("finish_reason")
+        print("Finish reason:", finish_reason)
 
         content = choice["message"]["content"]
 
-        print("\n RAW QWEN RESPONSE ")
+        print("\nRAW QWEN RESPONSE")
         print(content)
-        print("\n END RAW RESPONSE ")
+        print("\nEND RAW RESPONSE")
+
+        if finish_reason == "length":
+            raise ValueError(
+                "Model output was truncated. "
+                "Increase the supported output-token limit "
+                "or split drawing recognition into smaller tasks."
+            )
 
         return extract_json(content)
-
-        
-        # content = result["choices"][0]["message"]["content"]
-
-        #return extract_json(content)
 
     except requests.exceptions.RequestException as error:
         print("Qwen API request error:", error)
         raise RuntimeError(
             "Qwen API request failed"
-        ) from error
-
-    except (KeyError, IndexError, TypeError) as error:
-        raise ValueError(
-            f"Unexpected Qwen API response format: {error}"
         ) from error
