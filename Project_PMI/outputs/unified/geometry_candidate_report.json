@@ -1,0 +1,97 @@
+[
+    {
+        "name": "main_bore",
+        "face_ids": [
+            1,
+            39
+        ],
+        "radius": 9.999999999999995,
+        "total_area": 3392.920065876975,
+        "axial_extent": 54.000000199999995,
+        "coverage": 0.9999999962962964,
+        "axis_origin": [
+            0.0,
+            -148.0,
+            -75.00000000000001
+        ],
+        "axis_direction": [
+            -0.0,
+            1.0,
+            -0.0
+        ],
+        "internal_axis_angles": [
+            0.0
+        ],
+        "axis_angle_vs_main_bore": 0.0,
+        "axis_line_distance_vs_main_bore": 0.0
+    },
+    {
+        "name": "candidate_24",
+        "face_ids": [
+            24
+        ],
+        "radius": 9.999999999999998,
+        "total_area": 155.3806830574589,
+        "axial_extent": 18.000000200000002,
+        "coverage": 0.13738668608231291,
+        "axis_origin": [
+            5.0,
+            -88.38,
+            -10.0
+        ],
+        "axis_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+        ],
+        "internal_axis_angles": [],
+        "axis_angle_vs_main_bore": 90.0,
+        "axis_line_distance_vs_main_bore": 65.00000000000001
+    },
+    {
+        "name": "candidate_32",
+        "face_ids": [
+            32
+        ],
+        "radius": 10.000000000000004,
+        "total_area": 154.10855117673324,
+        "axial_extent": 18.000000200000002,
+        "coverage": 0.13626187455546476,
+        "axis_origin": [
+            -47.51543970876103,
+            -41.99999999999999,
+            -10.0
+        ],
+        "axis_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+        ],
+        "internal_axis_angles": [],
+        "axis_angle_vs_main_bore": 0.0,
+        "axis_line_distance_vs_main_bore": 80.51532158984963
+    },
+    {
+        "name": "candidate_34",
+        "face_ids": [
+            34
+        ],
+        "radius": 10.000000000000004,
+        "total_area": 154.1083301253543,
+        "axial_extent": 18.000000200000002,
+        "coverage": 0.13626167910313564,
+        "axis_origin": [
+            47.51543970876103,
+            -41.99999999999999,
+            -10.0
+        ],
+        "axis_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+        ],
+        "internal_axis_angles": [],
+        "axis_angle_vs_main_bore": 0.0,
+        "axis_line_distance_vs_main_bore": 80.51532158984963
+    }
+]
