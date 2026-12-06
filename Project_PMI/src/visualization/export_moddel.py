@@ -134,17 +134,19 @@ def main():
     scene = trimesh.Scene()
     metadata = {}
 
+    
     explorer = TopExp_Explorer(shape, TopAbs_FACE)
     face_id = 0
 
     while explorer.More():
-        face_id += 1
+        current_face_id = face_id
         face = TopoDS.Face(explorer.Current())
 
         vertices, triangles = triangulate_face(face)
 
         if not vertices or not triangles:
-            print(f"Skipping Face {face_id}: no triangulation")
+            print(f"Skipping Face {current_face_id}: no triangulation")
+            face_id += 1
             explorer.Next()
             continue
 
@@ -155,10 +157,11 @@ def main():
         )
 
         if mesh.is_empty:
+            face_id += 1
             explorer.Next()
             continue
 
-        mesh_name = f"face_{face_id:03d}"
+        mesh_name = f"face_{current_face_id:03d}"
 
         scene.add_geometry(
             mesh,
@@ -168,8 +171,8 @@ def main():
 
         properties = get_surface_properties(face)
 
-        metadata[str(face_id)] = {
-            "face_id": face_id,
+        metadata[str(current_face_id)] = {
+            "face_id": current_face_id,
             "mesh_name": mesh_name,
             "surface_type": properties["surface_type"],
             "radius": properties["radius"],
@@ -178,12 +181,14 @@ def main():
         }
 
         print(
-            f"Exported Face {face_id:02d}: "
+            f"Exported Face {current_face_id:02d}: "
             f"{properties['surface_type']}, "
             f"{len(triangles)} triangles"
         )
 
+        face_id += 1
         explorer.Next()
+
 
     glb_path = OUTPUT_DIR / "model.glb"
     json_path = OUTPUT_DIR / "face_metadata.json"
@@ -194,7 +199,7 @@ def main():
         json.dump(metadata, file, indent=4)
 
     print("\nExport completed.")
-    print(f"Faces processed: {face_id}")
+    print(f"Faces traversed: {face_id}")
     print(f"GLB model: {glb_path}")
     print(f"Metadata: {json_path}")
 

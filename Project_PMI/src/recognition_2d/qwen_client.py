@@ -122,6 +122,10 @@ Requirements:
 
         print("Qwen HTTP status:", response.status_code)
 
+        if not response.ok:
+          print("Qwen API error details:")
+          print(response.text[:1500])
+
         response.raise_for_status()
 
         result = response.json()

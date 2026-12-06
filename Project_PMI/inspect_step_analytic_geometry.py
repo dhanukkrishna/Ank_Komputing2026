@@ -1,6 +1,7 @@
 
 import json
 from pathlib import Path
+from collections import Counter
 
 from OCP.STEPControl import STEPControl_Reader
 from OCP.IFSelect import IFSelect_RetDone
@@ -20,162 +21,135 @@ from OCP.GProp import GProp_GProps
 
 ROOT = Path(__file__).resolve().parent
 
-# Read the STEP path from the existing recognition output
-with open(ROOT / "outputs/3d/3d_recognition.json", "r") as f:
-    recognition = json.load(f)
+DEFAULT_STEP = ROOT / "datasets" / "models_3d" / "model.STEP"
+DEFAULT_OUTPUT = ROOT / "outputs" / "3d" / "analytic_geometry.json"
 
-step_path = ROOT / "datasets" / "models_3d" / "model.STEP"
 
-if not step_path.exists():
-    raise FileNotFoundError(f"STEP file not found: {step_path}")
+def extract_analytic_geometry(step_path, output_path=DEFAULT_OUTPUT):
+    step_path = Path(step_path)
+    output_path = Path(output_path)
 
-print("Loading STEP:", step_path)
+    if not step_path.is_file():
+        raise FileNotFoundError(f"STEP file not found: {step_path}")
 
-# Read STEP model
-reader = STEPControl_Reader()
+    print(f"Loading STEP: {step_path}")
 
-status = reader.ReadFile(str(step_path))
+    reader = STEPControl_Reader()
+    status = reader.ReadFile(str(step_path))
 
-if status != IFSelect_RetDone:
-    raise RuntimeError("Failed to read STEP file")
+    if status != IFSelect_RetDone:
+        raise RuntimeError(f"Failed to read STEP file: {step_path}")
 
-reader.TransferRoots()
-shape = reader.OneShape()
+    reader.TransferRoots()
+    shape = reader.OneShape()
 
-# Extract faces
-explorer = TopExp_Explorer(shape, TopAbs_FACE)
+    explorer = TopExp_Explorer(shape, TopAbs_FACE)
+    faces = []
+    face_id = 0
 
-faces = []
-face_id = 0
+    while explorer.More():
+        face = TopoDS.Face(explorer.Current())
+        surface = BRepAdaptor_Surface(face, True)
 
-while explorer.More():
+        props = GProp_GProps()
+        BRepGProp.SurfaceProperties_s(face, props)
 
-    face = TopoDS.Face(explorer.Current())
-    surface = BRepAdaptor_Surface(face, True)
+        center = props.CentreOfMass()
 
-    # Calculate area and center of mass
-    props = GProp_GProps()
-    BRepGProp.SurfaceProperties_s(face, props)
-
-    area = props.Mass()
-    center = props.CentreOfMass()
-
-    record = {
-        "face_id": face_id,
-        "surface_type": "unknown",
-        "area": area,
-        "centroid": [
-            center.X(),
-            center.Y(),
-            center.Z()
-        ]
-    }
-
-    surface_type = surface.GetType()
-
-    if surface_type == GeomAbs_Cylinder:
-
-        cylinder = surface.Cylinder()
-        axis = cylinder.Axis()
-        location = axis.Location()
-        direction = axis.Direction()
-
-        record.update({
-            "surface_type": "cylinder",
-            "radius": cylinder.Radius(),
-            "axis_origin": [
-                location.X(),
-                location.Y(),
-                location.Z()
-            ],
-            "axis_direction": [
-                direction.X(),
-                direction.Y(),
-                direction.Z()
+        record = {
+            "face_id": face_id,
+            "surface_type": "unknown",
+            "area": float(props.Mass()),
+            "centroid": [
+                float(center.X()),
+                float(center.Y()),
+                float(center.Z())
             ]
-        })
+        }
 
-    elif surface_type == GeomAbs_Plane:
+        surface_type = surface.GetType()
 
-        plane = surface.Plane()
-        direction = plane.Axis().Direction()
+        if surface_type == GeomAbs_Cylinder:
+            cylinder = surface.Cylinder()
+            axis = cylinder.Axis()
+            location = axis.Location()
+            direction = axis.Direction()
 
-        record.update({
-            "surface_type": "plane",
-            "normal": [
-                direction.X(),
-                direction.Y(),
-                direction.Z()
-            ]
-        })
+            record.update({
+                "surface_type": "cylinder",
+                "radius": float(cylinder.Radius()),
+                "axis_origin": [
+                    float(location.X()),
+                    float(location.Y()),
+                    float(location.Z())
+                ],
+                "axis_direction": [
+                    float(direction.X()),
+                    float(direction.Y()),
+                    float(direction.Z())
+                ]
+            })
 
-    elif surface_type == GeomAbs_Torus:
+        elif surface_type == GeomAbs_Plane:
+            plane = surface.Plane()
+            direction = plane.Axis().Direction()
 
-        torus = surface.Torus()
-        axis = torus.Axis()
-        location = axis.Location()
-        direction = axis.Direction()
+            record.update({
+                "surface_type": "plane",
+                "normal": [
+                    float(direction.X()),
+                    float(direction.Y()),
+                    float(direction.Z())
+                ]
+            })
 
-        record.update({
-            "surface_type": "torus",
-            "major_radius": torus.MajorRadius(),
-            "minor_radius": torus.MinorRadius(),
-            "axis_origin": [
-                location.X(),
-                location.Y(),
-                location.Z()
-            ],
-            "axis_direction": [
-                direction.X(),
-                direction.Y(),
-                direction.Z()
-            ]
-        })
+        elif surface_type == GeomAbs_Torus:
+            torus = surface.Torus()
+            axis = torus.Axis()
+            location = axis.Location()
+            direction = axis.Direction()
 
-    elif surface_type == GeomAbs_Sphere:
+            record.update({
+                "surface_type": "torus",
+                "major_radius": float(torus.MajorRadius()),
+                "minor_radius": float(torus.MinorRadius()),
+                "axis_origin": [
+                    float(location.X()),
+                    float(location.Y()),
+                    float(location.Z())
+                ],
+                "axis_direction": [
+                    float(direction.X()),
+                    float(direction.Y()),
+                    float(direction.Z())
+                ]
+            })
 
-        sphere = surface.Sphere()
+        elif surface_type == GeomAbs_Sphere:
+            sphere = surface.Sphere()
+            record.update({
+                "surface_type": "sphere",
+                "radius": float(sphere.Radius())
+            })
 
-        record.update({
-            "surface_type": "sphere",
-            "radius": sphere.Radius()
-        })
+        faces.append(record)
+        face_id += 1
+        explorer.Next()
 
-    faces.append(record)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    face_id += 1
-    explorer.Next()
+    with open(output_path, "w", encoding="utf-8") as file:
+        json.dump(faces, file, indent=4, ensure_ascii=False)
+
+    counts = Counter(face["surface_type"] for face in faces)
+
+    print("\nAnalytic geometry extraction completed")
+    print("Total faces:", len(faces))
+    print("Surface distribution:", dict(counts))
+    print("Saved:", output_path)
+
+    return faces
 
 
-# Save extracted geometry
-output_dir = ROOT / "outputs/3d"
-output_dir.mkdir(parents=True, exist_ok=True)
-
-output_path = output_dir / "analytic_geometry.json"
-
-with open(output_path, "w") as f:
-    json.dump(faces, f, indent=4)
-
-print("\nAnalytic geometry extraction completed")
-print("---------------------------------------")
-print("Total faces:", len(faces))
-
-from collections import Counter
-
-counts = Counter(
-    face["surface_type"] for face in faces
-)
-
-print("Surface distribution:", dict(counts))
-
-print("\nCylindrical faces:")
-for face in faces:
-    if face["surface_type"] == "cylinder":
-        print(
-            f'Face {face["face_id"]}: '
-            f'Radius={face["radius"]:.3f}, '
-            f'Area={face["area"]:.3f}, '
-            f'Axis={face["axis_direction"]}'
-        )
-
-print("\nSaved:", output_path)
+if __name__ == "__main__":
+    extract_analytic_geometry(DEFAULT_STEP, DEFAULT_OUTPUT)

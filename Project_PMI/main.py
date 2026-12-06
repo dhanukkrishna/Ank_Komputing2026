@@ -1,200 +1,250 @@
 
-# Project_PMI/main.py
-
 import json
 from pathlib import Path
 from datetime import datetime
 
-# PROJECT CONFIGURATION
-
 PROJECT_ROOT = Path(__file__).resolve().parent
 
-# Input files
-DRAWING_2D = (
-    PROJECT_ROOT
-    / "datasets"
-    / "drawings_2d"
-    / "drawing.png"
-)
+DRAWING_2D = PROJECT_ROOT / "datasets" / "drawings_2d" / "drawing.png"
+MODEL_3D = PROJECT_ROOT / "datasets" / "models_3d" / "model.STEP"
+GCN_CHECKPOINT = PROJECT_ROOT / "models" / "gcn_mfcad.pt"
 
-MODEL_3D = (
-    PROJECT_ROOT
-    / "datasets"
-    / "models_3d"
-    / "model.STEP"
-)
-
-# Trained GCN checkpoint
-GCN_CHECKPOINT = (
-    PROJECT_ROOT
-    / "models"
-    / "gcn_mfcad.pt"
-)
-
-# Output directories
 OUTPUT_ROOT = PROJECT_ROOT / "outputs"
 OUTPUT_2D = OUTPUT_ROOT / "2d"
 OUTPUT_3D = OUTPUT_ROOT / "3d"
-
-# Execution settings
-RUN_2D = True
-RUN_3D = True
+OUTPUT_UNIFIED = OUTPUT_ROOT / "unified"
 
 DEVICE = "cpu"
 
 
-# IMPORT RECOGNITION MODULES
+def require_file(path, description):
+    if not path.is_file():
+        raise FileNotFoundError(f"{description} not found: {path}")
 
-from src.recognition_2d.recognize_2d import run_2d_recognition
-from src.recognition_3d.recognize_3d import Recognize3D
 
+def require_output(path, description):
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"{description} was not generated: {path}"
+        )
 
-#  MAIN PIPELINE
 
 def main():
+    print("=" * 65)
+    print("2D-3D CAD PMI INTEGRATION PIPELINE")
+    print("=" * 65)
 
-    
-    print("       2D-3D CAD FEATURE RECOGNITION PIPELINE")
-   
+    # Validate inputs before starting.
+    require_file(DRAWING_2D, "2D drawing")
+    require_file(MODEL_3D, "3D STEP model")
+    require_file(GCN_CHECKPOINT, "GCN checkpoint")
 
-    if not RUN_2D and not RUN_3D:
-        raise ValueError("Both RUN_2D and RUN_3D are disabled.")
-
-    OUTPUT_2D.mkdir(parents=True, exist_ok=True)
-    OUTPUT_3D.mkdir(parents=True, exist_ok=True)
+    for folder in (OUTPUT_2D, OUTPUT_3D, OUTPUT_UNIFIED):
+        folder.mkdir(parents=True, exist_ok=True)
 
     summary = {
         "project": "Project_PMI",
-        "timestamp": datetime.now().isoformat(),
-        "inputs": {},
-        "execution": {}
+        "started_at": datetime.now().isoformat(),
+        "inputs": {
+            "drawing": str(DRAWING_2D),
+            "step": str(MODEL_3D),
+            "gcn_checkpoint": str(GCN_CHECKPOINT),
+        },
+        "stages": {}
     }
 
-    # 2D RECOGNITION USING QWEN VISION
-    
-    if RUN_2D:
+    try:
+        # -------------------------------------------------
+        # 1. 2D DRAWING RECOGNITION
+        # -------------------------------------------------
+        print("\n[1/8] 2D DRAWING RECOGNITION")
 
-        
-        print("STARTING 2D RECOGNITION")
-        
+        from src.recognition_2d.recognize_2d import run_2d_recognition
 
-        try:
+        results_2d = run_2d_recognition(DRAWING_2D)
 
-            if not DRAWING_2D.is_file():
-                raise FileNotFoundError(
-                    f"2D drawing not found: {DRAWING_2D}"
-                )
-
-            summary["inputs"]["2d"] = str(DRAWING_2D)
-
-            results_2d = run_2d_recognition(DRAWING_2D)
-
-            successful = sum(
-                page.get("status") == "success"
-                for page in results_2d
+        if not results_2d or any(
+            page.get("status") != "success"
+            for page in results_2d
+        ):
+            raise RuntimeError(
+                "2D recognition did not successfully process every page."
             )
 
-            summary["execution"]["2d"] = {
-                "status": (
-                    "success"
-                    if successful == len(results_2d)
-                    else "completed_with_errors"
-                ),
-                "total_pages": len(results_2d),
-                "successful_pages": successful,
-                "output": str(
-                    OUTPUT_2D / "2d_recognition.json"
-                )
-            }
+        drawing_json = OUTPUT_2D / "2d_recognition.json"
+        require_output(drawing_json, "2D recognition JSON")
 
-        except Exception as error:
+        summary["stages"]["2d_recognition"] = "success"
 
-            print("\n2D recognition failed:", error)
+        # -------------------------------------------------
+        # 2. 3D GCN RECOGNITION
+        # -------------------------------------------------
+        print("\n[2/8] 3D GCN RECOGNITION")
 
-            summary["execution"]["2d"] = {
-                "status": "failed",
-                "error": str(error)
-            }
+        from src.recognition_3d.recognize_3d import Recognize3D
 
-    
-    #  3D RECOGNITION USING TRAINED GCN
-    
-    if RUN_3D:
-
-        
-        print("STARTING 3D RECOGNITION")
-       
-
-        try:
-
-            if not MODEL_3D.is_file():
-                raise FileNotFoundError(
-                    f"3D STEP file not found: {MODEL_3D}"
-                )
-
-            if not GCN_CHECKPOINT.is_file():
-                raise FileNotFoundError(
-                    f"GCN checkpoint not found: {GCN_CHECKPOINT}"
-                )
-
-            summary["inputs"]["3d"] = str(MODEL_3D)
-            summary["inputs"]["gcn_checkpoint"] = str(
-                GCN_CHECKPOINT
-            )
-
-            recognizer = Recognize3D(
-                step_path=MODEL_3D,
-                checkpoint_path=GCN_CHECKPOINT,
-                output_dir=OUTPUT_3D,
-                device=DEVICE
-            )
-
-            results_3d = recognizer.run()
-
-            summary["execution"]["3d"] = {
-                "status": "success",
-                "total_faces": results_3d["statistics"]["total_faces"],
-                "recognized_faces": results_3d["statistics"]["recognized_faces"],
-                "output": str(
-                    OUTPUT_3D / "3d_recognition.json"
-                )
-            }
-
-        except Exception as error:
-
-            print("\n3D recognition failed:", error)
-
-            summary["execution"]["3d"] = {
-                "status": "failed",
-                "error": str(error)
-            }
-
-    #  SAVE PIPELINE SUMMARY
-    
-    summary_path = OUTPUT_ROOT / "pipeline_summary.json"
-
-    with open(summary_path, "w", encoding="utf-8") as file:
-        json.dump(
-            summary,
-            file,
-            indent=4,
-            ensure_ascii=False
+        recognizer = Recognize3D(
+            step_path=MODEL_3D,
+            checkpoint_path=GCN_CHECKPOINT,
+            output_dir=OUTPUT_3D,
+            device=DEVICE
         )
 
-    #  FINAL STATUS
-    
-    
-    print("PIPELINE EXECUTION SUMMARY")
-    
+        results_3d = recognizer.run()
 
-    for stage, result in summary["execution"].items():
-        print(f"{stage.upper()}: {result['status']}")
+        recognition_json = OUTPUT_3D / "3d_recognition.json"
+        graph_json = OUTPUT_3D / "feature_graph.json"
 
-    print("\nPipeline summary:", summary_path)
-    print("\nExecution finished.")
+        require_output(recognition_json, "3D recognition JSON")
+        require_output(graph_json, "3D feature graph")
 
+        summary["stages"]["3d_recognition"] = {
+            "status": "success",
+            "total_faces": results_3d["statistics"]["total_faces"]
+        }
 
-# ENTRY POINT
+        # -------------------------------------------------
+        # 3. ANALYTIC GEOMETRY EXTRACTION
+        # -------------------------------------------------
+        print("\n[3/8] ANALYTIC GEOMETRY EXTRACTION")
+
+        from inspect_step_analytic_geometry import extract_analytic_geometry
+
+        geometry_json = OUTPUT_3D / "analytic_geometry.json"
+
+        geometry = extract_analytic_geometry(
+            MODEL_3D,
+            geometry_json
+        )
+
+        if not geometry:
+            raise RuntimeError("No analytic geometry faces were extracted.")
+
+        summary["stages"]["analytic_geometry"] = {
+            "status": "success",
+            "total_faces": len(geometry)
+        }
+
+        # -------------------------------------------------
+        # 4. DIAMETER CORRESPONDENCE
+        # -------------------------------------------------
+        print("\n[4/8] DIAMETER CORRESPONDENCE")
+
+        from src.recognition_3d.correspondence_engine import (
+            main as run_diameter_correspondence
+        )
+
+        run_diameter_correspondence()
+
+        diameter_json = (
+            OUTPUT_UNIFIED / "correspondence_candidates.json"
+        )
+        require_output(diameter_json, "Diameter correspondence")
+
+        summary["stages"]["diameter_correspondence"] = "success"
+
+        # -------------------------------------------------
+        # 5. RADIUS CORRESPONDENCE
+        # -------------------------------------------------
+        print("\n[5/8] RADIUS CORRESPONDENCE")
+
+        from src.integration.radius_correspondence import (
+            main as run_radius_correspondence
+        )
+
+        run_radius_correspondence()
+
+        radius_json = (
+            OUTPUT_UNIFIED / "radius_correspondence_candidates.json"
+        )
+        require_output(radius_json, "Radius correspondence")
+
+        summary["stages"]["radius_correspondence"] = "success"
+
+        # -------------------------------------------------
+        # 6. UNIFIED PMI INTEGRATION
+        # -------------------------------------------------
+        print("\n[6/8] UNIFIED PMI INTEGRATION")
+
+        from src.integration.unified_pmi import (
+            main as run_unified_pmi
+        )
+
+        run_unified_pmi()
+
+        unified_json = OUTPUT_UNIFIED / "unified_pmi.json"
+        require_output(unified_json, "Unified PMI JSON")
+
+        summary["stages"]["unified_pmi"] = "success"
+
+        # -------------------------------------------------
+        # 7. 3D MODEL EXPORT
+        # -------------------------------------------------
+        print("\n[7/8] 3D MODEL EXPORT")
+
+        from src.visualization.export_moddel import (
+            main as export_3d_model
+        )
+
+        export_3d_model()
+
+        glb_file = (
+            PROJECT_ROOT / "outputs" / "visualization" / "model.glb"
+        )
+        metadata_file = (
+            PROJECT_ROOT / "outputs" / "visualization" /
+            "face_metadata.json"
+        )
+
+        require_output(glb_file, "3D GLB model")
+        require_output(metadata_file, "3D face metadata")
+
+        summary["stages"]["3d_export"] = "success"
+
+        # -------------------------------------------------
+        # 8. FINAL SUMMARY
+        # -------------------------------------------------
+        summary["stages"]["pipeline"] = "success"
+
+    except Exception as error:
+        summary["stages"]["pipeline"] = "failed"
+        summary["error"] = str(error)
+
+        OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
+
+        with open(
+            OUTPUT_ROOT / "pipeline_summary.json",
+            "w",
+            encoding="utf-8"
+        ) as file:
+            json.dump(summary, file, indent=4, ensure_ascii=False)
+
+        print("\nPIPELINE STOPPED")
+        print("Reason:", error)
+        raise
+
+    summary["finished_at"] = datetime.now().isoformat()
+
+    with open(
+        OUTPUT_ROOT / "pipeline_summary.json",
+        "w",
+        encoding="utf-8"
+    ) as file:
+        json.dump(summary, file, indent=4, ensure_ascii=False)
+
+    print("\n" + "=" * 65)
+    print("ALL PIPELINE STAGES COMPLETED")
+    print("=" * 65)
+
+    print("\nMain research output:")
+    print(OUTPUT_UNIFIED / "unified_pmi.json")
+
+    print("\nVisualization output:")
+    print(PROJECT_ROOT / "visualization" / "index.html")
+
+    print("\nPipeline summary:")
+    print(OUTPUT_ROOT / "pipeline_summary.json")
+
 
 if __name__ == "__main__":
     main()
