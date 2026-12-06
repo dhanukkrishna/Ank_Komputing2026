@@ -733,7 +733,7 @@ def generate_correspondences(
             "dimension_text": get_dimension_text(dimension),
             "target_diameter": target_diameter,
             "expected_count": expected_count,
-            "view": dimension.get("view"),
+            "view": dimension.get("view_id"),
             "status": status,
             "candidates": candidates,
         })
