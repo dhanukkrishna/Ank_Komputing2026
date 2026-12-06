@@ -3,6 +3,6 @@
         "page_number": 1,
         "source_image": "D:\\ank_2026\\Project_PMI\\datasets\\drawings_2d\\drawing.png",
         "status": "failed",
-        "error": "Qwen API request failed"
+        "error": "Expecting ',' delimiter: line 236 column 6 (char 5239)"
     }
 ]
