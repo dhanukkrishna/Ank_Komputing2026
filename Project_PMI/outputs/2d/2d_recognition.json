@@ -1,8 +1,262 @@
 [
     {
+        "drawing_metadata": {
+            "title": "Wall Bracket",
+            "part_number": "001",
+            "project": "Wall Bracket",
+            "material": "Cast Stainless Steel",
+            "weight": "1790.03g",
+            "finish": "No Finish",
+            "scale": "1:2",
+            "units": "MMGS",
+            "sheet": "1 of 1",
+            "date": "11/29/26",
+            "standard": "ISO",
+            "format": "A3",
+            "drawn": "Z7X",
+            "checked_and_approved": "Z7X",
+            "revision": null,
+            "contact": "z7xcad@gmail.com",
+            "general_tolerances": "ISO 2768-1:1989, CLASS m",
+            "revisions_table": "empty",
+            "description_field": null,
+            "design_field": null,
+            "client_field": null
+        },
+        "views": [
+            {
+                "name": "upper-left plan/front view",
+                "type": "orthographic",
+                "notes": "bracket outline with two upper holes, central vertical stem, lower hole and rounded bottom; view name inferred"
+            },
+            {
+                "name": "upper-right side view",
+                "type": "orthographic",
+                "notes": "side profile with vertical plate and horizontal bracket; view name inferred"
+            },
+            {
+                "name": "lower-left end/side view",
+                "type": "orthographic",
+                "notes": "triangular/trapezoidal profile with top circular feature and base; view name inferred"
+            },
+            {
+                "name": "right isometric view",
+                "type": "isometric",
+                "notes": "3D shaded view of wall bracket"
+            }
+        ],
+        "geometric_features": [
+            {
+                "description": "three through holes",
+                "annotation": "Ø16 THRU X 3",
+                "view": "upper-left plan/front view"
+            },
+            {
+                "description": "rounded bottom contour",
+                "annotation": "R30",
+                "view": "upper-left plan/front view"
+            },
+            {
+                "description": "bottom width/feature",
+                "annotation": "Ø32",
+                "view": "upper-left plan/front view"
+            },
+            {
+                "description": "upper-right side profile rounded edge",
+                "annotation": "R12",
+                "view": "upper-right side view"
+            },
+            {
+                "description": "lower-right side profile rounded edge",
+                "annotation": "R10",
+                "view": "upper-right side view"
+            },
+            {
+                "description": "top circular feature",
+                "annotation": "Ø20",
+                "view": "lower-left end/side view"
+            },
+            {
+                "description": "top circular feature radius",
+                "annotation": "R20",
+                "view": "lower-left end/side view"
+            },
+            {
+                "description": "left sloped edge radius",
+                "annotation": "R10",
+                "view": "lower-left end/side view"
+            },
+            {
+                "description": "right sloped edge radius",
+                "annotation": "R10",
+                "view": "lower-left end/side view"
+            }
+        ],
+        "dimensions": [
+            {
+                "value": "116",
+                "view": "upper-left plan/front view",
+                "type": "horizontal overall"
+            },
+            {
+                "value": "10",
+                "view": "upper-left plan/front view",
+                "type": "horizontal"
+            },
+            {
+                "value": "20",
+                "view": "upper-left plan/front view",
+                "type": "horizontal"
+            },
+            {
+                "value": "20",
+                "view": "upper-left plan/front view",
+                "type": "vertical"
+            },
+            {
+                "value": "10",
+                "view": "upper-left plan/front view",
+                "type": "vertical"
+            },
+            {
+                "value": "98",
+                "view": "upper-left plan/front view",
+                "type": "vertical overall"
+            },
+            {
+                "value": "Ø32",
+                "view": "upper-left plan/front view",
+                "type": "horizontal/diameter-like"
+            },
+            {
+                "value": "85",
+                "view": "upper-right side view",
+                "type": "horizontal"
+            },
+            {
+                "value": "10",
+                "view": "upper-right side view",
+                "type": "horizontal"
+            },
+            {
+                "value": "8",
+                "view": "upper-right side view",
+                "type": "vertical"
+            },
+            {
+                "value": "54",
+                "view": "upper-right side view",
+                "type": "vertical"
+            },
+            {
+                "value": "10",
+                "view": "upper-right side view",
+                "type": "vertical"
+            },
+            {
+                "value": "42",
+                "view": "upper-right side view",
+                "type": "vertical"
+            },
+            {
+                "value": "148",
+                "view": "upper-right side view",
+                "type": "vertical overall"
+            },
+            {
+                "value": "67.62",
+                "view": "upper-right side view",
+                "type": "vertical"
+            },
+            {
+                "value": "92",
+                "view": "lower-left end/side view",
+                "type": "horizontal"
+            }
+        ],
+        "gdt_annotations": [
+            {
+                "symbol": "position",
+                "value": "0.2",
+                "datum": "A",
+                "view": "lower-left end/side view",
+                "target": "top circular feature",
+                "note": "feature control frame shown as ⌖ | 0.2 | A"
+            },
+            {
+                "symbol": "datum",
+                "value": "A",
+                "view": "lower-left end/side view",
+                "target": "base/bottom edge",
+                "note": "datum feature symbol A attached to lower-left view base"
+            }
+        ],
+        "text_annotations": [
+            {
+                "text": "Ø16 THRU X 3",
+                "view": "upper-left plan/front view"
+            },
+            {
+                "text": "R30",
+                "view": "upper-left plan/front view"
+            },
+            {
+                "text": "R12",
+                "view": "upper-right side view"
+            },
+            {
+                "text": "R10",
+                "view": "upper-right side view"
+            },
+            {
+                "text": "Ø20",
+                "view": "lower-left end/side view"
+            },
+            {
+                "text": "R20",
+                "view": "lower-left end/side view"
+            },
+            {
+                "text": "R10",
+                "view": "lower-left end/side view"
+            },
+            {
+                "text": "R10",
+                "view": "lower-left end/side view"
+            }
+        ],
+        "manufacturing_notes": [
+            "GENERAL TOLERANCES - ISO 2768-1:1989, CLASS m",
+            "ALL UNTOLERANCED SHALL CONFORM TO ISO 2768-1:1989 TOLERANCE CLASS m",
+            "Finish: No Finish",
+            "Material: Cast Stainless Steel",
+            "Weight: 1790.03g",
+            "Standard: ISO",
+            "General Tolerances: (ISO 2768-1)",
+            "Nominal Dimension 0.5 - 3 / Tolerance *0.1",
+            "Nominal Dimension 3 - 6 / Tolerance *0.1",
+            "Nominal Dimension 6 - 30 / Tolerance *0.2",
+            "Nominal Dimension 30 - 120 / Tolerance *0.3",
+            "Nominal Dimension 120 - 400 / Tolerance *0.5"
+        ],
+        "uncertainties": [
+            "Units shown as 'MMGS' in title block; likely millimetres but not certain",
+            "Exact orthographic view names (front/side/end) are inferred from layout, not explicitly labeled",
+            "Meaning of 'Ø32' in upper-left view is ambiguous (diameter-like symbol used on a horizontal bottom dimension)",
+            "Meaning of '67.62' in upper-right side view is not explicitly labeled",
+            "Revision, description, design and client fields are blank",
+            "The asterisk in tolerance table values is preserved as shown and its exact meaning is not explained on the drawing",
+            "The isometric view has no dimensions or annotations"
+        ],
         "page_number": 1,
         "source_image": "D:\\ank_2026\\Project_PMI\\datasets\\drawings_2d\\drawing.png",
-        "status": "failed",
-        "error": "Expecting ',' delimiter: line 236 column 6 (char 5239)"
+        "image_info": {
+            "filename": "drawing.png",
+            "width": 2750,
+            "height": 2125,
+            "format": "PNG",
+            "mode": "RGB"
+        },
+        "status": "success"
     }
 ]

@@ -1,13 +1,26 @@
 {
     "project": "Project_PMI",
-    "started_at": "2026-12-06T22:32:45.817985",
+    "started_at": "2026-12-06T22:37:29.695307",
     "inputs": {
         "drawing": "D:\\ank_2026\\Project_PMI\\datasets\\drawings_2d\\drawing.png",
         "step": "D:\\ank_2026\\Project_PMI\\datasets\\models_3d\\model.STEP",
         "gcn_checkpoint": "D:\\ank_2026\\Project_PMI\\models\\gcn_mfcad.pt"
     },
     "stages": {
-        "pipeline": "failed"
+        "2d_recognition": "success",
+        "3d_recognition": {
+            "status": "success",
+            "total_faces": 60
+        },
+        "analytic_geometry": {
+            "status": "success",
+            "total_faces": 60
+        },
+        "diameter_correspondence": "success",
+        "radius_correspondence": "success",
+        "unified_pmi": "success",
+        "3d_export": "success",
+        "pipeline": "success"
     },
-    "error": "2D recognition did not successfully process every page."
+    "finished_at": "2026-12-06T22:38:33.431049"
 }
