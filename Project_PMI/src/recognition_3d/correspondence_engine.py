@@ -4,22 +4,39 @@ import math
 import re
 from pathlib import Path
 
+
+# ============================================================
+# 1. FILE PATHS
+# ============================================================
+
 ROOT = Path(__file__).resolve().parents[2]
 
 GEOMETRY_FILE = ROOT / "outputs/3d/analytic_geometry.json"
 RECOGNITION_FILE = ROOT / "outputs/3d/3d_recognition.json"
 DRAWING_FILE = ROOT / "outputs/2d/2d_recognition.json"
+GRAPH_FILE = ROOT / "outputs/3d/feature_graph.json"
+
+OUTPUT_FILE = ROOT / "outputs/unified/correspondence_candidates.json"
+
+
+# ============================================================
+# 2. CONFIGURATION
+# ============================================================
 
 RADIUS_TOLERANCE = 0.05
 AXIS_TOLERANCE = 0.01
 
-# Heuristic ranking weights, not calibrated probabilities.
+# Heuristic weights: these are NOT calibrated probabilities.
 WEIGHTS = {
     "radius": 0.30,
     "coverage": 0.50,
     "extent": 0.20,
 }
 
+
+# ============================================================
+# 3. VECTOR GEOMETRY FUNCTIONS
+# ============================================================
 
 def dot(a, b):
     return sum(x * y for x, y in zip(a, b))
@@ -43,17 +60,26 @@ def norm(v):
 
 def normalize(v):
     length = norm(v)
+
     if length < 1e-12:
         raise ValueError("Cannot normalize a zero-length vector.")
+
     return [x / length for x in v]
 
 
 def same_axis(face_a, face_b):
-    """Check whether two cylinders share the same infinite axis line."""
+    """
+    Check whether two cylinders share the same infinite axis line.
+
+    Direction vectors may point in opposite directions.
+    """
+
     da = normalize(face_a["axis_direction"])
     db = normalize(face_b["axis_direction"])
 
-    if abs(dot(da, db)) < 1.0 - AXIS_TOLERANCE:
+    direction_similarity = abs(dot(da, db))
+
+    if direction_similarity < 1.0 - AXIS_TOLERANCE:
         return False
 
     origin_delta = subtract(
@@ -62,140 +88,326 @@ def same_axis(face_a, face_b):
     )
 
     distance = norm(cross(origin_delta, da))
+
     return distance < AXIS_TOLERANCE
 
 
-def group_cylinders(faces):
-    cylinders = [
-        face for face in faces
-        if face.get("surface_type") == "cylinder"
-        and "radius" in face
-        and "axis_origin" in face
-        and "axis_direction" in face
+# ============================================================
+# 4. BOUNDING BOX AND AXIAL EXTENT
+# ============================================================
+
+def get_bbox_corners(bbox):
+    """
+    Convert a bounding box into its eight corner points.
+
+    Supported formats include:
+        {
+            "xmin": ..., "xmax": ...,
+            "ymin": ..., "ymax": ...,
+            "zmin": ..., "zmax": ...
+        }
+
+    Or:
+        {
+            "min": [x, y, z],
+            "max": [x, y, z]
+        }
+    """
+
+    if not bbox:
+        return []
+
+    if "min" in bbox and "max" in bbox:
+        minimum = bbox["min"]
+        maximum = bbox["max"]
+
+        xmin, ymin, zmin = minimum
+        xmax, ymax, zmax = maximum
+
+    else:
+        keys = {
+            "x": ("xmin", "xmax"),
+            "y": ("ymin", "ymax"),
+            "z": ("zmin", "zmax"),
+        }
+
+        values = {}
+
+        for axis, (min_key, max_key) in keys.items():
+            if min_key in bbox and max_key in bbox:
+                values[axis] = (
+                    bbox[min_key],
+                    bbox[max_key]
+                )
+            else:
+                return []
+
+        xmin, xmax = values["x"]
+        ymin, ymax = values["y"]
+        zmin, zmax = values["z"]
+
+    return [
+        [x, y, z]
+        for x in (xmin, xmax)
+        for y in (ymin, ymax)
+        for z in (zmin, zmax)
     ]
 
-    groups = []
 
-    for face in cylinders:
-        matching_group = None
+def get_face_bbox(face, recognition_faces):
+    """
+    Get the bounding box from the recognition JSON.
+    """
 
-        for group in groups:
-            representative = group[0]
+    face_id = int(face["face_id"])
 
-            same_radius = abs(
-                face["radius"] - representative["radius"]
-            ) <= RADIUS_TOLERANCE
+    recognition_face = recognition_faces.get(face_id, {})
 
-            if same_radius and same_axis(face, representative):
-                matching_group = group
-                break
+    geometry = recognition_face.get("geometry", {})
 
-        if matching_group is None:
-            groups.append([face])
+    return geometry.get("bounding_box")
+
+
+def projected_bbox_interval(bbox, axis):
+    """
+    Project all eight bounding-box corners onto a cylinder axis.
+    """
+
+    corners = get_bbox_corners(bbox)
+
+    if not corners:
+        return None
+
+    projections = [
+        dot(point, axis)
+        for point in corners
+    ]
+
+    return min(projections), max(projections)
+
+
+def merged_interval_length(intervals):
+    """
+    Calculate the union length of projected intervals.
+
+    This avoids double-counting overlapping face intervals.
+    """
+
+    intervals = [
+        interval
+        for interval in intervals
+        if interval is not None
+    ]
+
+    if not intervals:
+        return 0.0
+
+    intervals.sort(key=lambda x: x[0])
+
+    merged = []
+
+    current_start, current_end = intervals[0]
+
+    for start, end in intervals[1:]:
+
+        if start <= current_end:
+            current_end = max(current_end, end)
+
         else:
-            matching_group.append(face)
+            merged.append((current_start, current_end))
+            current_start, current_end = start, end
+
+    merged.append((current_start, current_end))
+
+    return sum(
+        end - start
+        for start, end in merged
+    )
+
+
+# ============================================================
+# 5. ADJACENCY-AWARE CYLINDER GROUPING
+# ============================================================
+
+def normalize_adjacency(adjacency_data):
+    """
+    Convert supported adjacency formats into face-ID pairs.
+    """
+
+    pairs = []
+
+    if isinstance(adjacency_data, dict):
+
+        for face_id, neighbours in adjacency_data.items():
+
+            for neighbour in neighbours:
+                pairs.append((int(face_id), int(neighbour)))
+
+    elif isinstance(adjacency_data, list):
+
+        for item in adjacency_data:
+
+            if isinstance(item, (list, tuple)) and len(item) == 2:
+                pairs.append((int(item[0]), int(item[1])))
+
+            elif isinstance(item, dict):
+                face_a = item.get("face_a", item.get("source"))
+                face_b = item.get("face_b", item.get("target"))
+
+                if face_a is not None and face_b is not None:
+                    pairs.append((int(face_a), int(face_b)))
+
+    return pairs
+
+
+def group_cylinders(faces, adjacency_pairs):
+    """
+    Group cylindrical faces only when all conditions hold:
+
+    1. The faces are directly adjacent in the B-Rep graph.
+    2. Their radii are approximately equal.
+    3. They share the same cylindrical axis.
+
+    Connected compatible faces are grouped together.
+    """
+
+    cylinders = {
+        int(face["face_id"]): face
+        for face in faces
+        if (
+            face.get("surface_type") == "cylinder"
+            and face.get("radius") is not None
+            and face.get("axis_origin") is not None
+            and face.get("axis_direction") is not None
+        )
+    }
+
+    parent = {
+        face_id: face_id
+        for face_id in cylinders
+    }
+
+    def find(face_id):
+
+        if parent[face_id] != face_id:
+            parent[face_id] = find(parent[face_id])
+
+        return parent[face_id]
+
+    def union(face_a, face_b):
+
+        root_a = find(face_a)
+        root_b = find(face_b)
+
+        if root_a != root_b:
+            parent[root_b] = root_a
+
+    # Merge only adjacent, coaxial, equal-radius cylinders.
+    for id_a, id_b in adjacency_pairs:
+
+        if id_a not in cylinders or id_b not in cylinders:
+            continue
+
+        face_a = cylinders[id_a]
+        face_b = cylinders[id_b]
+
+        same_radius = (
+            abs(face_a["radius"] - face_b["radius"])
+            <= RADIUS_TOLERANCE
+        )
+
+        if same_radius and same_axis(face_a, face_b):
+            union(id_a, id_b)
+
+    grouped_faces = {}
+
+    for face_id, face in cylinders.items():
+
+        root = find(face_id)
+
+        grouped_faces.setdefault(root, []).append(face)
+
+    groups = [
+        sorted(
+            group,
+            key=lambda face: int(face["face_id"])
+        )
+        for group in grouped_faces.values()
+    ]
 
     return groups
 
 
-def extract_diameter_targets(drawing):
-    targets = []
+# ============================================================
+# 6. CALCULATE GROUP GEOMETRY
+# ============================================================
 
-    for dimension in drawing.get("dimensions", []):
-        if dimension.get("type") != "diameter":
-            continue
+def calculate_group_geometry(
+    group,
+    recognition_faces
+):
+    """
+    Calculate combined geometry for a cylindrical group.
+    """
 
-        value = str(dimension.get("value", ""))
-        cleaned = value.replace("Ã˜", "Ø").replace("∅", "Ø")
-
-        match = re.search(r"(\d+(?:\.\d+)?)", cleaned)
-        if not match:
-            continue
-
-        diameter = float(match.group(1))
-
-        count_match = re.search(r"[xX×]\s*(\d+)", cleaned)
-        expected_count = int(count_match.group(1)) if count_match else 1
-
-        targets.append({
-            "drawing_value": cleaned,
-            "diameter": diameter,
-            "radius": diameter / 2,
-            "feature": dimension.get("feature", "unknown"),
-            "expected_count": expected_count,
-            "view_id": dimension.get("view_id"),
-        })
-
-    return targets
-
-
-def projected_bbox_interval(bbox, axis):
-    """Project all 8 axis-aligned bounding-box corners onto an axis."""
-    values = []
-
-    for x in (bbox["xmin"], bbox["xmax"]):
-        for y in (bbox["ymin"], bbox["ymax"]):
-            for z in (bbox["zmin"], bbox["zmax"]):
-                values.append(
-                    x * axis[0] + y * axis[1] + z * axis[2]
-                )
-
-    return min(values), max(values)
-
-
-def merged_interval_length(intervals):
-    """Calculate the union length of projected intervals."""
-    if not intervals:
-        return 0.0
-
-    intervals = sorted(intervals)
-    start, end = intervals[0]
-    total = 0.0
-
-    for next_start, next_end in intervals[1:]:
-        if next_start <= end:
-            end = max(end, next_end)
-        else:
-            total += end - start
-            start, end = next_start, next_end
-
-    total += end - start
-    return total
-
-
-def calculate_group_geometry(group, bbox_by_face):
     representative = group[0]
-    axis = normalize(representative["axis_direction"])
-    radius = representative["radius"]
+
+    radius = sum(
+        face["radius"]
+        for face in group
+    ) / len(group)
+
+    axis = normalize(
+        representative["axis_direction"]
+    )
+
+    total_area = sum(
+        face.get("area", 0.0)
+        for face in group
+    )
 
     intervals = []
-    total_area = 0.0
 
     for face in group:
-        total_area += face["area"]
 
-        face_id = face["face_id"]
-        bbox = bbox_by_face.get(face_id)
+        bbox = get_face_bbox(
+            face,
+            recognition_faces
+        )
 
-        if bbox is not None:
-            intervals.append(
-                projected_bbox_interval(bbox, axis)
-            )
+        interval = projected_bbox_interval(
+            bbox,
+            axis
+        )
+
+        if interval is not None:
+            intervals.append(interval)
 
     axial_extent = merged_interval_length(intervals)
 
-    if axial_extent <= 1e-9:
-        coverage = 0.0
+    if axial_extent > 1e-9 and radius > 1e-9:
+
+        theoretical_area = (
+            2.0 * math.pi * radius * axial_extent
+        )
+
+        coverage = min(
+            1.0,
+            total_area / theoretical_area
+        )
+
     else:
-        ideal_cylinder_area = 2 * math.pi * radius * axial_extent
-        coverage = min(1.0, total_area / ideal_cylinder_area)
+        coverage = 0.0
 
     return {
         "radius": radius,
-        "diameter": 2 * radius,
+        "diameter": 2.0 * radius,
         "axis_origin": representative["axis_origin"],
         "axis_direction": axis,
-        "face_ids": [face["face_id"] for face in group],
+        "face_ids": [
+            int(face["face_id"])
+            for face in group
+        ],
         "face_count": len(group),
         "total_area": total_area,
         "axial_extent": axial_extent,
@@ -203,110 +415,340 @@ def calculate_group_geometry(group, bbox_by_face):
     }
 
 
-def generate_correspondences(drawing, faces, recognition):
-    groups = group_cylinders(faces)
-    targets = extract_diameter_targets(drawing)
+# ============================================================
+# 7. DRAWING DIMENSION EXTRACTION
+# ============================================================
 
-    bbox_by_face = {
-        item["face_id"]: item.get("geometry", {}).get("bounding_box")
-        for item in recognition.get("faces", [])
+def find_dimension_records(data):
+    """
+    Recursively find dimension records in the drawing JSON.
+    """
+
+    records = []
+
+    if isinstance(data, dict):
+
+        for key, value in data.items():
+
+            if key.lower() in (
+                "dimensions",
+                "dimension_annotations"
+            ) and isinstance(value, list):
+
+                records.extend(
+                    item for item in value
+                    if isinstance(item, dict)
+                )
+
+            else:
+                records.extend(
+                    find_dimension_records(value)
+                )
+
+    elif isinstance(data, list):
+
+        for item in data:
+            records.extend(
+                find_dimension_records(item)
+            )
+
+    return records
+
+
+def get_dimension_text(record):
+    """
+    Retrieve a textual dimension representation.
+    """
+
+    for key in (
+        "text",
+        "value",
+        "dimension",
+        "label",
+        "description"
+    ):
+
+        value = record.get(key)
+
+        if value is not None:
+            return str(value)
+
+    return ""
+
+
+def extract_diameter(record):
+    """
+    Extract a diameter from strings such as:
+        Ø16
+        Ø16 THRU X 3
+        DIA 20
+        diameter: 32
+
+    Returns None when no diameter is identified.
+    """
+
+    text = get_dimension_text(record)
+
+    patterns = [
+        r"[Øø⌀]\s*(\d+(?:\.\d+)?)",
+        r"\bDIA(?:METER)?\s*[:=]?\s*(\d+(?:\.\d+)?)",
+    ]
+
+    for pattern in patterns:
+
+        match = re.search(
+            pattern,
+            text,
+            flags=re.IGNORECASE
+        )
+
+        if match:
+            return float(match.group(1))
+
+    return None
+
+
+def extract_expected_count(record):
+    """
+    Extract repeated feature count.
+
+    Example:
+        Ø16 THRU X 3 -> 3
+    """
+
+    text = get_dimension_text(record)
+
+    patterns = [
+        r"\bX\s*(\d+)\b",
+        r"\b(\d+)\s*(?:HOLES?|PLACES?)\b",
+    ]
+
+    for pattern in patterns:
+
+        match = re.search(
+            pattern,
+            text,
+            flags=re.IGNORECASE
+        )
+
+        if match:
+            return int(match.group(1))
+
+    count = record.get("expected_count")
+
+    if count is not None:
+        return int(count)
+
+    return 1
+
+
+def get_feature_name(record):
+    """
+    Get the feature name associated with a dimension.
+    """
+
+    for key in (
+        "feature",
+        "feature_name",
+        "name",
+        "description"
+    ):
+
+        value = record.get(key)
+
+        if value is not None:
+            return str(value)
+
+    return "unknown_feature"
+
+
+# ============================================================
+# 8. CORRESPONDENCE SCORING
+# ============================================================
+
+def score_candidates(
+    target_diameter,
+    candidates
+):
+    """
+    Score candidates using:
+
+        0.30 * radius score
+        0.50 * coverage score
+        0.20 * axial extent score
+
+    Scores are heuristic rankings, not probabilities.
+    """
+
+    matching = []
+
+    diameter_tolerance = 2.0 * RADIUS_TOLERANCE
+
+    for candidate in candidates:
+
+        diameter_error = abs(
+            candidate["diameter"] - target_diameter
+        )
+
+        if diameter_error > diameter_tolerance:
+            continue
+
+        radius_score = max(
+            0.0,
+            1.0 - diameter_error / diameter_tolerance
+        )
+
+        matching.append({
+            **candidate,
+            "radius_score": radius_score,
+        })
+
+    if not matching:
+        return []
+
+    maximum_extent = max(
+        candidate["axial_extent"]
+        for candidate in matching
+    )
+
+    for candidate in matching:
+
+        if maximum_extent > 1e-9:
+
+            extent_score = (
+                candidate["axial_extent"] / maximum_extent
+            )
+
+        else:
+            extent_score = 0.0
+
+        coverage_score = candidate["cylindrical_coverage"]
+
+        final_score = (
+            WEIGHTS["radius"] * candidate["radius_score"]
+            + WEIGHTS["coverage"] * coverage_score
+            + WEIGHTS["extent"] * extent_score
+        )
+
+        candidate["extent_score"] = extent_score
+        candidate["coverage_score"] = coverage_score
+        candidate["score"] = final_score
+
+    matching.sort(
+        key=lambda candidate: candidate["score"],
+        reverse=True
+    )
+
+    return matching
+
+
+# ============================================================
+# 9. GENERATE CORRESPONDENCES
+# ============================================================
+
+def generate_correspondences(
+    drawing,
+    faces,
+    recognition,
+    adjacency_pairs
+):
+    """
+    Match drawing diameter dimensions with 3D cylindrical groups.
+    """
+
+    recognition_faces = {
+        int(face["face_id"]): face
+        for face in recognition.get("faces", [])
     }
 
-    group_geometry = [
-        calculate_group_geometry(group, bbox_by_face)
-        for group in groups
-    ]
+    groups = group_cylinders(
+        faces,
+        adjacency_pairs
+    )
+
+    candidate_geometry = []
+
+    for group in groups:
+
+        geometry = calculate_group_geometry(
+            group,
+            recognition_faces
+        )
+
+        candidate_geometry.append(geometry)
+
+    dimensions = find_dimension_records(drawing)
 
     results = []
 
-    for target in targets:
-        candidates = []
+    for dimension in dimensions:
 
-        # First filter by the actual measured radius.
-        for geometry in group_geometry:
-            radius_error = abs(
-                geometry["radius"] - target["radius"]
-            )
+        target_diameter = extract_diameter(dimension)
 
-            if radius_error > RADIUS_TOLERANCE:
-                continue
-
-            candidates.append({
-                **geometry,
-                "radius_error": radius_error,
-                "radius_score": max(
-                    0.0,
-                    1.0 - radius_error / RADIUS_TOLERANCE
-                ),
-            })
-
-        if not candidates:
-            results.append({
-                "drawing_feature": target["feature"],
-                "drawing_dimension": target["drawing_value"],
-                "expected_diameter": target["diameter"],
-                "expected_count": target["expected_count"],
-                "view_id": target["view_id"],
-                "candidate_groups": [],
-                "status": "unmatched",
-            })
+        # This version focuses on diameter-to-cylinder matching.
+        if target_diameter is None:
             continue
 
-        max_extent = max(
-            candidate["axial_extent"]
-            for candidate in candidates
+        feature_name = get_feature_name(dimension)
+
+        expected_count = extract_expected_count(dimension)
+
+        candidates = score_candidates(
+            target_diameter,
+            candidate_geometry
         )
 
-        for candidate in candidates:
-            candidate["extent_score"] = (
-                candidate["axial_extent"] / max_extent
-                if max_extent > 0 else 0.0
-            )
+        # Determine correspondence status.
+        if not candidates:
 
-            candidate["heuristic_score"] = (
-                WEIGHTS["radius"] * candidate["radius_score"]
-                + WEIGHTS["coverage"] * candidate["cylindrical_coverage"]
-                + WEIGHTS["extent"] * candidate["extent_score"]
-            )
+            status = "no_candidate"
 
-        candidates.sort(
-            key=lambda item: item["heuristic_score"],
-            reverse=True
-        )
+        elif expected_count > 1:
 
-        # Do not force a match when the ranking is inconclusive.
-        top_score = candidates[0]["heuristic_score"]
-        second_score = (
-            candidates[1]["heuristic_score"]
-            if len(candidates) > 1 else 0.0
-        )
-        margin = top_score - second_score
-
-        if target["expected_count"] > 1:
-            if len(candidates) == target["expected_count"]:
+            if len(candidates) == expected_count:
                 status = "candidate_count_matches"
             else:
                 status = "count_mismatch"
-        elif top_score >= 0.70 and margin >= 0.15:
-            status = "likely_single_match"
+
         else:
-            status = "ambiguous"
+
+            top_score = candidates[0]["score"]
+
+            if len(candidates) > 1:
+
+                margin = (
+                    top_score - candidates[1]["score"]
+                )
+
+            else:
+                margin = top_score
+
+            if top_score >= 0.70 and margin >= 0.15:
+                status = "likely_single_match"
+            else:
+                status = "ambiguous"
 
         results.append({
-            "drawing_feature": target["feature"],
-            "drawing_dimension": target["drawing_value"],
-            "expected_diameter": target["diameter"],
-            "expected_count": target["expected_count"],
-            "view_id": target["view_id"],
-            "candidate_groups": candidates,
-            "top_score_margin": margin,
+            "feature": feature_name,
+            "dimension_text": get_dimension_text(dimension),
+            "target_diameter": target_diameter,
+            "expected_count": expected_count,
+            "view": dimension.get("view"),
             "status": status,
+            "candidates": candidates,
         })
 
     return results
 
 
+# ============================================================
+# 10. MAIN PIPELINE
+# ============================================================
+
 def main():
+
+    print("Loading input files...")
+
     with open(GEOMETRY_FILE, "r", encoding="utf-8") as f:
         faces = json.load(f)
 
@@ -314,51 +756,79 @@ def main():
         recognition = json.load(f)
 
     with open(DRAWING_FILE, "r", encoding="utf-8") as f:
-        drawing_data = json.load(f)
+        drawing = json.load(f)
 
-    drawing = drawing_data[0] if isinstance(drawing_data, list) else drawing_data
+    with open(GRAPH_FILE, "r", encoding="utf-8") as f:
+        graph = json.load(f)
+
+    adjacency_data = graph["face_adjacency"]
+
+    adjacency_pairs = normalize_adjacency(
+        adjacency_data
+    )
+
+    print("Generating cylindrical groups...")
+
+    groups = group_cylinders(
+        faces,
+        adjacency_pairs
+    )
+
+    print(f"Total cylindrical groups: {len(groups)}")
+
+    print("Generating correspondences...")
 
     results = generate_correspondences(
         drawing,
         faces,
-        recognition
+        recognition,
+        adjacency_pairs
     )
 
     output = {
-        "method": "radius_axial_extent_cylindrical_coverage",
+        "method": "adjacency_coaxial_radius_axial_extent_coverage",
         "score_type": "heuristic_not_probability",
+        "grouping_method": "adjacency_connected_coaxial_cylinders",
         "weights": WEIGHTS,
-        "total_cylindrical_groups": len(group_cylinders(faces)),
+        "total_cylindrical_groups": len(groups),
+        "total_dimensions_processed": len(results),
         "correspondences": results,
     }
 
-    output_dir = ROOT / "outputs/unified"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
-    output_file = output_dir / "correspondence_candidates.json"
-
-    with open(output_file, "w", encoding="utf-8") as f:
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=4)
 
-    print("\nCORRESPONDENCE CANDIDATES")
+    print("\nCorrespondence analysis completed.")
 
-    for item in results:
-        print(f"\nFeature: {item['drawing_feature']}")
-        print(f"Dimension: {item['drawing_dimension']}")
-        print(f"View: {item['view_id']}")
+    print(f"Output saved to:\n{OUTPUT_FILE}")
 
-        for candidate in item["candidate_groups"]:
+    print("\nCorrespondence summary:")
+
+    for result in results:
+
+        print("\nFeature:", result["feature"])
+        print("Dimension:", result["dimension_text"])
+        print("Status:", result["status"])
+
+        for candidate in result["candidates"]:
+
             print(
-                f"  Faces: {candidate['face_ids']} | "
-                f"Diameter: {candidate['diameter']:.2f} | "
-                f"Length: {candidate['axial_extent']:.2f} | "
-                f"Coverage: {candidate['cylindrical_coverage']:.3f} | "
-                f"Score: {candidate['heuristic_score']:.3f}"
+                "  Faces:",
+                candidate["face_ids"],
+                "| Diameter:",
+                round(candidate["diameter"], 3),
+                "| Length:",
+                round(candidate["axial_extent"], 3),
+                "| Coverage:",
+                round(candidate["cylindrical_coverage"], 3),
+                "| Score:",
+                round(candidate["score"], 3)
             )
-
-        print("  Status:", item["status"])
-
-    print("\nSaved:", output_file)
 
 
 if __name__ == "__main__":
