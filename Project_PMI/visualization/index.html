@@ -2,119 +2,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2D–3D PMI Viewer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2D-3D PMI Viewer</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #111827;
-            color: #f9fafb;
-        }
+<style>
+* { box-sizing: border-box; }
 
-        header {
-            padding: 14px 22px;
-            background: #1f2937;
-            border-bottom: 1px solid #374151;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: #f9fafb;
+}
 
-        h2 {
-            margin: 0;
-            font-size: 20px;
-        }
+header {
+    padding: 14px 20px;
+    background: #1f2937;
+    border-bottom: 1px solid #374151;
+}
 
-        #layout {
-            display: flex;
-            height: calc(100vh - 54px);
-        }
+h2 { margin: 0; font-size: 20px; }
 
-        #viewer {
-            flex: 1;
-            min-width: 0;
-        }
+#layout {
+    display: grid;
+    grid-template-columns: 27% 48% 25%;
+    height: calc(100vh - 53px);
+}
 
-        #panel {
-            width: 280px;
-            padding: 20px;
-            background: #1f2937;
-            border-left: 1px solid #374151;
-            overflow-y: auto;
-        }
+.panel {
+    padding: 15px;
+    overflow-y: auto;
+    background: #1f2937;
+    border-right: 1px solid #374151;
+    min-width: 0;
+}
 
-        #panel h3 {
-            margin-top: 0;
-        }
+#viewer {
+    min-width: 0;
+    min-height: 300px;
+}
 
-        .property {
-            margin: 14px 0;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #374151;
-        }
+h3 {
+    margin: 0 0 14px;
+    font-size: 16px;
+}
 
-        .key {
-            color: #9ca3af;
-            font-size: 12px;
-        }
+#drawingImage {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: white;
+    border-radius: 6px;
+}
 
-        .value {
-            margin-top: 5px;
-            font-size: 15px;
-            overflow-wrap: anywhere;
-        }
+.annotation {
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #4b5563;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #273449;
+}
 
-        #status {
-            color: #9ca3af;
-            font-size: 12px;
-            margin-top: 20px;
-        }
+.annotation:hover,
+.annotation.active {
+    border-color: #38bdf8;
+    background: #164e63;
+}
 
-        @media (max-width: 700px) {
-            #layout {
-                flex-direction: column;
-            }
+.annotation strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
 
-            #viewer {
-                min-height: 60vh;
-            }
+.annotation small {
+    color: #cbd5e1;
+    line-height: 1.5;
+}
 
-            #panel {
-                width: auto;
-                height: 230px;
-            }
-        }
-    </style>
+.property {
+    margin: 12px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #374151;
+}
 
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-        }
+.key {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.value {
+    margin-top: 5px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#status {
+    color: #9ca3af;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+button {
+    background: #334155;
+    color: white;
+    border: 1px solid #64748b;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+button:hover { background: #475569; }
+
+@media(max-width: 850px) {
+    #layout {
+        grid-template-columns: 1fr;
+        height: auto;
     }
-    </script>
+
+    #viewer { height: 60vh; }
+}
+</style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 
 <body>
 
 <header>
-    <h2>2D–3D PMI Visualization — Wall Bracket</h2>
+    <h2>2D–3D PMI Viewer — Wall Bracket</h2>
 </header>
 
 <div id="layout">
-    <div id="viewer"></div>
 
-    <aside id="panel">
-        <h3>Face Information</h3>
+    <!-- LEFT: 2D DRAWING -->
+    <section class="panel">
+        <h3>2D Engineering Drawing</h3>
+
+        <img
+            id="drawingImage"
+            src="../datasets/drawings_2d/drawing.png"
+            alt="Engineering drawing"
+        >
+
+        <p class="key">
+            Original drawing input
+        </p>
+
+        <h3 style="margin-top:22px">Recognized PMI Annotations</h3>
+
+        <div id="annotationList">
+            Loading annotations...
+        </div>
+    </section>
+
+    <!-- CENTER: 3D MODEL -->
+    <main id="viewer"></main>
+
+    <!-- RIGHT: INFORMATION -->
+    <aside class="panel">
+
+        <h3>Correspondence Information</h3>
 
         <div class="property">
-            <div class="key">Selection</div>
-            <div class="value" id="faceId">No face selected</div>
+            <div class="key">Selected annotation</div>
+            <div class="value" id="selectedAnnotation">
+                None
+            </div>
         </div>
 
         <div class="property">
-            <div class="key">Surface Type</div>
+            <div class="key">Correspondence status</div>
+            <div class="value" id="matchStatus">
+                None
+            </div>
+        </div>
+
+        <div class="property">
+            <div class="key">Heuristic score</div>
+            <div class="value" id="matchScore">
+                None
+            </div>
+        </div>
+
+        <div class="property">
+            <div class="key">Matched face IDs</div>
+            <div class="value" id="matchedFaces">
+                None
+            </div>
+        </div>
+
+        <hr style="border-color:#374151">
+
+        <h3>3D Face Information</h3>
+
+        <div class="property">
+            <div class="key">Selected face</div>
+            <div class="value" id="faceId">
+                No face selected
+            </div>
+        </div>
+
+        <div class="property">
+            <div class="key">Surface type</div>
             <div class="value" id="surfaceType">—</div>
         </div>
 
@@ -133,11 +232,15 @@
             <div class="value" id="vertices">—</div>
         </div>
 
+        <button id="clearButton">Clear selection</button>
+
         <div id="status">Loading model...</div>
+
     </aside>
 </div>
 
 <script type="module">
+
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -173,55 +276,172 @@ scene.add(light);
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 
+const loader = new GLTFLoader();
+
 let faceMetadata = {};
+let correspondenceData = {};
 let selectableMeshes = [];
-let selectedMesh = null;
-let originalMaterial = null;
+let meshByFaceId = new Map();
+
+let originalMaterials = new Map();
+let selectedAnnotation = null;
 
 const status = document.getElementById("status");
 
-function updatePanel(face) {
-    const id = face.userData.faceId;
-    const data = faceMetadata[String(id)];
+function setText(id, value) {
+    document.getElementById(id).textContent = value;
+}
 
-    document.getElementById("faceId").textContent =
-        `Face ${id}`;
+// Restore all highlighted meshes
+function clearHighlights() {
+
+    for (const [mesh, material] of originalMaterials) {
+        mesh.material = material;
+    }
+
+    originalMaterials.clear();
+}
+
+// Highlight one face
+function highlightFace(faceId, color = 0xffa500) {
+
+    const mesh = meshByFaceId.get(Number(faceId));
+
+    if (!mesh) return;
+
+    if (!originalMaterials.has(mesh)) {
+        originalMaterials.set(mesh, mesh.material);
+    }
+
+    const original = originalMaterials.get(mesh);
+
+    if (Array.isArray(original)) {
+        mesh.material = original.map(material => {
+            const clone = material.clone();
+            clone.color.set(color);
+            clone.emissive.set(color);
+            clone.emissiveIntensity = 0.25;
+            return clone;
+        });
+    } else {
+        const clone = original.clone();
+        clone.color.set(color);
+        clone.emissive.set(color);
+        clone.emissiveIntensity = 0.25;
+        mesh.material = clone;
+    }
+}
+
+// Update face information
+function updateFacePanel(faceId) {
+
+    const data = faceMetadata[String(faceId)];
+
+    setText("faceId", `Face ${faceId}`);
 
     if (!data) {
-        document.getElementById("surfaceType").textContent = "Metadata unavailable";
-        document.getElementById("radius").textContent = "—";
-        document.getElementById("triangles").textContent = "—";
-        document.getElementById("vertices").textContent = "—";
+        setText("surfaceType", "Unavailable");
+        setText("radius", "—");
+        setText("triangles", "—");
+        setText("vertices", "—");
         return;
     }
 
-    document.getElementById("surfaceType").textContent =
-        data.surface_type ?? "Unknown";
+    setText("surfaceType", data.surface_type ?? "Unknown");
 
-    document.getElementById("radius").textContent =
-        data.radius === null || data.radius === undefined
+    setText(
+        "radius",
+        data.radius == null
             ? "Not applicable"
-            : `${Number(data.radius).toFixed(3)} model units`;
+            : Number(data.radius).toFixed(3)
+    );
 
-    document.getElementById("triangles").textContent =
-        data.triangle_count ?? "—";
-
-    document.getElementById("vertices").textContent =
-        data.vertex_count ?? "—";
+    setText("triangles", data.triangle_count ?? "—");
+    setText("vertices", data.vertex_count ?? "—");
 }
 
-function restoreSelection() {
-    if (selectedMesh && originalMaterial) {
-        selectedMesh.material = originalMaterial;
+// Show correspondence information
+function selectCorrespondence(item, element) {
+
+    clearHighlights();
+
+    document.querySelectorAll(".annotation").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    selectedAnnotation = item;
+
+    const candidate = item.candidates?.[0];
+
+    setText("selectedAnnotation", item.dimension_text ?? "Unknown");
+    setText("matchStatus", item.status ?? "Unknown");
+
+    if (!candidate) {
+        setText("matchScore", "No candidates");
+        setText("matchedFaces", "No matched faces");
+        return;
     }
 
-    selectedMesh = null;
-    originalMaterial = null;
+    setText(
+        "matchScore",
+        `${Number(candidate.score).toFixed(3)} (heuristic, not probability)`
+    );
+
+    const faceIds = candidate.face_ids ?? [];
+
+    setText("matchedFaces", faceIds.map(id => `Face ${id}`).join(", "));
+
+    faceIds.forEach(id => highlightFace(id, 0x22c55e));
+
+    if (faceIds.length > 0) {
+        updateFacePanel(faceIds[0]);
+    }
 }
 
-const loader = new GLTFLoader();
+// Create annotation cards
+function renderAnnotations(data) {
 
+    const container = document.getElementById("annotationList");
+    container.innerHTML = "";
+
+    const items = data.correspondences ?? [];
+
+    if (items.length === 0) {
+        container.textContent = "No correspondence candidates found.";
+        return;
+    }
+
+    items.forEach(item => {
+
+        const card = document.createElement("div");
+        card.className = "annotation";
+
+        const title = document.createElement("strong");
+        title.textContent = item.dimension_text ?? "Unknown dimension";
+
+        const details = document.createElement("small");
+        const candidate = item.candidates?.[0];
+
+        details.textContent = candidate
+            ? `Status: ${item.status} | Faces: ${candidate.face_ids.join(", ")}`
+            : `Status: ${item.status} | No candidates`;
+
+        card.appendChild(title);
+        card.appendChild(details);
+
+        card.addEventListener("click", () => {
+            selectCorrespondence(item, card);
+        });
+
+        container.appendChild(card);
+    });
+}
+
+// Load 3D model and data
 Promise.all([
+
     new Promise((resolve, reject) => {
         loader.load(
             "../outputs/visualization/model.glb",
@@ -230,34 +450,51 @@ Promise.all([
             reject
         );
     }),
+
     fetch("../outputs/visualization/face_metadata.json")
         .then(response => {
-            if (!response.ok) {
-                throw new Error("Could not load face metadata.");
-            }
+            if (!response.ok) throw new Error("Face metadata not found");
+            return response.json();
+        }),
+
+    fetch("../outputs/unified/correspondence_candidates.json")
+        .then(response => {
+            if (!response.ok) throw new Error("Correspondence data not found");
             return response.json();
         })
+
 ])
-.then(([gltf, metadata]) => {
+.then(([gltf, metadata, correspondence]) => {
+
     faceMetadata = metadata;
+    correspondenceData = correspondence;
+
+    renderAnnotations(correspondenceData);
 
     const model = gltf.scene;
     scene.add(model);
 
     model.traverse(object => {
+
         if (!object.isMesh) return;
 
         const match = object.name.match(/face_(\d+)/i);
 
         if (match) {
-            object.userData.faceId = Number(match[1]);
+            const faceId = Number(match[1]);
+
+            object.userData.faceId = faceId;
+
             selectableMeshes.push(object);
+            meshByFaceId.set(faceId, object);
         }
     });
 
+    // Center model
     const bounds = new THREE.Box3().setFromObject(model);
     const center = bounds.getCenter(new THREE.Vector3());
     const size = bounds.getSize(new THREE.Vector3());
+
     const maxDimension = Math.max(size.x, size.y, size.z);
 
     model.position.sub(center);
@@ -276,14 +513,20 @@ Promise.all([
     controls.update();
 
     status.textContent =
-        `Model loaded: ${selectableMeshes.length} selectable faces`;
+        `Loaded ${selectableMeshes.length} faces and ` +
+        `${correspondence.correspondences?.length ?? 0} correspondences`;
+
 })
 .catch(error => {
+
     console.error(error);
     status.textContent = `Loading error: ${error.message}`;
+
 });
 
+// Click 3D faces
 renderer.domElement.addEventListener("click", event => {
+
     const rect = renderer.domElement.getBoundingClientRect();
 
     mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
@@ -295,21 +538,51 @@ renderer.domElement.addEventListener("click", event => {
 
     if (hits.length === 0) return;
 
-    const mesh = hits[0].object;
+    clearHighlights();
 
-    restoreSelection();
+    document.querySelectorAll(".annotation").forEach(el => {
+        el.classList.remove("active");
+    });
 
-    selectedMesh = mesh;
-    originalMaterial = mesh.material;
+    selectedAnnotation = null;
 
-    mesh.material = mesh.material.clone();
-    mesh.material.color.set(0xffa500);
-    mesh.material.emissive.set(0x553300);
+    const faceId = hits[0].object.userData.faceId;
 
-    updatePanel(mesh);
+    highlightFace(faceId);
+    updateFacePanel(faceId);
+
+    setText("selectedAnnotation", "Manual 3D face selection");
+    setText("matchStatus", "Not linked");
+    setText("matchScore", "—");
+    setText("matchedFaces", `Face ${faceId}`);
 });
 
+// Clear selection
+document.getElementById("clearButton").addEventListener("click", () => {
+
+    clearHighlights();
+
+    selectedAnnotation = null;
+
+    document.querySelectorAll(".annotation").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    setText("selectedAnnotation", "None");
+    setText("matchStatus", "None");
+    setText("matchScore", "None");
+    setText("matchedFaces", "None");
+
+    setText("faceId", "No face selected");
+    setText("surfaceType", "—");
+    setText("radius", "—");
+    setText("triangles", "—");
+    setText("vertices", "—");
+});
+
+// Resize
 window.addEventListener("resize", () => {
+
     const width = viewer.clientWidth;
     const height = viewer.clientHeight;
 
@@ -319,6 +592,7 @@ window.addEventListener("resize", () => {
     renderer.setSize(width, height);
 });
 
+// Animation
 function animate() {
     requestAnimationFrame(animate);
     controls.update();
@@ -326,6 +600,7 @@ function animate() {
 }
 
 animate();
+
 </script>
 
 </body>
