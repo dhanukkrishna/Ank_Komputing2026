@@ -1,6 +1,6 @@
 {
     "project": "Project_PMI",
-    "started_at": "2026-12-06T22:37:29.695307",
+    "started_at": "2026-12-07T14:27:14.541197",
     "inputs": {
         "drawing": "D:\\ank_2026\\Project_PMI\\datasets\\drawings_2d\\drawing.png",
         "step": "D:\\ank_2026\\Project_PMI\\datasets\\models_3d\\model.STEP",
@@ -22,5 +22,5 @@
         "3d_export": "success",
         "pipeline": "success"
     },
-    "finished_at": "2026-12-06T22:38:33.431049"
+    "finished_at": "2026-12-07T14:28:01.895714"
 }

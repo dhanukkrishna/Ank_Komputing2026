@@ -2,251 +2,279 @@
     {
         "drawing_metadata": {
             "title": "Wall Bracket",
-            "part_number": "001",
             "project": "Wall Bracket",
+            "part_number": "001",
             "material": "Cast Stainless Steel",
             "weight": "1790.03g",
-            "finish": "No Finish",
             "scale": "1:2",
             "units": "MMGS",
+            "standard": "ISO",
             "sheet": "1 of 1",
             "date": "11/29/26",
-            "standard": "ISO",
-            "format": "A3",
-            "drawn": "Z7X",
-            "checked_and_approved": "Z7X",
-            "revision": null,
+            "drawn_by": "Z 7 X",
+            "checked_approved_by": "Z 7 X",
+            "finish": "No Finish",
+            "company_logo": "Z 7 X C A D",
             "contact": "z7xcad@gmail.com",
-            "general_tolerances": "ISO 2768-1:1989, CLASS m",
-            "revisions_table": "empty",
-            "description_field": null,
-            "design_field": null,
-            "client_field": null
+            "general_tolerance_standard": "ISO 2768-1:1989 CLASS m",
+            "revision_table": "REVISIONS (ZONE, REV., DESCRIPTION, DATE, APPROVED) - empty"
         },
         "views": [
             {
-                "name": "upper-left plan/front view",
-                "type": "orthographic",
-                "notes": "bracket outline with two upper holes, central vertical stem, lower hole and rounded bottom; view name inferred"
+                "name": "Front View",
+                "location": "top-left",
+                "description": "Front elevation of bracket showing mounting plate with two upper holes, central boss and lower hole."
             },
             {
-                "name": "upper-right side view",
-                "type": "orthographic",
-                "notes": "side profile with vertical plate and horizontal bracket; view name inferred"
+                "name": "Side View (Right)",
+                "location": "top-middle",
+                "description": "Side profile showing plate thickness, boss projection and rib."
             },
             {
-                "name": "lower-left end/side view",
-                "type": "orthographic",
-                "notes": "triangular/trapezoidal profile with top circular feature and base; view name inferred"
+                "name": "Bottom View",
+                "location": "bottom-left",
+                "description": "View showing boss, ribs and base with datum A."
             },
             {
-                "name": "right isometric view",
-                "type": "isometric",
-                "notes": "3D shaded view of wall bracket"
+                "name": "Isometric View",
+                "location": "right",
+                "description": "3D pictorial of the wall bracket."
             }
         ],
         "geometric_features": [
             {
-                "description": "three through holes",
-                "annotation": "Ø16 THRU X 3",
-                "view": "upper-left plan/front view"
+                "feature": "Three through holes",
+                "callout": "Ø16 THRU X 3",
+                "view": "Front View"
             },
             {
-                "description": "rounded bottom contour",
-                "annotation": "R30",
-                "view": "upper-left plan/front view"
+                "feature": "Central boss diameter",
+                "callout": "Ø32",
+                "view": "Front View"
             },
             {
-                "description": "bottom width/feature",
-                "annotation": "Ø32",
-                "view": "upper-left plan/front view"
+                "feature": "Central bore",
+                "callout": "Ø20",
+                "view": "Bottom View"
             },
             {
-                "description": "upper-right side profile rounded edge",
-                "annotation": "R12",
-                "view": "upper-right side view"
+                "feature": "Bottom outer radius",
+                "callout": "R30",
+                "view": "Front View"
             },
             {
-                "description": "lower-right side profile rounded edge",
-                "annotation": "R10",
-                "view": "upper-right side view"
+                "feature": "Boss outer radius",
+                "callout": "R20",
+                "view": "Bottom View"
             },
             {
-                "description": "top circular feature",
-                "annotation": "Ø20",
-                "view": "lower-left end/side view"
+                "feature": "Rib/fillet radii",
+                "callout": "R10 (x2)",
+                "view": "Bottom View"
             },
             {
-                "description": "top circular feature radius",
-                "annotation": "R20",
-                "view": "lower-left end/side view"
+                "feature": "Top fillet radius",
+                "callout": "R12",
+                "view": "Side View"
             },
             {
-                "description": "left sloped edge radius",
-                "annotation": "R10",
-                "view": "lower-left end/side view"
+                "feature": "Lower fillet radius",
+                "callout": "R10",
+                "view": "Side View"
             },
             {
-                "description": "right sloped edge radius",
-                "annotation": "R10",
-                "view": "lower-left end/side view"
+                "feature": "Central slot width",
+                "callout": "10",
+                "view": "Front View"
             }
         ],
         "dimensions": [
             {
                 "value": "116",
-                "view": "upper-left plan/front view",
-                "type": "horizontal overall"
+                "view": "Front View",
+                "type": "linear",
+                "description": "Overall top width"
             },
             {
                 "value": "10",
-                "view": "upper-left plan/front view",
-                "type": "horizontal"
+                "view": "Front View",
+                "type": "linear",
+                "description": "Central slot width"
             },
             {
                 "value": "20",
-                "view": "upper-left plan/front view",
-                "type": "horizontal"
+                "view": "Front View",
+                "type": "linear",
+                "description": "Right hole offset from center"
             },
             {
                 "value": "20",
-                "view": "upper-left plan/front view",
-                "type": "vertical"
+                "view": "Front View",
+                "type": "linear",
+                "description": "Upper hole vertical position"
             },
             {
                 "value": "10",
-                "view": "upper-left plan/front view",
-                "type": "vertical"
+                "view": "Front View",
+                "type": "linear",
+                "description": "Vertical spacing"
             },
             {
                 "value": "98",
-                "view": "upper-left plan/front view",
-                "type": "vertical overall"
+                "view": "Front View",
+                "type": "linear",
+                "description": "Vertical distance to lower hole"
+            },
+            {
+                "value": "Ø16 THRU X 3",
+                "view": "Front View",
+                "type": "diameter",
+                "description": "Three through holes"
             },
             {
                 "value": "Ø32",
-                "view": "upper-left plan/front view",
-                "type": "horizontal/diameter-like"
+                "view": "Front View",
+                "type": "diameter",
+                "description": "Boss diameter"
+            },
+            {
+                "value": "R30",
+                "view": "Front View",
+                "type": "radius",
+                "description": "Bottom arc radius"
             },
             {
                 "value": "85",
-                "view": "upper-right side view",
-                "type": "horizontal"
+                "view": "Side View",
+                "type": "linear",
+                "description": "Boss projection length"
             },
             {
                 "value": "10",
-                "view": "upper-right side view",
-                "type": "horizontal"
+                "view": "Side View",
+                "type": "linear",
+                "description": "Plate thickness top"
+            },
+            {
+                "value": "R12",
+                "view": "Side View",
+                "type": "radius",
+                "description": "Top fillet"
             },
             {
                 "value": "8",
-                "view": "upper-right side view",
-                "type": "vertical"
+                "view": "Side View",
+                "type": "linear",
+                "description": "Feature height"
             },
             {
                 "value": "54",
-                "view": "upper-right side view",
-                "type": "vertical"
+                "view": "Side View",
+                "type": "linear",
+                "description": "Vertical dimension"
             },
             {
                 "value": "10",
-                "view": "upper-right side view",
-                "type": "vertical"
+                "view": "Side View",
+                "type": "linear",
+                "description": "Vertical dimension"
             },
             {
                 "value": "42",
-                "view": "upper-right side view",
-                "type": "vertical"
+                "view": "Side View",
+                "type": "linear",
+                "description": "Vertical dimension"
             },
             {
                 "value": "148",
-                "view": "upper-right side view",
-                "type": "vertical overall"
+                "view": "Side View",
+                "type": "linear",
+                "description": "Overall height"
             },
             {
                 "value": "67.62",
-                "view": "upper-right side view",
-                "type": "vertical"
+                "view": "Side View",
+                "type": "linear",
+                "description": "Lower vertical dimension"
+            },
+            {
+                "value": "R10",
+                "view": "Side View",
+                "type": "radius",
+                "description": "Lower fillet"
+            },
+            {
+                "value": "Ø20",
+                "view": "Bottom View",
+                "type": "diameter",
+                "description": "Central bore"
+            },
+            {
+                "value": "R20",
+                "view": "Bottom View",
+                "type": "radius",
+                "description": "Boss outer radius"
+            },
+            {
+                "value": "R10",
+                "view": "Bottom View",
+                "type": "radius",
+                "description": "Left rib radius"
+            },
+            {
+                "value": "R10",
+                "view": "Bottom View",
+                "type": "radius",
+                "description": "Right rib radius"
             },
             {
                 "value": "92",
-                "view": "lower-left end/side view",
-                "type": "horizontal"
+                "view": "Bottom View",
+                "type": "linear",
+                "description": "Base width"
             }
         ],
         "gdt_annotations": [
             {
                 "symbol": "position",
-                "value": "0.2",
+                "tolerance": "Ø0.2",
                 "datum": "A",
-                "view": "lower-left end/side view",
-                "target": "top circular feature",
-                "note": "feature control frame shown as ⌖ | 0.2 | A"
-            },
-            {
-                "symbol": "datum",
-                "value": "A",
-                "view": "lower-left end/side view",
-                "target": "base/bottom edge",
-                "note": "datum feature symbol A attached to lower-left view base"
+                "view": "Bottom View",
+                "description": "Position tolerance applied to central bore Ø20 relative to datum A"
             }
         ],
         "text_annotations": [
             {
                 "text": "Ø16 THRU X 3",
-                "view": "upper-left plan/front view"
+                "view": "Front View"
             },
             {
-                "text": "R30",
-                "view": "upper-left plan/front view"
+                "text": "GENERAL TOLERANCES - ISO 2768-1:1989, CLASS m",
+                "view": "title block"
             },
             {
-                "text": "R12",
-                "view": "upper-right side view"
+                "text": "ALL UNTOLERANCED SHALL CONFORM TO ISO 2768-1:1989 TOLERANCE CLASS m",
+                "view": "title block"
             },
             {
-                "text": "R10",
-                "view": "upper-right side view"
+                "text": "Nominal Dimension / Tolerance table: 0.5-3 ±0.1; 3-6 ±0.1; 6-30 ±0.2; 30-120 ±0.3; 120-400 ±0.5",
+                "view": "title block"
             },
             {
-                "text": "Ø20",
-                "view": "lower-left end/side view"
-            },
-            {
-                "text": "R20",
-                "view": "lower-left end/side view"
-            },
-            {
-                "text": "R10",
-                "view": "lower-left end/side view"
-            },
-            {
-                "text": "R10",
-                "view": "lower-left end/side view"
+                "text": "Contact: z7xcad@gmail.com",
+                "view": "title block"
             }
         ],
         "manufacturing_notes": [
-            "GENERAL TOLERANCES - ISO 2768-1:1989, CLASS m",
-            "ALL UNTOLERANCED SHALL CONFORM TO ISO 2768-1:1989 TOLERANCE CLASS m",
-            "Finish: No Finish",
             "Material: Cast Stainless Steel",
-            "Weight: 1790.03g",
-            "Standard: ISO",
-            "General Tolerances: (ISO 2768-1)",
-            "Nominal Dimension 0.5 - 3 / Tolerance *0.1",
-            "Nominal Dimension 3 - 6 / Tolerance *0.1",
-            "Nominal Dimension 6 - 30 / Tolerance *0.2",
-            "Nominal Dimension 30 - 120 / Tolerance *0.3",
-            "Nominal Dimension 120 - 400 / Tolerance *0.5"
+            "Finish: No Finish",
+            "General tolerances per ISO 2768-1:1989 CLASS m",
+            "Units: MMGS (millimeters, grams, seconds)"
         ],
         "uncertainties": [
-            "Units shown as 'MMGS' in title block; likely millimetres but not certain",
-            "Exact orthographic view names (front/side/end) are inferred from layout, not explicitly labeled",
-            "Meaning of 'Ø32' in upper-left view is ambiguous (diameter-like symbol used on a horizontal bottom dimension)",
-            "Meaning of '67.62' in upper-right side view is not explicitly labeled",
-            "Revision, description, design and client fields are blank",
-            "The asterisk in tolerance table values is preserved as shown and its exact meaning is not explained on the drawing",
-            "The isometric view has no dimensions or annotations"
+            "Some dimension leader lines (e.g., 20, 10 vertical in front view) are ambiguous in exact reference points.",
+            "Datum A attachment surface inferred from filled triangle on base in bottom view.",
+            "Revision table is empty; no revision data present."
         ],
         "page_number": 1,
         "source_image": "D:\\ank_2026\\Project_PMI\\datasets\\drawings_2d\\drawing.png",
