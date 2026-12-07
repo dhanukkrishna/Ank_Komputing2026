@@ -41,4 +41,30 @@ git clone https://github.com/dhanukkrishna/Ank_Komputing2026.git
 Navigate to the project directory:
 cd Ank_Komputing2026/Project_PMI
 ```
+Create a Virtual Environment
+```powershell
+python -m venv .venv
+Activate it on Windows PowerShell:
+.venv\Scripts\Activate.ps1
+```
+Install Dependencies
+```powershell
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+Configuration
+The 2D recognition module uses an API-compatible Qwen endpoint.
+Create a .env file in the project root:
+```powershell
+QWEN_API_KEY=your_api_key
+QWEN_BASE_URL=https://your-api-endpoint/v1
+QWEN_MODEL=your_model_name
+```
+Replace the example values with the credentials and model details provided by your API service.
+Important: Never commit your API key or other credentials to GitHub. Keep .env in .gitignore.
+The GCN checkpoint should also be placed at the path expected by the 3D recognition module. The current project configuration uses:
+```powershell
+models/gcn_mfcad.pt
+```
 
+Ensure that the checkpoint architecture, input feature order, and class mapping match the training configuration.
