@@ -33,3 +33,12 @@ Unified output: A structured representation associating drawing annotations with
 | OpenCV | Image processing |
 | Three.js | 3D visualization |
 | GLB | 3D model exchange format |
+
+# Installation
+Clone the Repository 
+```powershell
+git clone https://github.com/dhanukkrishna/Ank_Komputing2026.git
+Navigate to the project directory:
+cd Ank_Komputing2026/Project_PMI
+```
+
