@@ -71,6 +71,7 @@ Ensure that the checkpoint architecture, input feature order, and class mapping 
 
 # Input Data 
 | 2D Drawing | Images for VLM recognition |
+| :--- | :--- |
 | 3D STEP Model | For labels |
 
 Running the Pipeline
