@@ -68,3 +68,30 @@ models/gcn_mfcad.pt
 ```
 
 Ensure that the checkpoint architecture, input feature order, and class mapping match the training configuration.
+
+# Input Data 
+| 2D Drawing | Images for VLM recognition |
+| 3D STEP Model | For labels |
+
+Running the Pipeline
+
+Configure the input paths and model settings in main.py according to the current implementation.
+```powershell
+Run:
+python main.py
+```
+The main script coordinates the processing stages:
+1. 2D Drawing Recognition
+2. 3D GCN Recognition
+3. Analytical Geometry Extraction
+4. Diameter Correspondence
+5. Radius Correspondence
+6. Unified PMI Integration
+7. 3D Model Export
+8. Visualization
+
+Author:
+```powershell
+Dhanuk, K. (2026). Ank_Komputing2026: Project_PMI. GitHub.
+```
+
