@@ -120,7 +120,7 @@ Requirements:
             API_URL,
             headers=headers,
             json=payload,
-            timeout=(15, 240)
+            timeout=(20, 600)
         )
 
         print("Qwen HTTP status:", response.status_code)
