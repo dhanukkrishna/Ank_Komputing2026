@@ -30,9 +30,9 @@ def require_output(path, description):
 
 
 def main():
-    print("=" * 65)
+
     print("2D-3D CAD PMI INTEGRATION PIPELINE")
-    print("=" * 65)
+
 
     # Validate inputs before starting.
     require_file(DRAWING_2D, "2D drawing")
@@ -54,9 +54,9 @@ def main():
     }
 
     try:
-        # -------------------------------------------------
-        # 1. 2D DRAWING RECOGNITION
-        # -------------------------------------------------
+        
+        # 2D DRAWING RECOGNITION
+        
         print("\n[1/8] 2D DRAWING RECOGNITION")
 
         from src.recognition_2d.recognize_2d import run_2d_recognition
@@ -76,9 +76,9 @@ def main():
 
         summary["stages"]["2d_recognition"] = "success"
 
-        # -------------------------------------------------
-        # 2. 3D GCN RECOGNITION
-        # -------------------------------------------------
+       
+        #  3D GCN RECOGNITION
+       
         print("\n[2/8] 3D GCN RECOGNITION")
 
         from src.recognition_3d.recognize_3d import Recognize3D
@@ -201,9 +201,9 @@ def main():
 
         summary["stages"]["3d_export"] = "success"
 
-        # -------------------------------------------------
-        # 8. FINAL SUMMARY
-        # -------------------------------------------------
+        
+        # FINAL SUMMARY
+        
         summary["stages"]["pipeline"] = "success"
 
     except Exception as error:
@@ -232,9 +232,9 @@ def main():
     ) as file:
         json.dump(summary, file, indent=4, ensure_ascii=False)
 
-    print("\n" + "=" * 65)
+    
     print("ALL PIPELINE STAGES COMPLETED")
-    print("=" * 65)
+  
 
     print("\nMain research output:")
     print(OUTPUT_UNIFIED / "unified_pmi.json")
