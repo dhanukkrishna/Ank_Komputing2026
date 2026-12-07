@@ -19,7 +19,7 @@ The proposed system processes:
 
 Unified output: A structured representation associating drawing annotations with corresponding 3D geometric features.
 
-### Technologies Used
+# Technologies Used
 
 | Technology | Purpose |
 | :--- | :--- |
