@@ -1,5 +1,5 @@
 {
-    "project": "Wall Bracket",
+    "project": "EJERCICIO 59 ONSHAPE",
     "method": "orientation_aware_radius_correspondence",
     "view_axis_assumptions": {
         "V1": [
@@ -19,140 +19,11 @@
         ]
     },
     "axis_assumptions_note": "View axes are inferred from the current STEP coordinate system and must be validated against drawing projection.",
-    "boss_axis": {
-        "origin": [
-            0.0,
-            -56.0,
-            -75.00000000000001
-        ],
-        "direction": [
-            0.0,
-            -1.0,
-            0.0
-        ],
-        "source_groups": [
-            [
-                2,
-                38
-            ],
-            [
-                37
-            ]
-        ]
-    },
+    "boss_axis": null,
     "summary": {
-        "radius_annotations": 6,
+        "radius_annotations": 0,
         "matched_annotations": 0,
-        "unmatched_annotations": 6
+        "unmatched_annotations": 0
     },
-    "correspondences": [
-        {
-            "annotation_id": null,
-            "view_id": null,
-            "drawing_value": "R30",
-            "expected_radius": 30.0,
-            "drawing_feature_description": null,
-            "status": "unmatched",
-            "matching_method": [
-                "radius_value",
-                "view_axis_compatibility",
-                "cylindrical_surface_grouping",
-                "coaxial_axis_analysis"
-            ],
-            "candidates": [],
-            "excluded_candidates": [],
-            "semantic_assignment": "not_established",
-            "score_interpretation": "No probability or calibrated confidence is assigned."
-        },
-        {
-            "annotation_id": null,
-            "view_id": null,
-            "drawing_value": "R12",
-            "expected_radius": 12.0,
-            "drawing_feature_description": null,
-            "status": "unmatched",
-            "matching_method": [
-                "radius_value",
-                "view_axis_compatibility",
-                "cylindrical_surface_grouping",
-                "coaxial_axis_analysis"
-            ],
-            "candidates": [],
-            "excluded_candidates": [],
-            "semantic_assignment": "not_established",
-            "score_interpretation": "No probability or calibrated confidence is assigned."
-        },
-        {
-            "annotation_id": null,
-            "view_id": null,
-            "drawing_value": "R10",
-            "expected_radius": 10.0,
-            "drawing_feature_description": null,
-            "status": "unmatched",
-            "matching_method": [
-                "radius_value",
-                "view_axis_compatibility",
-                "cylindrical_surface_grouping",
-                "coaxial_axis_analysis"
-            ],
-            "candidates": [],
-            "excluded_candidates": [],
-            "semantic_assignment": "not_established",
-            "score_interpretation": "No probability or calibrated confidence is assigned."
-        },
-        {
-            "annotation_id": null,
-            "view_id": null,
-            "drawing_value": "R20",
-            "expected_radius": 20.0,
-            "drawing_feature_description": null,
-            "status": "unmatched",
-            "matching_method": [
-                "radius_value",
-                "view_axis_compatibility",
-                "cylindrical_surface_grouping",
-                "coaxial_axis_analysis"
-            ],
-            "candidates": [],
-            "excluded_candidates": [],
-            "semantic_assignment": "not_established",
-            "score_interpretation": "No probability or calibrated confidence is assigned."
-        },
-        {
-            "annotation_id": null,
-            "view_id": null,
-            "drawing_value": "R10",
-            "expected_radius": 10.0,
-            "drawing_feature_description": null,
-            "status": "unmatched",
-            "matching_method": [
-                "radius_value",
-                "view_axis_compatibility",
-                "cylindrical_surface_grouping",
-                "coaxial_axis_analysis"
-            ],
-            "candidates": [],
-            "excluded_candidates": [],
-            "semantic_assignment": "not_established",
-            "score_interpretation": "No probability or calibrated confidence is assigned."
-        },
-        {
-            "annotation_id": null,
-            "view_id": null,
-            "drawing_value": "R10",
-            "expected_radius": 10.0,
-            "drawing_feature_description": null,
-            "status": "unmatched",
-            "matching_method": [
-                "radius_value",
-                "view_axis_compatibility",
-                "cylindrical_surface_grouping",
-                "coaxial_axis_analysis"
-            ],
-            "candidates": [],
-            "excluded_candidates": [],
-            "semantic_assignment": "not_established",
-            "score_interpretation": "No probability or calibrated confidence is assigned."
-        }
-    ]
+    "correspondences": []
 }
