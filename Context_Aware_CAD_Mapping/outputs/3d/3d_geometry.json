@@ -14,6 +14,7 @@
         {
             "face_id": 1,
             "surface_type": "cylinder",
+            "orientation": "reversed",
             "area": 219.91148575128508,
             "centroid": {
                 "x": -0.5000000000000009,
@@ -21,6 +22,12 @@
                 "z": 15.0
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": 3.141592653589793,
+                "u_max": 6.283185307179586,
+                "v_min": -10.0,
+                "v_max": 0.0
+            },
             "surface_parameters": {
                 "radius": 6.999999999999986,
                 "axis_origin": {
@@ -32,6 +39,11 @@
                     "x": -0.0,
                     "y": -0.0,
                     "z": 1.0
+                },
+                "axial_extent": {
+                    "start": -10.0,
+                    "end": 0.0,
+                    "length": 10.0
                 }
             },
             "adjacent_faces": [
@@ -43,6 +55,7 @@
         {
             "face_id": 2,
             "surface_type": "cylinder",
+            "orientation": "reversed",
             "area": 219.91148575128528,
             "centroid": {
                 "x": -0.49999999999999944,
@@ -50,6 +63,12 @@
                 "z": -15.0
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": 3.141592653589793,
+                "u_max": 6.283185307179586,
+                "v_min": -10.0,
+                "v_max": 0.0
+            },
             "surface_parameters": {
                 "radius": 6.999999999999992,
                 "axis_origin": {
@@ -61,6 +80,11 @@
                     "x": -0.0,
                     "y": -0.0,
                     "z": -1.0
+                },
+                "axial_extent": {
+                    "start": -10.0,
+                    "end": 0.0,
+                    "length": 10.0
                 }
             },
             "adjacent_faces": [
@@ -72,6 +96,7 @@
         {
             "face_id": 3,
             "surface_type": "plane",
+            "orientation": "forward",
             "area": 299.9999999999999,
             "centroid": {
                 "x": -19.0,
@@ -79,6 +104,12 @@
                 "z": -2.775557561562892e-17
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": 0.0,
+                "u_max": 40.0,
+                "v_min": 5.000000000000001,
+                "v_max": 12.5
+            },
             "surface_parameters": {
                 "normal": {
                     "x": -1.0,
@@ -96,6 +127,7 @@
         {
             "face_id": 4,
             "surface_type": "plane",
+            "orientation": "forward",
             "area": 658.9988860358033,
             "centroid": {
                 "x": -0.9666168737397429,
@@ -103,6 +135,12 @@
                 "z": -20.0
             },
             "edge_count": 10,
+            "surface_bounds": {
+                "u_min": 0.0,
+                "u_max": 31.0,
+                "v_min": 0.0,
+                "v_max": 36.0
+            },
             "surface_parameters": {
                 "normal": {
                     "x": 0.0,
@@ -126,6 +164,7 @@
         {
             "face_id": 5,
             "surface_type": "plane",
+            "orientation": "forward",
             "area": 719.9999999999998,
             "centroid": {
                 "x": 11.999999999999998,
@@ -133,6 +172,12 @@
                 "z": 1.1102230246251565e-16
             },
             "edge_count": 8,
+            "surface_bounds": {
+                "u_min": 0.0,
+                "u_max": 40.0,
+                "v_min": 0.0,
+                "v_max": 23.5
+            },
             "surface_parameters": {
                 "normal": {
                     "x": 1.0,
@@ -154,6 +199,7 @@
         {
             "face_id": 6,
             "surface_type": "plane",
+            "orientation": "forward",
             "area": 658.9988860358033,
             "centroid": {
                 "x": -0.9666168737397429,
@@ -161,6 +207,12 @@
                 "z": 20.0
             },
             "edge_count": 10,
+            "surface_bounds": {
+                "u_min": 0.0,
+                "u_max": 31.0,
+                "v_min": 0.0,
+                "v_max": 36.0
+            },
             "surface_parameters": {
                 "normal": {
                     "x": 0.0,
@@ -184,6 +236,7 @@
         {
             "face_id": 7,
             "surface_type": "plane",
+            "orientation": "reversed",
             "area": 479.9999999999999,
             "centroid": {
                 "x": 5.999999999999999,
@@ -191,6 +244,12 @@
                 "z": -6.93889390390723e-17
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": -20.0,
+                "u_max": 20.0,
+                "v_min": 0.0,
+                "v_max": 12.0
+            },
             "surface_parameters": {
                 "normal": {
                     "x": 0.0,
@@ -208,6 +267,7 @@
         {
             "face_id": 8,
             "surface_type": "plane",
+            "orientation": "forward",
             "area": 740.0,
             "centroid": {
                 "x": -5.527027027027028,
@@ -215,6 +275,12 @@
                 "z": 1.1102230246251565e-16
             },
             "edge_count": 8,
+            "surface_bounds": {
+                "u_min": -20.0,
+                "u_max": 20.0,
+                "v_min": -19.0,
+                "v_max": 12.0
+            },
             "surface_parameters": {
                 "normal": {
                     "x": 0.0,
@@ -236,6 +302,7 @@
         {
             "face_id": 9,
             "surface_type": "plane",
+            "orientation": "reversed",
             "area": 200.0,
             "centroid": {
                 "x": 0.0,
@@ -243,6 +310,12 @@
                 "z": 4.1633363423443375e-16
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": -40.0,
+                "u_max": 0.0,
+                "v_min": -8.881784197001252e-16,
+                "v_max": 5.0
+            },
             "surface_parameters": {
                 "normal": {
                     "x": 1.0,
@@ -260,6 +333,7 @@
         {
             "face_id": 10,
             "surface_type": "plane",
+            "orientation": "reversed",
             "area": 759.9999999999999,
             "centroid": {
                 "x": -9.5,
@@ -267,6 +341,12 @@
                 "z": -2.775557561562892e-17
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": 0.0,
+                "u_max": 40.0,
+                "v_min": -19.0,
+                "v_max": 0.0
+            },
             "surface_parameters": {
                 "normal": {
                     "x": 0.0,
@@ -284,6 +364,7 @@
         {
             "face_id": 11,
             "surface_type": "plane",
+            "orientation": "forward",
             "area": 109.99999999999999,
             "centroid": {
                 "x": -13.0,
@@ -291,6 +372,12 @@
                 "z": 15.0
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": 0.0,
+                "u_max": 10.0,
+                "v_min": -11.0,
+                "v_max": 0.0
+            },
             "surface_parameters": {
                 "normal": {
                     "x": -1.0,
@@ -308,6 +395,7 @@
         {
             "face_id": 12,
             "surface_type": "cylinder",
+            "orientation": "forward",
             "area": 392.69908169872406,
             "centroid": {
                 "x": -0.5000000000000006,
@@ -315,6 +403,12 @@
                 "z": 15.000000000000002
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": 0.0,
+                "u_max": 3.141592653589793,
+                "v_min": 0.0,
+                "v_max": 10.0
+            },
             "surface_parameters": {
                 "radius": 12.5,
                 "axis_origin": {
@@ -326,6 +420,11 @@
                     "x": 0.0,
                     "y": 0.0,
                     "z": 1.0
+                },
+                "axial_extent": {
+                    "start": 0.0,
+                    "end": 10.0,
+                    "length": 10.0
                 }
             },
             "adjacent_faces": [
@@ -338,6 +437,7 @@
         {
             "face_id": 13,
             "surface_type": "plane",
+            "orientation": "reversed",
             "area": 366.49888603580337,
             "centroid": {
                 "x": -0.5000000000000001,
@@ -345,6 +445,12 @@
                 "z": 10.0
             },
             "edge_count": 6,
+            "surface_bounds": {
+                "u_min": -12.5,
+                "u_max": 12.5,
+                "v_min": -11.0,
+                "v_max": 12.5
+            },
             "surface_parameters": {
                 "normal": {
                     "x": 0.0,
@@ -364,6 +470,7 @@
         {
             "face_id": 14,
             "surface_type": "cylinder",
+            "orientation": "forward",
             "area": 392.69908169872406,
             "centroid": {
                 "x": -0.4999999999999998,
@@ -371,6 +478,12 @@
                 "z": -15.000000000000002
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": 0.0,
+                "u_max": 3.141592653589793,
+                "v_min": 0.0,
+                "v_max": 10.0
+            },
             "surface_parameters": {
                 "radius": 12.5,
                 "axis_origin": {
@@ -382,6 +495,11 @@
                     "x": 0.0,
                     "y": 0.0,
                     "z": -1.0
+                },
+                "axial_extent": {
+                    "start": 0.0,
+                    "end": 10.0,
+                    "length": 10.0
                 }
             },
             "adjacent_faces": [
@@ -394,6 +512,7 @@
         {
             "face_id": 15,
             "surface_type": "plane",
+            "orientation": "forward",
             "area": 109.99999999999999,
             "centroid": {
                 "x": -13.0,
@@ -401,6 +520,12 @@
                 "z": -15.0
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": -10.0,
+                "u_max": 0.0,
+                "v_min": 0.0,
+                "v_max": 11.0
+            },
             "surface_parameters": {
                 "normal": {
                     "x": -1.0,
@@ -418,6 +543,7 @@
         {
             "face_id": 16,
             "surface_type": "plane",
+            "orientation": "reversed",
             "area": 366.4988860358031,
             "centroid": {
                 "x": -0.49999999999999994,
@@ -425,6 +551,12 @@
                 "z": -10.0
             },
             "edge_count": 6,
+            "surface_bounds": {
+                "u_min": -12.5,
+                "u_max": 12.5,
+                "v_min": -11.0,
+                "v_max": 12.5
+            },
             "surface_parameters": {
                 "normal": {
                     "x": 0.0,
@@ -444,6 +576,7 @@
         {
             "face_id": 17,
             "surface_type": "cylinder",
+            "orientation": "reversed",
             "area": 219.91148575128528,
             "centroid": {
                 "x": -0.49999999999999983,
@@ -451,6 +584,12 @@
                 "z": -15.0
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": 0.0,
+                "u_max": 3.141592653589793,
+                "v_min": -10.0,
+                "v_max": 0.0
+            },
             "surface_parameters": {
                 "radius": 6.999999999999992,
                 "axis_origin": {
@@ -462,6 +601,11 @@
                     "x": -0.0,
                     "y": -0.0,
                     "z": -1.0
+                },
+                "axial_extent": {
+                    "start": -10.0,
+                    "end": 0.0,
+                    "length": 10.0
                 }
             },
             "adjacent_faces": [
@@ -473,6 +617,7 @@
         {
             "face_id": 18,
             "surface_type": "cylinder",
+            "orientation": "reversed",
             "area": 219.91148575128508,
             "centroid": {
                 "x": -0.5000000000000002,
@@ -480,6 +625,12 @@
                 "z": 15.0
             },
             "edge_count": 4,
+            "surface_bounds": {
+                "u_min": 0.0,
+                "u_max": 3.141592653589793,
+                "v_min": -10.0,
+                "v_max": 0.0
+            },
             "surface_parameters": {
                 "radius": 6.999999999999986,
                 "axis_origin": {
@@ -491,6 +642,11 @@
                     "x": -0.0,
                     "y": -0.0,
                     "z": 1.0
+                },
+                "axial_extent": {
+                    "start": -10.0,
+                    "end": 0.0,
+                    "length": 10.0
                 }
             },
             "adjacent_faces": [

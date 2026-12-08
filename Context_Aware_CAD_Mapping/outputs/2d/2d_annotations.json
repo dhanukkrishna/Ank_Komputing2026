@@ -35,32 +35,32 @@
     ],
     "geometric_features": [
         {
-            "type": "hole",
-            "description": "Through hole in upright lug, diameter 14",
-            "view": "Front",
-            "confidence": 0.95
-        },
-        {
-            "type": "cylinder",
-            "description": "Rounded top of upright lug, radius 12.5",
-            "view": "Front",
-            "confidence": 0.95
-        },
-        {
-            "type": "boss",
-            "description": "Two upright lugs/bosses rising from base plate",
-            "view": "Isometric",
+            "type": "base_plate",
+            "description": "Rectangular base plate supporting two upright lugs",
+            "view": "Front / Top / Left / Isometric",
             "confidence": 0.9
         },
         {
+            "type": "boss",
+            "description": "Two upright lugs with rounded (filleted) tops",
+            "view": "Front / Isometric",
+            "confidence": 0.9
+        },
+        {
+            "type": "hole",
+            "description": "Through hole in each lug, diameter 14",
+            "view": "Front / Top / Left / Isometric",
+            "confidence": 0.95
+        },
+        {
             "type": "slot",
-            "description": "Central notch/slot cut into base plate (visible in isometric and front bottom)",
-            "view": "Isometric",
+            "description": "Notch/slot at bottom of base (width 5)",
+            "view": "Front / Isometric",
             "confidence": 0.85
         },
         {
-            "type": "base",
-            "description": "Rectangular base plate",
+            "type": "fillet",
+            "description": "Radius 12,5 on top of lugs",
             "view": "Front",
             "confidence": 0.95
         }
@@ -70,43 +70,43 @@
             "value": "19",
             "type": "linear",
             "view": "Front",
-            "confidence": 0.98
+            "confidence": 0.97
         },
         {
             "value": "12",
             "type": "linear",
             "view": "Front",
-            "confidence": 0.98
+            "confidence": 0.97
         },
         {
             "value": "R12,5",
             "type": "radius",
             "view": "Front",
-            "confidence": 0.98
+            "confidence": 0.97
         },
         {
             "value": "Ø14",
             "type": "diameter",
             "view": "Front",
-            "confidence": 0.98
+            "confidence": 0.97
         },
         {
             "value": "11",
             "type": "linear",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.95
         },
         {
             "value": "7,5",
             "type": "linear",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.95
         },
         {
             "value": "5",
             "type": "linear",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.95
         },
         {
             "value": "20",
@@ -124,7 +124,7 @@
             "value": "40",
             "type": "linear",
             "view": "Left",
-            "confidence": 0.98
+            "confidence": 0.97
         }
     ],
     "gdt_annotations": [],
@@ -135,14 +135,14 @@
             "confidence": 0.99
         },
         {
-            "text": "ANGULAR = ±°",
+            "text": "ANGULAR = ± °",
             "location": "title block",
             "confidence": 0.95
         },
         {
-            "text": "SURFACE FINISH",
+            "text": "SURFACE FINISH (symbol, no value)",
             "location": "title block",
-            "confidence": 0.95
+            "confidence": 0.9
         },
         {
             "text": "DO NOT SCALE DRAWING",
@@ -162,15 +162,14 @@
     ],
     "manufacturing_notes": [
         "BREAK ALL SHARP EDGES AND REMOVE BURRS",
-        "DO NOT SCALE DRAWING",
-        "UNLESS OTHERWISE SPECIFIED, DIMENSIONS ARE IN MILLIMETERS"
+        "DO NOT SCALE DRAWING"
     ],
     "uncertainties": [
-        "Material field in title block is empty.",
-        "Finish field in title block is empty.",
-        "No GD&T feature control frames or datum references are present in the drawing.",
-        "Decimal values use comma as decimal separator (e.g., R12,5; 7,5).",
-        "Exact interpretation of the 5 dimension (slot depth/height) is inferred from view geometry."
+        "Material field in title block is empty",
+        "Finish field in title block is empty",
+        "Angular tolerance value after ± is blank",
+        "Surface finish value not specified",
+        "Decimal separator uses comma (e.g., R12,5; 7,5)"
     ],
     "processing_metadata": {
         "source_file": "drawing.png",
