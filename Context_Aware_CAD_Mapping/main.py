@@ -27,3 +27,6 @@ drawing_info = load_drawing(DRAWING_PATH)
 step_shape, step_info = load_step(STEP_PATH)
 
 print("\nINPUT LOADING COMPLETED SUCCESSFULLY")
+
+#print("\nDrawing Info:", drawing_info)
+#print("\nSTEP Model Info:", step_info)
