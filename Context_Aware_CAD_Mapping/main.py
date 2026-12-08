@@ -4,7 +4,7 @@ from pathlib import Path
 from src.input_loader import load_drawing, load_step
 from src.recognition_2d.drawing_analyzer import analyze_drawing
 from src.recognition_3d.step_processor import analyze_step
-
+from src.recognition_3d.geometry_extractor import recognize_features
 
 # PROJECT CONFIGURATION
 
@@ -38,6 +38,12 @@ OUTPUT_3D = (
     / "3d_geometry.json"
 )
 
+OUTPUT_FEATURES = (
+    PROJECT_ROOT
+    / "outputs"
+    / "3d"
+    / "manufacturing_features.json"
+)
 
 # INPUT VALIDATION
 
@@ -93,27 +99,34 @@ geometry_data = analyze_step(
 
 print("\n3D geometric extraction completed.")
 
+
+# STEP 4: 3D MANUFACTURING FEATURE RECOGNITION
+
+print("\n[STEP 4] 3D MANUFACTURING FEATURE RECOGNITION")
+
+manufacturing_features = recognize_features(
+    geometry_data,
+    OUTPUT_FEATURES
+)
+
+print("\nManufacturing feature recognition completed.")
+print(
+    "Cylindrical candidates:",
+    manufacturing_features["summary"]["cylindrical_candidate_count"]
+)
+
+
+
 # CURRENT PIPELINE STATUS
 
+print("\nPIPELINE STATUS")
+print("2D drawing loading              : SUCCESS")
+print("3D STEP loading                 : SUCCESS")
+print("2D annotation extraction        : SUCCESS")
+print("3D geometry extraction          : SUCCESS")
+print("3D feature candidate recognition: SUCCESS")
 
-
-print("PIPELINE STATUS")
-
-
-print("2D drawing loading       : SUCCESS")
-print("3D STEP loading          : SUCCESS")
-print("2D annotation extraction : SUCCESS")
-
-print("\n2D output:", OUTPUT_2D)
-
-print("\nNext stage:")
-print("3D geometric feature extraction")
-
-
-print("\n2D drawing loading       : SUCCESS")
-print("3D STEP loading          : SUCCESS")
-print("2D annotation extraction : SUCCESS")
-print("3D geometry extraction  : SUCCESS")
-
-print("\n2D output:", OUTPUT_2D)
-print("3D output:", OUTPUT_3D)
+print("\nOUTPUT FILES")
+print("2D annotations :", OUTPUT_2D)
+print("3D geometry    :", OUTPUT_3D)
+print("3D features    :", OUTPUT_FEATURES)
