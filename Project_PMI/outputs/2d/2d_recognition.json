@@ -9,13 +9,12 @@
             "sheet_size": "A4",
             "scale": "1:1",
             "sheet_number": "1 of 1",
-            "drawing_number": null,
-            "revision": null,
-            "material": null,
-            "finish": null,
+            "dwg_no": null,
+            "rev": null,
             "projection": "FIRST ANGLE PROJECTION",
             "units": "MILLIMETERS (unless otherwise specified)",
-            "weight": null
+            "material": null,
+            "finish": null
         },
         "views": [
             {
@@ -41,139 +40,135 @@
         ],
         "geometric_features": [
             {
-                "description": "Rectangular base plate with central front notch/slot",
+                "feature": "Rectangular base plate",
                 "view": "Isometric",
-                "type": "base"
+                "description": "Flat base with central slot/notch on front edge"
             },
             {
-                "description": "Two upright cylindrical bosses (lugs) with rounded tops",
-                "view": "Front",
-                "type": "boss"
+                "feature": "Two upright lugs with rounded tops",
+                "view": "Isometric",
+                "description": "Two parallel bosses with semicircular tops"
             },
             {
-                "description": "Through hole in each boss",
+                "feature": "Through hole",
                 "view": "Front",
-                "type": "hole"
+                "description": "Circular hole in lug, diameter Ø14"
             },
             {
-                "description": "Rounded top radius on bosses",
+                "feature": "Outer radius of lug top",
                 "view": "Front",
-                "type": "fillet/radius"
+                "description": "Rounded top arc R12.5"
+            },
+            {
+                "feature": "Central slot in base",
+                "view": "Left",
+                "description": "Notch/slot cut into base between lugs"
             }
         ],
         "dimensions": [
             {
                 "value": "19",
-                "units": "mm",
                 "view": "Front",
                 "type": "linear horizontal",
-                "feature": "left boss center to left edge region"
+                "units": "mm"
             },
             {
                 "value": "12",
-                "units": "mm",
                 "view": "Front",
                 "type": "linear horizontal",
-                "feature": "boss center to right edge"
+                "units": "mm"
             },
             {
-                "value": "R12,5",
-                "units": "mm",
+                "value": "R12.5",
                 "view": "Front",
                 "type": "radius",
-                "feature": "rounded top of boss"
+                "units": "mm"
             },
             {
                 "value": "Ø14",
-                "units": "mm",
                 "view": "Front",
                 "type": "diameter",
-                "feature": "hole in boss"
+                "units": "mm"
             },
             {
                 "value": "11",
-                "units": "mm",
                 "view": "Front",
                 "type": "linear vertical",
-                "feature": "hole center height"
+                "units": "mm"
             },
             {
-                "value": "7,5",
-                "units": "mm",
+                "value": "7.5",
                 "view": "Front",
                 "type": "linear vertical",
-                "feature": "step height"
+                "units": "mm"
             },
             {
                 "value": "5",
-                "units": "mm",
                 "view": "Front",
                 "type": "linear vertical",
-                "feature": "base step height"
+                "units": "mm"
             },
             {
                 "value": "20",
-                "units": "mm",
                 "view": "Top",
                 "type": "linear vertical",
-                "feature": "inner width between bosses"
+                "units": "mm"
             },
             {
                 "value": "10",
-                "units": "mm",
                 "view": "Top",
                 "type": "linear vertical",
-                "feature": "boss width/depth"
+                "units": "mm"
             },
             {
                 "value": "40",
-                "units": "mm",
                 "view": "Left",
                 "type": "linear horizontal",
-                "feature": "overall width"
+                "units": "mm"
             }
         ],
         "gdt_annotations": [],
         "text_annotations": [
             {
                 "text": "UNLESS OTHERWISE SPECIFIED, DIMENSIONS ARE IN MILLIMETERS",
-                "view": "title block"
+                "location": "title block"
             },
             {
                 "text": "ANGULAR = ± °",
-                "view": "title block",
-                "note": "tolerance value missing"
+                "location": "title block",
+                "note": "tolerance value blank"
             },
             {
                 "text": "SURFACE FINISH",
-                "view": "title block",
-                "note": "symbol shown, value not specified"
+                "location": "title block",
+                "note": "basic surface finish symbol shown, no value"
             },
             {
                 "text": "DO NOT SCALE DRAWING",
-                "view": "title block"
+                "location": "title block"
             },
             {
                 "text": "BREAK ALL SHARP EDGES AND REMOVE BURRS",
-                "view": "title block"
+                "location": "title block"
             },
             {
                 "text": "FIRST ANGLE PROJECTION",
-                "view": "title block"
+                "location": "title block"
             }
         ],
         "manufacturing_notes": [
-            "Break all sharp edges and remove burrs",
+            "Dimensions in millimeters unless otherwise specified",
             "Do not scale drawing",
-            "Dimensions in millimeters unless otherwise specified"
+            "Break all sharp edges and remove burrs",
+            "First angle projection"
         ],
         "uncertainties": [
-            "Angular tolerance value not legible/missing in title block",
-            "Surface finish value not specified (symbol only)",
-            "Material and finish fields empty",
-            "Drawing number and revision fields empty",
-            "No GD&T feature control frames or datum references present",
-            "Decimal separator shown as comma (e.g. R12,5; 7,5)"
+            "Angular tolerance value not specified (blank after ±)",
+            "Surface finish value not specified on any feature",
+            "Material field blank",
+            "Finish field blank",
+            "Drawing number and revision blank",
+            "Exact interpretation of vertical dimensions 11, 7.5 and 5 relative to datum inferred from view geometry"
         ],
         "page_number": 1,
         "source_image": "D:\\ank_2026\\Project_PMI\\datasets\\drawings_2d\\drawing.png",

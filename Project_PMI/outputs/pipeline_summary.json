@@ -1,6 +1,6 @@
 {
     "project": "Project_PMI",
-    "started_at": "2026-12-07T14:57:28.207293",
+    "started_at": "2026-12-07T23:13:42.483696",
     "inputs": {
         "drawing": "D:\\ank_2026\\Project_PMI\\datasets\\drawings_2d\\drawing.png",
         "step": "D:\\ank_2026\\Project_PMI\\datasets\\models_3d\\model.STEP",
@@ -8,19 +8,7 @@
     },
     "stages": {
         "2d_recognition": "success",
-        "3d_recognition": {
-            "status": "success",
-            "total_faces": 18
-        },
-        "analytic_geometry": {
-            "status": "success",
-            "total_faces": 18
-        },
-        "diameter_correspondence": "success",
-        "radius_correspondence": "success",
-        "unified_pmi": "success",
-        "3d_export": "success",
-        "pipeline": "success"
+        "pipeline": "failed"
     },
-    "finished_at": "2026-12-07T14:57:38.368247"
+    "error": "'x_mean'"
 }
