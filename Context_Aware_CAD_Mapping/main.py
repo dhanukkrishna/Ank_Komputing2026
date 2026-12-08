@@ -3,7 +3,7 @@ from pathlib import Path
 
 from src.input_loader import load_drawing, load_step
 from src.recognition_2d.drawing_analyzer import analyze_drawing
-
+from src.recognition_3d.step_processor import analyze_step
 
 
 # PROJECT CONFIGURATION
@@ -31,7 +31,12 @@ OUTPUT_2D = (
     / "2d"
     / "2d_annotations.json"
 )
-
+OUTPUT_3D = (
+    PROJECT_ROOT
+    / "outputs"
+    / "3d"
+    / "3d_geometry.json"
+)
 
 
 # INPUT VALIDATION
@@ -76,7 +81,17 @@ drawing_annotations = analyze_drawing(
 
 print("\n2D recognition completed successfully.")
 
+# STEP 3: 3D GEOMETRIC FEATURE EXTRACTION
 
+print("\n[STEP 3] 3D GEOMETRIC FEATURE EXTRACTION")
+
+geometry_data = analyze_step(
+    step_shape,
+    STEP_PATH,
+    OUTPUT_3D
+)
+
+print("\n3D geometric extraction completed.")
 
 # CURRENT PIPELINE STATUS
 
@@ -93,3 +108,12 @@ print("\n2D output:", OUTPUT_2D)
 
 print("\nNext stage:")
 print("3D geometric feature extraction")
+
+
+print("\n2D drawing loading       : SUCCESS")
+print("3D STEP loading          : SUCCESS")
+print("2D annotation extraction : SUCCESS")
+print("3D geometry extraction  : SUCCESS")
+
+print("\n2D output:", OUTPUT_2D)
+print("3D output:", OUTPUT_3D)
