@@ -1,0 +1,239 @@
+{
+    "source_geometry": {
+        "source_file": "model.STEP",
+        "coordinate_units": "STEP native units; not inferred by this module",
+        "face_count": 18,
+        "edge_count": 48,
+        "adjacency_count": 46
+    },
+    "recognition_method": "rule_based_geometry_topology",
+    "summary": {
+        "total_faces": 18,
+        "cylindrical_face_count": 6,
+        "cylindrical_candidate_count": 4
+    },
+    "features": [
+        {
+            "feature_type": "cylindrical_feature_candidate",
+            "geometric_interpretation": "hole_or_boss_unresolved",
+            "possible_interpretations": [
+                "hole",
+                "boss",
+                "rounded_external_cylindrical_surface"
+            ],
+            "source_face_ids": [
+                1,
+                18
+            ],
+            "parameters": {
+                "radius": 6.999999999999986,
+                "diameter": 13.999999999999972,
+                "axis_origin": {
+                    "x": -0.5,
+                    "y": 18.5,
+                    "z": 20.0
+                },
+                "axis_direction": {
+                    "x": -0.0,
+                    "y": -0.0,
+                    "z": 1.0
+                }
+            },
+            "topology": {
+                "adjacent_face_ids": [
+                    6,
+                    13
+                ],
+                "adjacent_planar_face_ids": [
+                    6,
+                    13
+                ],
+                "axial_planar_neighbor_ids": [
+                    6,
+                    13
+                ]
+            },
+            "evidence": [
+                "Connected cylindrical face group: [1, 18]",
+                "Radius approximately 7.0000 model units",
+                "Adjacent planar faces: [6, 13]",
+                "Axial planar neighbors: [6, 13]",
+                "Multiple connected faces describe the same cylinder",
+                "Cylinder is connected to multiple planar faces",
+                "Planar neighbors occur along the cylinder axis"
+            ],
+            "candidate_confidence": 0.8,
+            "classification_status": "candidate_requires_validation",
+            "feature_id": "CYL_001"
+        },
+        {
+            "feature_type": "cylindrical_feature_candidate",
+            "geometric_interpretation": "hole_or_boss_unresolved",
+            "possible_interpretations": [
+                "hole",
+                "boss",
+                "rounded_external_cylindrical_surface"
+            ],
+            "source_face_ids": [
+                2,
+                17
+            ],
+            "parameters": {
+                "radius": 6.999999999999992,
+                "diameter": 13.999999999999984,
+                "axis_origin": {
+                    "x": -0.5,
+                    "y": 18.5,
+                    "z": -20.0
+                },
+                "axis_direction": {
+                    "x": -0.0,
+                    "y": -0.0,
+                    "z": -1.0
+                }
+            },
+            "topology": {
+                "adjacent_face_ids": [
+                    4,
+                    16
+                ],
+                "adjacent_planar_face_ids": [
+                    4,
+                    16
+                ],
+                "axial_planar_neighbor_ids": [
+                    4,
+                    16
+                ]
+            },
+            "evidence": [
+                "Connected cylindrical face group: [2, 17]",
+                "Radius approximately 7.0000 model units",
+                "Adjacent planar faces: [4, 16]",
+                "Axial planar neighbors: [4, 16]",
+                "Multiple connected faces describe the same cylinder",
+                "Cylinder is connected to multiple planar faces",
+                "Planar neighbors occur along the cylinder axis"
+            ],
+            "candidate_confidence": 0.8,
+            "classification_status": "candidate_requires_validation",
+            "feature_id": "CYL_002"
+        },
+        {
+            "feature_type": "cylindrical_feature_candidate",
+            "geometric_interpretation": "hole_or_boss_unresolved",
+            "possible_interpretations": [
+                "hole",
+                "boss",
+                "rounded_external_cylindrical_surface"
+            ],
+            "source_face_ids": [
+                12
+            ],
+            "parameters": {
+                "radius": 12.5,
+                "diameter": 25.0,
+                "axis_origin": {
+                    "x": -0.5,
+                    "y": 18.5,
+                    "z": 10.0
+                },
+                "axis_direction": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 1.0
+                }
+            },
+            "topology": {
+                "adjacent_face_ids": [
+                    5,
+                    6,
+                    11,
+                    13
+                ],
+                "adjacent_planar_face_ids": [
+                    5,
+                    6,
+                    11,
+                    13
+                ],
+                "axial_planar_neighbor_ids": [
+                    6,
+                    13
+                ]
+            },
+            "evidence": [
+                "Connected cylindrical face group: [12]",
+                "Radius approximately 12.5000 model units",
+                "Adjacent planar faces: [5, 6, 11, 13]",
+                "Axial planar neighbors: [6, 13]",
+                "Cylinder is connected to multiple planar faces",
+                "Planar neighbors occur along the cylinder axis"
+            ],
+            "candidate_confidence": 0.7,
+            "classification_status": "candidate_requires_validation",
+            "feature_id": "CYL_003"
+        },
+        {
+            "feature_type": "cylindrical_feature_candidate",
+            "geometric_interpretation": "hole_or_boss_unresolved",
+            "possible_interpretations": [
+                "hole",
+                "boss",
+                "rounded_external_cylindrical_surface"
+            ],
+            "source_face_ids": [
+                14
+            ],
+            "parameters": {
+                "radius": 12.5,
+                "diameter": 25.0,
+                "axis_origin": {
+                    "x": -0.5,
+                    "y": 18.5,
+                    "z": -10.0
+                },
+                "axis_direction": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -1.0
+                }
+            },
+            "topology": {
+                "adjacent_face_ids": [
+                    4,
+                    5,
+                    15,
+                    16
+                ],
+                "adjacent_planar_face_ids": [
+                    4,
+                    5,
+                    15,
+                    16
+                ],
+                "axial_planar_neighbor_ids": [
+                    4,
+                    16
+                ]
+            },
+            "evidence": [
+                "Connected cylindrical face group: [14]",
+                "Radius approximately 12.5000 model units",
+                "Adjacent planar faces: [4, 5, 15, 16]",
+                "Axial planar neighbors: [4, 16]",
+                "Cylinder is connected to multiple planar faces",
+                "Planar neighbors occur along the cylinder axis"
+            ],
+            "candidate_confidence": 0.7,
+            "classification_status": "candidate_requires_validation",
+            "feature_id": "CYL_004"
+        }
+    ],
+    "recognition_notes": [
+        "A cylindrical surface is not automatically a hole.",
+        "Hole-versus-boss classification requires additional evidence.",
+        "Candidate confidence is not a calibrated probability.",
+        "STEP units are inherited from the source geometry and must be verified."
+    ]
+}
