@@ -8,8 +8,16 @@ from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
 
-from OCP.TopAbs import TopAbs_FACE, TopAbs_EDGE
-from OCP.TopExp import TopExp, TopExp_Explorer
+from OCP.TopAbs import (
+    TopAbs_FACE,
+    TopAbs_EDGE,
+    TopAbs_FORWARD,
+    TopAbs_REVERSED,
+    TopAbs_INTERNAL,
+    TopAbs_EXTERNAL
+)
+
+from OCP.TopExp import TopExp
 from OCP.TopTools import (
     TopTools_IndexedMapOfShape,
     TopTools_IndexedDataMapOfShapeListOfShape
@@ -34,8 +42,6 @@ from OCP.GeomAbs import (
 # ============================================================
 
 def point_to_dict(point):
-    """Convert an OpenCascade point into a JSON-compatible dictionary."""
-
     return {
         "x": float(point.X()),
         "y": float(point.Y()),
@@ -44,8 +50,6 @@ def point_to_dict(point):
 
 
 def direction_to_dict(direction):
-    """Convert an OpenCascade direction into a JSON-compatible dictionary."""
-
     return {
         "x": float(direction.X()),
         "y": float(direction.Y()),
@@ -54,7 +58,25 @@ def direction_to_dict(direction):
 
 
 # ============================================================
-# 2. SURFACE TYPE IDENTIFICATION
+# 2. FACE ORIENTATION
+# ============================================================
+
+def get_face_orientation(face):
+
+    orientation = face.Orientation()
+
+    orientation_map = {
+        TopAbs_FORWARD: "forward",
+        TopAbs_REVERSED: "reversed",
+        TopAbs_INTERNAL: "internal",
+        TopAbs_EXTERNAL: "external"
+    }
+
+    return orientation_map.get(orientation, "unknown")
+
+
+# ============================================================
+# 3. SURFACE TYPE IDENTIFICATION
 # ============================================================
 
 def get_surface_type(surface_type):
@@ -75,7 +97,21 @@ def get_surface_type(surface_type):
 
 
 # ============================================================
-# 3. EXTRACT SURFACE PARAMETERS
+# 4. SURFACE PARAMETER BOUNDS
+# ============================================================
+
+def extract_surface_bounds(adaptor):
+
+    return {
+        "u_min": float(adaptor.FirstUParameter()),
+        "u_max": float(adaptor.LastUParameter()),
+        "v_min": float(adaptor.FirstVParameter()),
+        "v_max": float(adaptor.LastVParameter())
+    }
+
+
+# ============================================================
+# 5. EXTRACT SURFACE PARAMETERS
 # ============================================================
 
 def extract_surface_parameters(adaptor, surface_type):
@@ -144,7 +180,7 @@ def extract_surface_parameters(adaptor, surface_type):
 
 
 # ============================================================
-# 4. FACE GEOMETRIC PROPERTIES
+# 6. FACE GEOMETRIC PROPERTIES
 # ============================================================
 
 def extract_face_properties(face):
@@ -169,10 +205,12 @@ def extract_face_properties(face):
 
 
 # ============================================================
-# 5. COUNT EDGES ON A FACE
+# 7. COUNT EDGES ON A FACE
 # ============================================================
 
 def count_face_edges(face):
+
+    from OCP.TopExp import TopExp_Explorer
 
     explorer = TopExp_Explorer(
         face,
@@ -190,7 +228,7 @@ def count_face_edges(face):
 
 
 # ============================================================
-# 6. EXTRACT ALL B-REP FACES
+# 8. EXTRACT ALL B-REP FACES
 # ============================================================
 
 def extract_faces(shape):
@@ -230,22 +268,46 @@ def extract_faces(shape):
                 surface_type
             )
 
+            # Geometric properties
             geometry = extract_face_properties(face)
 
+            # Surface parameters
             surface_parameters = extract_surface_parameters(
                 adaptor,
                 surface_type
             )
 
+            # Surface parameter bounds
+            surface_bounds = extract_surface_bounds(
+                adaptor
+            )
+
+            # Cylindrical axial extent
+            if surface_name == "cylinder":
+
+                v_min = surface_bounds["v_min"]
+                v_max = surface_bounds["v_max"]
+
+                surface_parameters["axial_extent"] = {
+                    "start": v_min,
+                    "end": v_max,
+                    "length": abs(v_max - v_min)
+                }
+
+            # Store extracted information
             face_record.update({
 
                 "surface_type": surface_name,
+
+                "orientation": get_face_orientation(face),
 
                 "area": geometry["area"],
 
                 "centroid": geometry["centroid"],
 
                 "edge_count": count_face_edges(face),
+
+                "surface_bounds": surface_bounds,
 
                 "surface_parameters": surface_parameters
 
@@ -263,7 +325,7 @@ def extract_faces(shape):
 
 
 # ============================================================
-# 7. BUILD FACE ADJACENCY GRAPH
+# 9. BUILD FACE ADJACENCY GRAPH
 # ============================================================
 
 def extract_face_adjacency(shape, face_map):
@@ -292,21 +354,14 @@ def extract_face_adjacency(shape, face_map):
 
         adjacent_faces = []
 
-        # Use Python iteration instead of an unavailable
-        # TopTools_ListIteratorOfListOfShape binding.
-
         for face in adjacent_face_list:
 
             face_id = face_map.FindIndex(face)
 
             if face_id > 0:
-
                 adjacent_faces.append(face_id)
 
         adjacent_faces = sorted(set(adjacent_faces))
-
-        # An edge shared by two or more faces creates
-        # adjacency relationships between those faces.
 
         for face_a, face_b in combinations(adjacent_faces, 2):
 
@@ -329,7 +384,6 @@ def extract_face_adjacency(shape, face_map):
         })
 
         neighbors[face_a].add(face_b)
-
         neighbors[face_b].add(face_a)
 
     adjacency.sort(
@@ -345,16 +399,10 @@ def extract_face_adjacency(shape, face_map):
 
 
 # ============================================================
-# 8. JSON SERIALIZATION SAFETY
+# 10. JSON SERIALIZATION SAFETY
 # ============================================================
 
 def make_json_serializable(obj):
-    """
-    Recursively convert Python containers into JSON-compatible values.
-
-    JSON supports dictionaries, lists, strings, numbers,
-    booleans and None. It does not support Python sets.
-    """
 
     if isinstance(obj, set):
 
@@ -388,7 +436,7 @@ def make_json_serializable(obj):
 
 
 # ============================================================
-# 9. MAIN STEP ANALYSIS FUNCTION
+# 11. MAIN STEP ANALYSIS FUNCTION
 # ============================================================
 
 def analyze_step(step_shape, step_path, output_path):
@@ -402,7 +450,6 @@ def analyze_step(step_shape, step_path, output_path):
         )
 
     step_path = Path(step_path)
-
     output_path = Path(output_path)
 
     output_path.parent.mkdir(
@@ -499,7 +546,7 @@ def analyze_step(step_shape, step_path, output_path):
     }
 
     # --------------------------------------------------------
-    # G. Convert all values to JSON-compatible objects
+    # G. JSON serialization
     # --------------------------------------------------------
 
     output_data = make_json_serializable(
@@ -531,9 +578,7 @@ def analyze_step(step_shape, step_path, output_path):
     print("------------------------------------")
 
     print(f"Total faces       : {len(faces)}")
-
     print(f"Total edges       : {edge_count}")
-
     print(f"Adjacency pairs   : {len(adjacency)}")
 
     print("\nSurface type distribution:")
@@ -543,7 +588,6 @@ def analyze_step(step_shape, step_path, output_path):
         print(f"  {surface_type:<25}: {count}")
 
     print("\nOutput saved to:")
-
     print(output_path)
 
     return output_data
