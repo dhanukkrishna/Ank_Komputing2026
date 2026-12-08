@@ -1,0 +1,249 @@
+{
+    "source_geometry": {
+        "source_file": "model.STEP",
+        "coordinate_units": "STEP native units; not inferred by this module",
+        "face_count": 18,
+        "edge_count": 48,
+        "adjacency_count": 46
+    },
+    "recognition_method": "rule_based_semantic_geometry_topology",
+    "summary": {
+        "total_faces": 18,
+        "cylindrical_face_groups": 4,
+        "semantic_feature_candidate_count": 4,
+        "feature_type_counts": {
+            "through_hole_candidate": 2,
+            "rounded_lug_end_candidate": 2
+        }
+    },
+    "features": [
+        {
+            "feature_type": "through_hole_candidate",
+            "source_face_ids": [
+                1,
+                18
+            ],
+            "parameters": {
+                "radius": 6.999999999999986,
+                "diameter": 13.999999999999972,
+                "axis_origin": {
+                    "x": -0.5,
+                    "y": 18.5,
+                    "z": 20.0
+                },
+                "axis_direction": {
+                    "x": -0.0,
+                    "y": -0.0,
+                    "z": 1.0
+                },
+                "angular_coverage_degrees": 360.0
+            },
+            "topology": {
+                "adjacent_face_ids": [
+                    6,
+                    13
+                ],
+                "adjacent_planar_face_ids": [
+                    6,
+                    13
+                ],
+                "axial_planar_neighbor_ids": [
+                    6,
+                    13
+                ]
+            },
+            "evidence": [
+                "Source cylindrical faces: [1, 18]",
+                "Radius: 7.0000 STEP native units",
+                "Diameter: 14.0000 STEP native units",
+                "Angular coverage: 360.00 degrees",
+                "Adjacent planar faces: [6, 13]",
+                "Axial planar neighbors: [6, 13]",
+                "Face orientations: ['reversed', 'reversed']"
+            ],
+            "classification_reasons": [
+                "Combined cylindrical patches cover approximately 360 degrees.",
+                "At least two axial planar boundaries were detected.",
+                "At least one cylindrical face has reversed orientation."
+            ],
+            "rule_match_score": 0.9,
+            "recognition_status": "candidate_requires_validation",
+            "feature_id": "MF_001"
+        },
+        {
+            "feature_type": "through_hole_candidate",
+            "source_face_ids": [
+                2,
+                17
+            ],
+            "parameters": {
+                "radius": 6.999999999999992,
+                "diameter": 13.999999999999984,
+                "axis_origin": {
+                    "x": -0.5,
+                    "y": 18.5,
+                    "z": -20.0
+                },
+                "axis_direction": {
+                    "x": -0.0,
+                    "y": -0.0,
+                    "z": -1.0
+                },
+                "angular_coverage_degrees": 360.0
+            },
+            "topology": {
+                "adjacent_face_ids": [
+                    4,
+                    16
+                ],
+                "adjacent_planar_face_ids": [
+                    4,
+                    16
+                ],
+                "axial_planar_neighbor_ids": [
+                    4,
+                    16
+                ]
+            },
+            "evidence": [
+                "Source cylindrical faces: [2, 17]",
+                "Radius: 7.0000 STEP native units",
+                "Diameter: 14.0000 STEP native units",
+                "Angular coverage: 360.00 degrees",
+                "Adjacent planar faces: [4, 16]",
+                "Axial planar neighbors: [4, 16]",
+                "Face orientations: ['reversed', 'reversed']"
+            ],
+            "classification_reasons": [
+                "Combined cylindrical patches cover approximately 360 degrees.",
+                "At least two axial planar boundaries were detected.",
+                "At least one cylindrical face has reversed orientation."
+            ],
+            "rule_match_score": 0.9,
+            "recognition_status": "candidate_requires_validation",
+            "feature_id": "MF_002"
+        },
+        {
+            "feature_type": "rounded_lug_end_candidate",
+            "source_face_ids": [
+                12
+            ],
+            "parameters": {
+                "radius": 12.5,
+                "diameter": 25.0,
+                "axis_origin": {
+                    "x": -0.5,
+                    "y": 18.5,
+                    "z": 10.0
+                },
+                "axis_direction": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 1.0
+                },
+                "angular_coverage_degrees": 180.0
+            },
+            "topology": {
+                "adjacent_face_ids": [
+                    5,
+                    6,
+                    11,
+                    13
+                ],
+                "adjacent_planar_face_ids": [
+                    5,
+                    6,
+                    11,
+                    13
+                ],
+                "axial_planar_neighbor_ids": [
+                    6,
+                    13
+                ]
+            },
+            "evidence": [
+                "Source cylindrical faces: [12]",
+                "Radius: 12.5000 STEP native units",
+                "Diameter: 25.0000 STEP native units",
+                "Angular coverage: 180.00 degrees",
+                "Adjacent planar faces: [5, 6, 11, 13]",
+                "Axial planar neighbors: [6, 13]",
+                "Face orientations: ['forward']"
+            ],
+            "classification_reasons": [
+                "Cylindrical surface covers approximately 180 degrees.",
+                "The surface is connected to multiple planar faces.",
+                "Two axial planar boundaries were detected.",
+                "This geometry is consistent with a rounded external lug end."
+            ],
+            "rule_match_score": 0.82,
+            "recognition_status": "candidate_requires_validation",
+            "feature_id": "MF_003"
+        },
+        {
+            "feature_type": "rounded_lug_end_candidate",
+            "source_face_ids": [
+                14
+            ],
+            "parameters": {
+                "radius": 12.5,
+                "diameter": 25.0,
+                "axis_origin": {
+                    "x": -0.5,
+                    "y": 18.5,
+                    "z": -10.0
+                },
+                "axis_direction": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -1.0
+                },
+                "angular_coverage_degrees": 180.0
+            },
+            "topology": {
+                "adjacent_face_ids": [
+                    4,
+                    5,
+                    15,
+                    16
+                ],
+                "adjacent_planar_face_ids": [
+                    4,
+                    5,
+                    15,
+                    16
+                ],
+                "axial_planar_neighbor_ids": [
+                    4,
+                    16
+                ]
+            },
+            "evidence": [
+                "Source cylindrical faces: [14]",
+                "Radius: 12.5000 STEP native units",
+                "Diameter: 25.0000 STEP native units",
+                "Angular coverage: 180.00 degrees",
+                "Adjacent planar faces: [4, 5, 15, 16]",
+                "Axial planar neighbors: [4, 16]",
+                "Face orientations: ['forward']"
+            ],
+            "classification_reasons": [
+                "Cylindrical surface covers approximately 180 degrees.",
+                "The surface is connected to multiple planar faces.",
+                "Two axial planar boundaries were detected.",
+                "This geometry is consistent with a rounded external lug end."
+            ],
+            "rule_match_score": 0.82,
+            "recognition_status": "candidate_requires_validation",
+            "feature_id": "MF_004"
+        }
+    ],
+    "recognition_notes": [
+        "Surface types are geometric evidence, not final manufacturing labels.",
+        "A through_hole_candidate requires further solid/topology validation.",
+        "A rounded_lug_end_candidate is not automatically a fillet.",
+        "Slots, pockets, bosses, and chamfers are not yet classified by this version.",
+        "Rule match scores are heuristic and are not calibrated probabilities.",
+        "Dimensions use STEP native units; verify units before comparing with drawing dimensions."
+    ]
+}

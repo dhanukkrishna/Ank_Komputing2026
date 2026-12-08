@@ -2,9 +2,9 @@
     "drawing_metadata": {
         "part_name": "EJERCICIO 59 ONSHAPE",
         "material": null,
-        "units": "MILLIMETERS",
+        "units": "millimeters",
         "scale": "1:1",
-        "projection_method": "FIRST ANGLE PROJECTION",
+        "projection_method": "First Angle Projection",
         "sheet_size": "A4",
         "sheet_number": "1 of 1",
         "drawn_by": "JUAN DAVID CRUZ CRUZ",
@@ -35,96 +35,96 @@
     ],
     "geometric_features": [
         {
-            "type": "base_plate",
-            "description": "Rectangular base plate supporting two upright lugs",
-            "view": "Front / Top / Left / Isometric",
+            "type": "hole",
+            "description": "Through hole in upright lug, diameter 14",
+            "view": "Front",
+            "confidence": 0.97
+        },
+        {
+            "type": "cylinder",
+            "description": "Two upright cylindrical lugs/bosses with rounded tops (R12,5)",
+            "view": "Front, Isometric",
+            "confidence": 0.95
+        },
+        {
+            "type": "fillet",
+            "description": "Rounded top of lug, radius 12,5",
+            "view": "Front",
+            "confidence": 0.97
+        },
+        {
+            "type": "slot",
+            "description": "Central notch/slot cut into the base plate (width 5)",
+            "view": "Front, Top, Isometric",
             "confidence": 0.9
         },
         {
             "type": "boss",
-            "description": "Two upright lugs with rounded (filleted) tops",
-            "view": "Front / Isometric",
-            "confidence": 0.9
-        },
-        {
-            "type": "hole",
-            "description": "Through hole in each lug, diameter 14",
-            "view": "Front / Top / Left / Isometric",
-            "confidence": 0.95
-        },
-        {
-            "type": "slot",
-            "description": "Notch/slot at bottom of base (width 5)",
-            "view": "Front / Isometric",
+            "description": "Stepped base plate with raised central region",
+            "view": "Front, Top",
             "confidence": 0.85
-        },
-        {
-            "type": "fillet",
-            "description": "Radius 12,5 on top of lugs",
-            "view": "Front",
-            "confidence": 0.95
         }
     ],
     "dimensions": [
         {
+            "type": "linear",
             "value": "19",
-            "type": "linear",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.98
         },
         {
+            "type": "linear",
             "value": "12",
-            "type": "linear",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.98
         },
         {
-            "value": "R12,5",
             "type": "radius",
+            "value": "R12,5",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.98
         },
         {
-            "value": "Ø14",
             "type": "diameter",
+            "value": "Ø14",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.98
         },
         {
+            "type": "linear",
             "value": "11",
-            "type": "linear",
             "view": "Front",
-            "confidence": 0.95
+            "confidence": 0.97
         },
         {
+            "type": "linear",
             "value": "7,5",
-            "type": "linear",
             "view": "Front",
-            "confidence": 0.95
+            "confidence": 0.97
         },
         {
+            "type": "linear",
             "value": "5",
-            "type": "linear",
             "view": "Front",
-            "confidence": 0.95
+            "confidence": 0.97
         },
         {
+            "type": "linear",
             "value": "20",
-            "type": "linear",
             "view": "Top",
             "confidence": 0.97
         },
         {
+            "type": "linear",
             "value": "10",
-            "type": "linear",
             "view": "Top",
             "confidence": 0.97
         },
         {
-            "value": "40",
             "type": "linear",
+            "value": "40",
             "view": "Left",
-            "confidence": 0.97
+            "confidence": 0.98
         }
     ],
     "gdt_annotations": [],
@@ -140,7 +140,7 @@
             "confidence": 0.95
         },
         {
-            "text": "SURFACE FINISH (symbol, no value)",
+            "text": "SURFACE FINISH (symbol)",
             "location": "title block",
             "confidence": 0.9
         },
@@ -162,14 +162,16 @@
     ],
     "manufacturing_notes": [
         "BREAK ALL SHARP EDGES AND REMOVE BURRS",
-        "DO NOT SCALE DRAWING"
+        "DO NOT SCALE DRAWING",
+        "DIMENSIONS ARE IN MILLIMETERS"
     ],
     "uncertainties": [
         "Material field in title block is empty",
         "Finish field in title block is empty",
-        "Angular tolerance value after ± is blank",
-        "Surface finish value not specified",
-        "Decimal separator uses comma (e.g., R12,5; 7,5)"
+        "Weight field in title block is empty",
+        "Angular tolerance value after 'ANGULAR = ±' is blank",
+        "No GD&T feature control frames present in the drawing",
+        "Decimal separator uses comma (e.g., 12,5 / 7,5)"
     ],
     "processing_metadata": {
         "source_file": "drawing.png",
