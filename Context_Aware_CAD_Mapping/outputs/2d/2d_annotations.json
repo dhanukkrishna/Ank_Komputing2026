@@ -2,129 +2,148 @@
     "drawing_metadata": {
         "part_name": "EJERCICIO 59 ONSHAPE",
         "material": null,
-        "units": "millimeters",
+        "units": "MILLIMETERS",
         "scale": "1:1",
-        "projection_method": "First Angle Projection",
+        "projection_method": "FIRST ANGLE PROJECTION",
         "sheet_size": "A4",
         "sheet_number": "1 of 1",
         "drawn_by": "JUAN DAVID CRUZ CRUZ",
         "date": "2025-09-08",
-        "confidence": 0.98
+        "checked_by": null,
+        "approved_by": null,
+        "drawing_number": null,
+        "revision": null,
+        "weight": null,
+        "finish": null
     },
     "views": [
         {
             "name": "Front",
             "scale": "1:1",
+            "type": "orthographic",
             "confidence": 0.99
         },
         {
             "name": "Top",
             "scale": "1:1",
+            "type": "orthographic",
             "confidence": 0.99
         },
         {
             "name": "Left",
             "scale": "1:1",
+            "type": "orthographic",
             "confidence": 0.99
         },
         {
             "name": "Isometric",
             "scale": "1:1",
+            "type": "isometric",
             "confidence": 0.99
         }
     ],
     "geometric_features": [
         {
             "type": "hole",
-            "description": "Through hole in upright lug, diameter 14",
+            "description": "Through hole in upright lug, diameter Ø14 (two lugs shown in isometric)",
             "view": "Front",
-            "confidence": 0.97
-        },
-        {
-            "type": "cylinder",
-            "description": "Two upright cylindrical lugs/bosses with rounded tops (R12,5)",
-            "view": "Front, Isometric",
             "confidence": 0.95
         },
         {
-            "type": "fillet",
-            "description": "Rounded top of lug, radius 12,5",
+            "type": "cylinder",
+            "description": "Rounded top of upright lug, radius R12,5",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.95
         },
         {
             "type": "slot",
-            "description": "Central notch/slot cut into the base plate (width 5)",
-            "view": "Front, Top, Isometric",
-            "confidence": 0.9
+            "description": "Central notch/slot at bottom of base (gap between the two lugs)",
+            "view": "Front",
+            "confidence": 0.85
         },
         {
             "type": "boss",
-            "description": "Stepped base plate with raised central region",
-            "view": "Front, Top",
-            "confidence": 0.85
+            "description": "Two upright lugs/bosses rising from base plate, each with rounded top and hole",
+            "view": "Isometric",
+            "confidence": 0.9
+        },
+        {
+            "type": "base",
+            "description": "Rectangular base plate with stepped notch on one side",
+            "view": "Isometric",
+            "confidence": 0.9
         }
     ],
     "dimensions": [
         {
+            "text": "19",
             "type": "linear",
-            "value": "19",
+            "value": 19,
             "view": "Front",
-            "confidence": 0.98
+            "confidence": 0.95
         },
         {
+            "text": "12",
             "type": "linear",
-            "value": "12",
+            "value": 12,
             "view": "Front",
-            "confidence": 0.98
+            "confidence": 0.95
         },
         {
+            "text": "R12,5",
             "type": "radius",
-            "value": "R12,5",
+            "value": 12.5,
             "view": "Front",
-            "confidence": 0.98
+            "confidence": 0.97
         },
         {
+            "text": "Ø14",
             "type": "diameter",
-            "value": "Ø14",
-            "view": "Front",
-            "confidence": 0.98
-        },
-        {
-            "type": "linear",
-            "value": "11",
+            "value": 14,
             "view": "Front",
             "confidence": 0.97
         },
         {
+            "text": "11",
             "type": "linear",
-            "value": "7,5",
+            "value": 11,
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.9
         },
         {
+            "text": "7,5",
             "type": "linear",
-            "value": "5",
+            "value": 7.5,
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.9
         },
         {
+            "text": "5",
             "type": "linear",
-            "value": "20",
+            "value": 5,
+            "view": "Front",
+            "confidence": 0.9
+        },
+        {
+            "text": "20",
+            "type": "linear",
+            "value": 20,
             "view": "Top",
-            "confidence": 0.97
+            "confidence": 0.95
         },
         {
+            "text": "10",
             "type": "linear",
-            "value": "10",
+            "value": 10,
             "view": "Top",
-            "confidence": 0.97
+            "confidence": 0.95
         },
         {
+            "text": "40",
             "type": "linear",
-            "value": "40",
+            "value": 40,
             "view": "Left",
-            "confidence": 0.98
+            "confidence": 0.95
         }
     ],
     "gdt_annotations": [],
@@ -163,15 +182,15 @@
     "manufacturing_notes": [
         "BREAK ALL SHARP EDGES AND REMOVE BURRS",
         "DO NOT SCALE DRAWING",
-        "DIMENSIONS ARE IN MILLIMETERS"
+        "DIMENSIONS ARE IN MILLIMETERS (unless otherwise specified)"
     ],
     "uncertainties": [
-        "Material field in title block is empty",
-        "Finish field in title block is empty",
-        "Weight field in title block is empty",
-        "Angular tolerance value after 'ANGULAR = ±' is blank",
-        "No GD&T feature control frames present in the drawing",
-        "Decimal separator uses comma (e.g., 12,5 / 7,5)"
+        "Material field in title block is empty.",
+        "Finish field in title block is empty.",
+        "Angular tolerance value after 'ANGULAR = ±' is blank.",
+        "Exact association of vertical dimensions 11, 7,5 and 5 in the Front view to specific features is partially inferred.",
+        "No GD&T feature control frames or datum references are visible in the drawing.",
+        "Surface finish symbol in title block has no numeric value specified."
     ],
     "processing_metadata": {
         "source_file": "drawing.png",
