@@ -1,0 +1,870 @@
+{
+    "project": "Context_Aware_CAD_Mapping",
+    "schema_version": "1.0",
+    "normalization_status": "completed",
+    "unit_compatibility": {
+        "drawing_units": "MILLIMETERS",
+        "step_units": "STEP native units; not inferred by this module",
+        "conversion_applied": false,
+        "status": "unverified",
+        "note": "Do not compare dimensions until STEP units are verified."
+    },
+    "drawing_2d": {
+        "drawing_metadata": {
+            "part_name": "EJERCICIO 59 ONSHAPE",
+            "drawing_units": "MILLIMETERS",
+            "projection_method": "FIRST ANGLE PROJECTION",
+            "scale": "1:1"
+        },
+        "features": [
+            {
+                "feature_id": "2D_FEATURE_001",
+                "source": "2d_drawing",
+                "feature_type": "hole",
+                "description": "Through hole in upright lug (cylindrical boss), diameter 14",
+                "view": "Front",
+                "recognition_confidence": 0.95,
+                "parameters": {
+                    "dimension_references": [
+                        "2D_DIM_004"
+                    ]
+                },
+                "evidence": {
+                    "original_annotation": {
+                        "type": "hole",
+                        "description": "Through hole in upright lug (cylindrical boss), diameter 14",
+                        "view": "Front",
+                        "confidence": 0.95
+                    },
+                    "extraction_method": "VLM_annotation"
+                },
+                "validation_status": "unverified_annotation"
+            },
+            {
+                "feature_id": "2D_FEATURE_002",
+                "source": "2d_drawing",
+                "feature_type": "cylinder",
+                "description": "Two upright rounded lugs/bosses with concentric holes (seen in isometric)",
+                "view": "Isometric",
+                "recognition_confidence": 0.9,
+                "parameters": {},
+                "evidence": {
+                    "original_annotation": {
+                        "type": "cylinder",
+                        "description": "Two upright rounded lugs/bosses with concentric holes (seen in isometric)",
+                        "view": "Isometric",
+                        "confidence": 0.9
+                    },
+                    "extraction_method": "VLM_annotation"
+                },
+                "validation_status": "unverified_annotation"
+            },
+            {
+                "feature_id": "2D_FEATURE_003",
+                "source": "2d_drawing",
+                "feature_type": "fillet",
+                "description": "Rounded top of lug, radius 12.5",
+                "view": "Front",
+                "recognition_confidence": 0.95,
+                "parameters": {
+                    "dimension_references": [
+                        "2D_DIM_003"
+                    ]
+                },
+                "evidence": {
+                    "original_annotation": {
+                        "type": "fillet",
+                        "description": "Rounded top of lug, radius 12.5",
+                        "view": "Front",
+                        "confidence": 0.95
+                    },
+                    "extraction_method": "VLM_annotation"
+                },
+                "validation_status": "unverified_annotation"
+            },
+            {
+                "feature_id": "2D_FEATURE_004",
+                "source": "2d_drawing",
+                "feature_type": "slot",
+                "description": "Central notch/slot cut into the base (visible in isometric and front step)",
+                "view": "Isometric",
+                "recognition_confidence": 0.8,
+                "parameters": {},
+                "evidence": {
+                    "original_annotation": {
+                        "type": "slot",
+                        "description": "Central notch/slot cut into the base (visible in isometric and front step)",
+                        "view": "Isometric",
+                        "confidence": 0.8
+                    },
+                    "extraction_method": "VLM_annotation"
+                },
+                "validation_status": "unverified_annotation"
+            },
+            {
+                "feature_id": "2D_FEATURE_005",
+                "source": "2d_drawing",
+                "feature_type": "boss",
+                "description": "Rectangular base plate supporting two lugs",
+                "view": "Isometric",
+                "recognition_confidence": 0.9,
+                "parameters": {},
+                "evidence": {
+                    "original_annotation": {
+                        "type": "boss",
+                        "description": "Rectangular base plate supporting two lugs",
+                        "view": "Isometric",
+                        "confidence": 0.9
+                    },
+                    "extraction_method": "VLM_annotation"
+                },
+                "validation_status": "unverified_annotation"
+            },
+            {
+                "feature_id": "2D_FEATURE_006",
+                "source": "2d_drawing",
+                "feature_type": "chamfer",
+                "description": null,
+                "view": null,
+                "recognition_confidence": 0.0,
+                "parameters": {},
+                "evidence": {
+                    "original_annotation": {
+                        "type": "chamfer",
+                        "description": null,
+                        "view": null,
+                        "confidence": 0.0
+                    },
+                    "extraction_method": "VLM_annotation"
+                },
+                "validation_status": "unusable_annotation"
+            }
+        ],
+        "dimensions": [
+            {
+                "dimension_id": "2D_DIM_001",
+                "type": "linear",
+                "value_raw": "19",
+                "value_numeric": 19.0,
+                "unit": "MILLIMETERS",
+                "view": "Front",
+                "recognition_confidence": 0.98,
+                "source": "2d_drawing",
+                "association_status": "unassigned",
+                "associated_feature_ids": []
+            },
+            {
+                "dimension_id": "2D_DIM_002",
+                "type": "linear",
+                "value_raw": "12",
+                "value_numeric": 12.0,
+                "unit": "MILLIMETERS",
+                "view": "Front",
+                "recognition_confidence": 0.98,
+                "source": "2d_drawing",
+                "association_status": "unassigned",
+                "associated_feature_ids": []
+            },
+            {
+                "dimension_id": "2D_DIM_003",
+                "type": "radius",
+                "value_raw": "R12,5",
+                "value_numeric": 12.5,
+                "unit": "MILLIMETERS",
+                "view": "Front",
+                "recognition_confidence": 0.98,
+                "source": "2d_drawing",
+                "association_status": "text_value_match_requires_validation",
+                "associated_feature_ids": [
+                    "2D_FEATURE_003"
+                ]
+            },
+            {
+                "dimension_id": "2D_DIM_004",
+                "type": "diameter",
+                "value_raw": "Ø14",
+                "value_numeric": 14.0,
+                "unit": "MILLIMETERS",
+                "view": "Front",
+                "recognition_confidence": 0.98,
+                "source": "2d_drawing",
+                "association_status": "text_value_match_requires_validation",
+                "associated_feature_ids": [
+                    "2D_FEATURE_001"
+                ]
+            },
+            {
+                "dimension_id": "2D_DIM_005",
+                "type": "linear",
+                "value_raw": "11",
+                "value_numeric": 11.0,
+                "unit": "MILLIMETERS",
+                "view": "Front",
+                "recognition_confidence": 0.95,
+                "source": "2d_drawing",
+                "association_status": "unassigned",
+                "associated_feature_ids": []
+            },
+            {
+                "dimension_id": "2D_DIM_006",
+                "type": "linear",
+                "value_raw": "7,5",
+                "value_numeric": 7.5,
+                "unit": "MILLIMETERS",
+                "view": "Front",
+                "recognition_confidence": 0.95,
+                "source": "2d_drawing",
+                "association_status": "unassigned",
+                "associated_feature_ids": []
+            },
+            {
+                "dimension_id": "2D_DIM_007",
+                "type": "linear",
+                "value_raw": "5",
+                "value_numeric": 5.0,
+                "unit": "MILLIMETERS",
+                "view": "Front",
+                "recognition_confidence": 0.95,
+                "source": "2d_drawing",
+                "association_status": "unassigned",
+                "associated_feature_ids": []
+            },
+            {
+                "dimension_id": "2D_DIM_008",
+                "type": "linear",
+                "value_raw": "20",
+                "value_numeric": 20.0,
+                "unit": "MILLIMETERS",
+                "view": "Top",
+                "recognition_confidence": 0.98,
+                "source": "2d_drawing",
+                "association_status": "unassigned",
+                "associated_feature_ids": []
+            },
+            {
+                "dimension_id": "2D_DIM_009",
+                "type": "linear",
+                "value_raw": "10",
+                "value_numeric": 10.0,
+                "unit": "MILLIMETERS",
+                "view": "Top",
+                "recognition_confidence": 0.98,
+                "source": "2d_drawing",
+                "association_status": "unassigned",
+                "associated_feature_ids": []
+            },
+            {
+                "dimension_id": "2D_DIM_010",
+                "type": "linear",
+                "value_raw": "40",
+                "value_numeric": 40.0,
+                "unit": "MILLIMETERS",
+                "view": "Left",
+                "recognition_confidence": 0.98,
+                "source": "2d_drawing",
+                "association_status": "unassigned",
+                "associated_feature_ids": []
+            }
+        ],
+        "gdt_annotations": [],
+        "text_annotations": [
+            {
+                "text": "UNLESS OTHERWISE SPECIFIED, DIMENSIONS ARE IN MILLIMETERS",
+                "location": "title block",
+                "confidence": 0.99
+            },
+            {
+                "text": "ANGULAR = ± °",
+                "location": "title block",
+                "confidence": 0.95
+            },
+            {
+                "text": "SURFACE FINISH (generic symbol)",
+                "location": "title block",
+                "confidence": 0.9
+            },
+            {
+                "text": "DO NOT SCALE DRAWING",
+                "location": "title block",
+                "confidence": 0.99
+            },
+            {
+                "text": "BREAK ALL SHARP EDGES AND REMOVE BURRS",
+                "location": "title block",
+                "confidence": 0.99
+            },
+            {
+                "text": "FIRST ANGLE PROJECTION",
+                "location": "title block",
+                "confidence": 0.99
+            }
+        ],
+        "manufacturing_notes": [
+            "BREAK ALL SHARP EDGES AND REMOVE BURRS",
+            "DO NOT SCALE DRAWING",
+            "DIMENSIONS ARE IN MILLIMETERS UNLESS OTHERWISE SPECIFIED"
+        ],
+        "uncertainties": [
+            "Material field in title block is empty.",
+            "Finish field in title block is empty.",
+            "No GD&T feature control frames or datum references are present.",
+            "Decimal separator uses comma (e.g., R12,5 and 7,5).",
+            "Exact interpretation of the 5 and 7,5 / 11 vertical dimensions (base step and notch depth) is inferred from view geometry.",
+            "Surface finish value not specified beyond generic symbol."
+        ]
+    },
+    "model_3d": {
+        "source_geometry": {
+            "source_file": "model.STEP",
+            "coordinate_units": "STEP native units; not inferred by this module",
+            "face_count": 18,
+            "edge_count": 48,
+            "vertex_count": 32,
+            "boundary_loop_count": 22,
+            "adjacency_count": 46
+        },
+        "step_units": "STEP native units; not inferred by this module",
+        "features": [
+            {
+                "feature_id": "MF_001",
+                "source": "3d_step",
+                "feature_type": "through_hole_candidate",
+                "source_face_ids": [
+                    1,
+                    18
+                ],
+                "parameters": {
+                    "radius": 6.999999999999986,
+                    "diameter": 13.999999999999972,
+                    "axis_origin": {
+                        "x": -0.5,
+                        "y": 18.5,
+                        "z": 20.0
+                    },
+                    "axis_direction": {
+                        "x": -0.0,
+                        "y": -0.0,
+                        "z": 1.0
+                    },
+                    "angular_coverage_degrees": 360.0
+                },
+                "unit": "STEP native units; not inferred by this module",
+                "topology": {
+                    "adjacent_face_ids": [
+                        6,
+                        13
+                    ],
+                    "adjacent_planar_face_ids": [
+                        6,
+                        13
+                    ],
+                    "axial_planar_neighbor_ids": [
+                        6,
+                        13
+                    ]
+                },
+                "recognition_method": "rule_based_semantic_geometry_topology",
+                "recognition_score": 0.9,
+                "score_type": "heuristic_not_probability",
+                "recognition_status": "candidate_requires_validation",
+                "evidence": [
+                    "Source cylindrical faces: [1, 18]",
+                    "Radius: 7.0000 STEP native units",
+                    "Diameter: 14.0000 STEP native units",
+                    "Angular coverage: 360.00 degrees",
+                    "Adjacent planar faces: [6, 13]",
+                    "Axial planar neighbors: [6, 13]",
+                    "Face orientations: ['reversed', 'reversed']"
+                ],
+                "classification_reasons": [
+                    "Combined cylindrical patches cover approximately 360 degrees.",
+                    "At least two axial planar boundaries were detected.",
+                    "At least one cylindrical face has reversed orientation."
+                ]
+            },
+            {
+                "feature_id": "MF_002",
+                "source": "3d_step",
+                "feature_type": "through_hole_candidate",
+                "source_face_ids": [
+                    2,
+                    17
+                ],
+                "parameters": {
+                    "radius": 6.999999999999992,
+                    "diameter": 13.999999999999984,
+                    "axis_origin": {
+                        "x": -0.5,
+                        "y": 18.5,
+                        "z": -20.0
+                    },
+                    "axis_direction": {
+                        "x": -0.0,
+                        "y": -0.0,
+                        "z": -1.0
+                    },
+                    "angular_coverage_degrees": 360.0
+                },
+                "unit": "STEP native units; not inferred by this module",
+                "topology": {
+                    "adjacent_face_ids": [
+                        4,
+                        16
+                    ],
+                    "adjacent_planar_face_ids": [
+                        4,
+                        16
+                    ],
+                    "axial_planar_neighbor_ids": [
+                        4,
+                        16
+                    ]
+                },
+                "recognition_method": "rule_based_semantic_geometry_topology",
+                "recognition_score": 0.9,
+                "score_type": "heuristic_not_probability",
+                "recognition_status": "candidate_requires_validation",
+                "evidence": [
+                    "Source cylindrical faces: [2, 17]",
+                    "Radius: 7.0000 STEP native units",
+                    "Diameter: 14.0000 STEP native units",
+                    "Angular coverage: 360.00 degrees",
+                    "Adjacent planar faces: [4, 16]",
+                    "Axial planar neighbors: [4, 16]",
+                    "Face orientations: ['reversed', 'reversed']"
+                ],
+                "classification_reasons": [
+                    "Combined cylindrical patches cover approximately 360 degrees.",
+                    "At least two axial planar boundaries were detected.",
+                    "At least one cylindrical face has reversed orientation."
+                ]
+            },
+            {
+                "feature_id": "MF_003",
+                "source": "3d_step",
+                "feature_type": "rounded_lug_end_candidate",
+                "source_face_ids": [
+                    12
+                ],
+                "parameters": {
+                    "radius": 12.5,
+                    "diameter": 25.0,
+                    "axis_origin": {
+                        "x": -0.5,
+                        "y": 18.5,
+                        "z": 10.0
+                    },
+                    "axis_direction": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 1.0
+                    },
+                    "angular_coverage_degrees": 180.0
+                },
+                "unit": "STEP native units; not inferred by this module",
+                "topology": {
+                    "adjacent_face_ids": [
+                        5,
+                        6,
+                        11,
+                        13
+                    ],
+                    "adjacent_planar_face_ids": [
+                        5,
+                        6,
+                        11,
+                        13
+                    ],
+                    "axial_planar_neighbor_ids": [
+                        6,
+                        13
+                    ]
+                },
+                "recognition_method": "rule_based_semantic_geometry_topology",
+                "recognition_score": 0.82,
+                "score_type": "heuristic_not_probability",
+                "recognition_status": "candidate_requires_validation",
+                "evidence": [
+                    "Source cylindrical faces: [12]",
+                    "Radius: 12.5000 STEP native units",
+                    "Diameter: 25.0000 STEP native units",
+                    "Angular coverage: 180.00 degrees",
+                    "Adjacent planar faces: [5, 6, 11, 13]",
+                    "Axial planar neighbors: [6, 13]",
+                    "Face orientations: ['forward']"
+                ],
+                "classification_reasons": [
+                    "Cylindrical surface covers approximately 180 degrees.",
+                    "The surface is connected to multiple planar faces.",
+                    "Two axial planar boundaries were detected.",
+                    "This geometry is consistent with a rounded external lug end."
+                ]
+            },
+            {
+                "feature_id": "MF_004",
+                "source": "3d_step",
+                "feature_type": "rounded_lug_end_candidate",
+                "source_face_ids": [
+                    14
+                ],
+                "parameters": {
+                    "radius": 12.5,
+                    "diameter": 25.0,
+                    "axis_origin": {
+                        "x": -0.5,
+                        "y": 18.5,
+                        "z": -10.0
+                    },
+                    "axis_direction": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": -1.0
+                    },
+                    "angular_coverage_degrees": 180.0
+                },
+                "unit": "STEP native units; not inferred by this module",
+                "topology": {
+                    "adjacent_face_ids": [
+                        4,
+                        5,
+                        15,
+                        16
+                    ],
+                    "adjacent_planar_face_ids": [
+                        4,
+                        5,
+                        15,
+                        16
+                    ],
+                    "axial_planar_neighbor_ids": [
+                        4,
+                        16
+                    ]
+                },
+                "recognition_method": "rule_based_semantic_geometry_topology",
+                "recognition_score": 0.82,
+                "score_type": "heuristic_not_probability",
+                "recognition_status": "candidate_requires_validation",
+                "evidence": [
+                    "Source cylindrical faces: [14]",
+                    "Radius: 12.5000 STEP native units",
+                    "Diameter: 25.0000 STEP native units",
+                    "Angular coverage: 180.00 degrees",
+                    "Adjacent planar faces: [4, 5, 15, 16]",
+                    "Axial planar neighbors: [4, 16]",
+                    "Face orientations: ['forward']"
+                ],
+                "classification_reasons": [
+                    "Cylindrical surface covers approximately 180 degrees.",
+                    "The surface is connected to multiple planar faces.",
+                    "Two axial planar boundaries were detected.",
+                    "This geometry is consistent with a rounded external lug end."
+                ]
+            },
+            {
+                "feature_id": "SLOT_CANDIDATE_4_6",
+                "source": "3d_step",
+                "feature_type": "slot_or_groove_candidate",
+                "source_face_ids": [
+                    4,
+                    6
+                ],
+                "parameters": {
+                    "estimated_width": 40.0,
+                    "reference_normal": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": -1.0
+                    }
+                },
+                "unit": "STEP native units; not inferred by this module",
+                "topology": {
+                    "common_connecting_face_ids": [
+                        3,
+                        7,
+                        9
+                    ]
+                },
+                "recognition_method": "parallel_planar_faces_and_topology",
+                "recognition_score": 1.0,
+                "score_type": "heuristic_not_probability",
+                "recognition_status": "candidate_requires_validation",
+                "evidence": {
+                    "parallelism": 1.0,
+                    "connecting_face_count": 3,
+                    "connecting_faces": [
+                        {
+                            "face_id": 3,
+                            "area": 299.9999999999999,
+                            "normal": {
+                                "x": -1.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "perpendicularity": 0.0
+                        },
+                        {
+                            "face_id": 7,
+                            "area": 479.9999999999999,
+                            "normal": {
+                                "x": 0.0,
+                                "y": 1.0,
+                                "z": 0.0
+                            },
+                            "perpendicularity": 0.0
+                        },
+                        {
+                            "face_id": 9,
+                            "area": 200.0,
+                            "normal": {
+                                "x": 1.0,
+                                "y": -0.0,
+                                "z": 0.0
+                            },
+                            "perpendicularity": 0.0
+                        }
+                    ]
+                },
+                "possible_interpretations": [
+                    "slot",
+                    "groove",
+                    "notch",
+                    "channel"
+                ]
+            },
+            {
+                "feature_id": "SLOT_CANDIDATE_8_10",
+                "source": "3d_step",
+                "feature_type": "slot_or_groove_candidate",
+                "source_face_ids": [
+                    8,
+                    10
+                ],
+                "parameters": {
+                    "estimated_width": 7.5,
+                    "reference_normal": {
+                        "x": 0.0,
+                        "y": 1.0,
+                        "z": 0.0
+                    }
+                },
+                "unit": "STEP native units; not inferred by this module",
+                "topology": {
+                    "common_connecting_face_ids": [
+                        3,
+                        4,
+                        6
+                    ]
+                },
+                "recognition_method": "parallel_planar_faces_and_topology",
+                "recognition_score": 1.0,
+                "score_type": "heuristic_not_probability",
+                "recognition_status": "candidate_requires_validation",
+                "evidence": {
+                    "parallelism": 1.0,
+                    "connecting_face_count": 3,
+                    "connecting_faces": [
+                        {
+                            "face_id": 3,
+                            "area": 299.9999999999999,
+                            "normal": {
+                                "x": -1.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "perpendicularity": 0.0
+                        },
+                        {
+                            "face_id": 4,
+                            "area": 658.9988860358033,
+                            "normal": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": -1.0
+                            },
+                            "perpendicularity": 0.0
+                        },
+                        {
+                            "face_id": 6,
+                            "area": 658.9988860358033,
+                            "normal": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 1.0
+                            },
+                            "perpendicularity": 0.0
+                        }
+                    ]
+                },
+                "possible_interpretations": [
+                    "slot",
+                    "groove",
+                    "notch",
+                    "channel"
+                ]
+            },
+            {
+                "feature_id": "SLOT_CANDIDATE_4_16",
+                "source": "3d_step",
+                "feature_type": "slot_or_groove_candidate",
+                "source_face_ids": [
+                    4,
+                    16
+                ],
+                "parameters": {
+                    "estimated_width": 10.0,
+                    "reference_normal": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": -1.0
+                    }
+                },
+                "unit": "STEP native units; not inferred by this module",
+                "topology": {
+                    "common_connecting_face_ids": [
+                        15
+                    ]
+                },
+                "recognition_method": "parallel_planar_faces_and_topology",
+                "recognition_score": 0.825,
+                "score_type": "heuristic_not_probability",
+                "recognition_status": "candidate_requires_validation",
+                "evidence": {
+                    "parallelism": 1.0,
+                    "connecting_face_count": 1,
+                    "connecting_faces": [
+                        {
+                            "face_id": 15,
+                            "area": 109.99999999999999,
+                            "normal": {
+                                "x": -1.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "perpendicularity": 0.0
+                        }
+                    ]
+                },
+                "possible_interpretations": [
+                    "slot",
+                    "groove",
+                    "notch",
+                    "channel"
+                ]
+            },
+            {
+                "feature_id": "SLOT_CANDIDATE_6_13",
+                "source": "3d_step",
+                "feature_type": "slot_or_groove_candidate",
+                "source_face_ids": [
+                    6,
+                    13
+                ],
+                "parameters": {
+                    "estimated_width": 10.0,
+                    "reference_normal": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 1.0
+                    }
+                },
+                "unit": "STEP native units; not inferred by this module",
+                "topology": {
+                    "common_connecting_face_ids": [
+                        11
+                    ]
+                },
+                "recognition_method": "parallel_planar_faces_and_topology",
+                "recognition_score": 0.825,
+                "score_type": "heuristic_not_probability",
+                "recognition_status": "candidate_requires_validation",
+                "evidence": {
+                    "parallelism": 1.0,
+                    "connecting_face_count": 1,
+                    "connecting_faces": [
+                        {
+                            "face_id": 11,
+                            "area": 109.99999999999999,
+                            "normal": {
+                                "x": -1.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "perpendicularity": 0.0
+                        }
+                    ]
+                },
+                "possible_interpretations": [
+                    "slot",
+                    "groove",
+                    "notch",
+                    "channel"
+                ]
+            },
+            {
+                "feature_id": "SLOT_CANDIDATE_7_10",
+                "source": "3d_step",
+                "feature_type": "slot_or_groove_candidate",
+                "source_face_ids": [
+                    7,
+                    10
+                ],
+                "parameters": {
+                    "estimated_width": 5.000000000000001,
+                    "reference_normal": {
+                        "x": 0.0,
+                        "y": 1.0,
+                        "z": 0.0
+                    }
+                },
+                "unit": "STEP native units; not inferred by this module",
+                "topology": {
+                    "common_connecting_face_ids": [
+                        9
+                    ]
+                },
+                "recognition_method": "parallel_planar_faces_and_topology",
+                "recognition_score": 0.825,
+                "score_type": "heuristic_not_probability",
+                "recognition_status": "candidate_requires_validation",
+                "evidence": {
+                    "parallelism": 1.0,
+                    "connecting_face_count": 1,
+                    "connecting_faces": [
+                        {
+                            "face_id": 9,
+                            "area": 200.0,
+                            "normal": {
+                                "x": 1.0,
+                                "y": -0.0,
+                                "z": 0.0
+                            },
+                            "perpendicularity": 0.0
+                        }
+                    ]
+                },
+                "possible_interpretations": [
+                    "slot",
+                    "groove",
+                    "notch",
+                    "channel"
+                ]
+            }
+        ],
+        "recognition_notes": [
+            "Surface types are geometric evidence, not final manufacturing labels.",
+            "A through_hole_candidate requires further solid/topology validation.",
+            "A rounded_lug_end_candidate is not automatically a fillet.",
+            "Slots, pockets, bosses, and chamfers are not yet classified by this version.",
+            "Rule match scores are heuristic and are not calibrated probabilities.",
+            "Dimensions use STEP native units; verify units before comparing with drawing dimensions."
+        ]
+    },
+    "normalization_notes": [
+        "Original recognition evidence is preserved.",
+        "2D dimension associations are provisional.",
+        "3D recognition scores are heuristic scores.",
+        "STEP native units have not been converted.",
+        "No 2D-to-3D correspondence has been established yet."
+    ]
+}
