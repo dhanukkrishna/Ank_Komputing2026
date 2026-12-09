@@ -1,1587 +1,428 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Context-Aware CAD Mapping</title>
-
+<title>Context-Aware CAD Mapping | Drawing-linked PMI</title>
 <style>
-:root {
-    --bg: #101720;
-    --panel: #17212d;
-    --panel2: #202d3b;
-    --border: #304052;
-    --text: #e7edf5;
-    --muted: #9aabbd;
-    --accent: #69b8ee;
-    --selected: #ffd166;
-    --candidate: #f4a261;
-    --green: #66c79d;
-    --red: #e58b8b;
+:root{
+  --bg:#101720;--panel:#17212d;--panel2:#202d3b;--border:#304052;
+  --text:#e7edf5;--muted:#9aabbd;--accent:#69b8ee;
+  --selected:#ffd166;--candidate:#f4a261;--green:#66c79d;--red:#e58b8b;
 }
-
-* {
-    box-sizing: border-box;
-}
-
-html, body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
-}
-
-header {
-    height: 58px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 22px;
-    background: #131c27;
-    border-bottom: 1px solid var(--border);
-}
-
-.brand {
-    font-size: 15px;
-    font-weight: 750;
-    letter-spacing: .25px;
-}
-
-.brand span {
-    color: var(--accent);
-}
-
-.header-status {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.workspace {
-    display: grid;
-    grid-template-columns: 270px minmax(0, 1fr) 340px;
-    height: calc(100dvh - 58px);
-    min-height: 0;
-}
-
-.panel {
-    min-width: 0;
-    min-height: 0;
-    overflow-y: auto;
-    background: var(--panel);
-    scrollbar-width: thin;
-    scrollbar-color: #526477 transparent;
-}
-
-.left-panel {
-    border-right: 1px solid var(--border);
-}
-
-.right-panel {
-    border-left: 1px solid var(--border);
-}
-
-.panel-heading {
-    padding: 16px 15px 10px;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: .9px;
-    text-transform: uppercase;
-}
-
-.model-info {
-    padding: 0 15px 14px;
-    border-bottom: 1px solid var(--border);
-    font-size: 11px;
-    line-height: 1.7;
-    color: var(--muted);
-}
-
-.model-info strong {
-    color: var(--text);
-}
-
-.feature-list {
-    padding: 0 9px 12px;
-}
-
-.feature-item {
-    display: block;
-    width: 100%;
-    margin: 4px 0;
-    padding: 10px;
-    text-align: left;
-    color: var(--text);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.feature-item:hover {
-    background: var(--panel2);
-}
-
-.feature-item.active {
-    background: #20364a;
-    border-color: var(--accent);
-}
-
-.feature-name {
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.feature-sub {
-    margin-top: 5px;
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.5;
-}
-
-.status {
-    display: inline-block;
-    margin-top: 7px;
-    padding: 3px 6px;
-    border-radius: 4px;
-    background: #354354;
-    color: #d6e0eb;
-    font-size: 9px;
-}
-
-.status.supported,
-.status.candidate_supported {
-    color: #a9ebc9;
-    background: #1d4037;
-}
-
-.status.ambiguous {
-    color: #ffd18c;
-    background: #493a27;
-}
-
-.status.unmatched {
-    color: #f0aaaa;
-    background: #482d32;
-}
-
-.viewport {
-    position: relative;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-    background: radial-gradient(
-        ellipse at center,
-        #243446 0%,
-        #111923 78%
-    );
-}
-
-#viewer {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    outline: none;
-    touch-action: none;
-}
-
-.viewport-toolbar {
-    position: absolute;
-    z-index: 3;
-    top: 13px;
-    left: 13px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-}
-
-.tool-button {
-    padding: 8px 11px;
-    border: 1px solid #45596e;
-    border-radius: 5px;
-    background: #1b2938ed;
-    color: var(--text);
-    font-size: 11px;
-    cursor: pointer;
-}
-
-.tool-button:hover {
-    background: #30465c;
-}
-
-.viewport-label {
-    position: absolute;
-    z-index: 2;
-    top: 18px;
-    right: 17px;
-    color: var(--muted);
-    font-size: 11px;
-    pointer-events: none;
-}
-
-.viewport-help {
-    position: absolute;
-    z-index: 2;
-    bottom: 13px;
-    left: 13px;
-    padding: 8px 10px;
-    border-radius: 5px;
-    background: #111923d9;
-    color: var(--muted);
-    font-size: 10px;
-    pointer-events: none;
-}
-
-.loading {
-    position: absolute;
-    z-index: 10;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: #101720;
-    color: var(--muted);
-    text-align: center;
-    font-size: 13px;
-}
-
-.loading.error {
-    color: var(--red);
-    line-height: 1.7;
-    white-space: pre-wrap;
-}
-
-.inspector-content {
-    padding: 0 14px 20px;
-}
-
-.empty-state {
-    padding: 17px 13px;
-    border: 1px dashed var(--border);
-    border-radius: 7px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.7;
-}
-
-.section {
-    margin-top: 17px;
-}
-
-.section-title {
-    margin-bottom: 8px;
-    padding-bottom: 7px;
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 750;
-    letter-spacing: .7px;
-    text-transform: uppercase;
-}
-
-.data-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 5px 0;
-    font-size: 10px;
-    line-height: 1.5;
-}
-
-.data-row .key {
-    flex: 0 0 42%;
-    color: var(--muted);
-}
-
-.data-row .value {
-    color: var(--text);
-    text-align: right;
-    overflow-wrap: anywhere;
-}
-
-.link-card {
-    margin: 7px 0;
-    padding: 9px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--panel2);
-}
-
-.link-title {
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.link-description {
-    margin-top: 5px;
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.55;
-    overflow-wrap: anywhere;
-}
-
-.face-chip {
-    display: inline-block;
-    margin: 3px 3px 0 0;
-    padding: 5px 7px;
-    border: 1px solid transparent;
-    border-radius: 4px;
-    background: #30465c;
-    color: #e0ebf7;
-    font-size: 10px;
-    cursor: pointer;
-}
-
-.face-chip:hover {
-    border-color: var(--accent);
-}
-
-.legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 11px;
-    padding: 12px 14px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 10px;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.swatch {
-    width: 9px;
-    height: 9px;
-    border-radius: 2px;
-}
-
-.muted {
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.6;
-    padding: 5px 2px;
-}
-
-@media (max-width: 1000px) {
-    .workspace {
-        grid-template-columns: 220px minmax(0, 1fr) 280px;
-    }
-}
-
-@media (max-width: 720px) {
-    html, body {
-        overflow: auto;
-    }
-
-    .workspace {
-        height: auto;
-        min-height: calc(100dvh - 58px);
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 65dvh auto;
-    }
-
-    .panel {
-        max-height: 360px;
-    }
-
-    .viewport {
-        min-height: 420px;
-    }
-
-    .left-panel, .right-panel {
-        border: 0;
-    }
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#131c27;border-bottom:1px solid var(--border)}
+.brand{font-size:14px;font-weight:750;letter-spacing:.3px}.brand span{color:var(--accent)}
+.header-status{font-size:11px;color:var(--muted)}
+.workspace{height:calc(100dvh - 58px);display:grid;grid-template-columns:minmax(300px,34%) minmax(360px,1fr) minmax(270px,310px);min-height:0}
+.panel{min-width:0;min-height:0;overflow:auto;background:var(--panel);scrollbar-width:thin;scrollbar-color:#526477 transparent}
+.drawing-panel{border-right:1px solid var(--border);display:flex;flex-direction:column}
+.right-panel{border-left:1px solid var(--border)}
+.panel-heading{padding:14px 13px 9px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.8px;text-transform:uppercase}
+.drawing-toolbar{padding:0 13px 10px;color:var(--muted);font-size:10px;line-height:1.5}
+.drawing-scroll{overflow:auto;flex:1;min-height:180px;background:#fff}
+.drawing-stage{position:relative;width:100%;line-height:0;background:#fff}
+#originalDrawing{display:block;width:100%;height:auto;user-select:none}
+#drawingOverlay{position:absolute;inset:0;pointer-events:none}
+.annotation-hotspot{position:absolute;padding:0;border:2px solid rgba(30,133,207,.85);border-radius:3px;background:rgba(105,184,238,.10);pointer-events:auto;cursor:pointer;min-width:5px;min-height:5px}
+.annotation-hotspot:hover{background:rgba(105,184,238,.32);border-color:#087ec1}
+.annotation-hotspot.active{border:3px solid #e0a800;background:rgba(255,209,102,.3);z-index:2}
+.annotation-hotspot.related{border-color:#e58b8b;background:rgba(229,139,139,.18)}
+.drawing-legend{display:flex;flex-wrap:wrap;gap:10px;padding:10px 12px;color:var(--muted);font-size:9px;border-top:1px solid var(--border)}
+.legend-key{display:flex;align-items:center;gap:5px}.swatch{width:9px;height:9px;border-radius:2px;background:#69b8ee}.swatch.active{background:#ffd166}.swatch.related{background:#e58b8b}
+.feature-list{padding:0 8px 12px}
+.feature-item{display:block;width:100%;margin:4px 0;padding:9px;text-align:left;color:var(--text);background:transparent;border:1px solid transparent;border-radius:6px;cursor:pointer}
+.feature-item:hover{background:var(--panel2)}.feature-item.active{background:#20364a;border-color:var(--accent)}
+.feature-name{font-size:10px;font-weight:700}.feature-sub{margin-top:4px;color:var(--muted);font-size:9px;line-height:1.5}
+.status{display:inline-block;margin-top:6px;padding:3px 6px;border-radius:4px;background:#354354;color:#d6e0eb;font-size:9px}
+.status.ambiguous{color:#ffd18c;background:#493a27}.status.unmatched{color:#f0aaaa;background:#482d32}.status.supported{color:#a9ebc9;background:#1d4037}
+.viewport{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at center,#243446 0%,#111923 78%)}
+#viewer{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+.viewport-toolbar{position:absolute;z-index:3;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px}
+.tool-button,.face-chip{padding:7px 9px;border:1px solid #45596e;border-radius:5px;background:#1b2938ed;color:var(--text);font-size:10px;cursor:pointer}
+.tool-button:hover,.face-chip:hover{background:#30465c}
+.viewport-label{position:absolute;z-index:2;top:16px;right:13px;color:var(--muted);font-size:10px;pointer-events:none}
+.viewport-help{position:absolute;z-index:2;bottom:12px;left:12px;padding:7px 9px;border-radius:5px;background:#111923d9;color:var(--muted);font-size:9px;pointer-events:none}
+.loading{position:absolute;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:#101720;color:var(--muted);text-align:center;font-size:12px;white-space:pre-wrap}
+.loading.error{color:var(--red);line-height:1.6}
+.inspector-content{padding:0 12px 18px}
+.empty-state{padding:14px 11px;border:1px dashed var(--border);border-radius:7px;color:var(--muted);font-size:10px;line-height:1.7}
+.section{margin-top:15px}.section-title{margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid var(--border);color:var(--muted);font-size:9px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+.data-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:9px;line-height:1.5}.data-row .key{flex:0 0 43%;color:var(--muted)}.data-row .value{text-align:right;overflow-wrap:anywhere}
+.link-card{margin:6px 0;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--panel2)}
+.link-title{font-size:10px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.link-description{margin-top:4px;color:var(--muted);font-size:9px;line-height:1.55;overflow-wrap:anywhere}
+.face-chip{display:inline-block;margin:3px 3px 0 0;padding:5px 7px;font-size:9px}
+.muted{padding:5px 2px;color:var(--muted);font-size:9px;line-height:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:10px;padding:11px 12px;border-top:1px solid var(--border);color:var(--muted);font-size:9px}
+@media(max-width:1100px){.workspace{grid-template-columns:minmax(260px,31%) minmax(320px,1fr) 260px}}
+@media(max-width:760px){
+ html,body{height:auto;min-height:100%;overflow:auto}
+ header{position:sticky;top:0;z-index:20}
+ .workspace{height:auto;min-height:calc(100dvh - 58px);grid-template-columns:1fr;grid-template-rows:auto 62dvh auto}
+ .drawing-panel{max-height:65vh}.drawing-scroll{max-height:55vh}
+ .viewport{min-height:430px}.right-panel{border-left:0}
 }
 </style>
-
 <script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  }
-}
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
 </script>
 </head>
-
 <body>
-
 <header>
-    <div class="brand">CONTEXT-AWARE <span>CAD MAPPING</span></div>
-    <div class="header-status" id="headerStatus">Initializing viewer...</div>
+ <div class="brand">CONTEXT-AWARE <span>CAD MAPPING · DRAWING-LINKED PMI</span></div>
+ <div class="header-status" id="headerStatus">Loading project data…</div>
 </header>
 
 <div class="workspace">
+ <section class="panel drawing-panel">
+  <div class="panel-heading">Original engineering drawing</div>
+  <div class="drawing-toolbar">Select a localized drawing feature to inspect its 3D candidate faces. Red outlines indicate annotations linked to the selected 3D face.</div>
+  <div class="drawing-scroll">
+   <div class="drawing-stage" id="drawingStage">
+    <img id="originalDrawing" src="../datasets/drawings_2d/drawing.png" alt="Original engineering drawing">
+    <div id="drawingOverlay"></div>
+   </div>
+  </div>
+  <div class="drawing-legend">
+   <span class="legend-key"><i class="swatch"></i> Localized</span>
+   <span class="legend-key"><i class="swatch active"></i> Selected</span>
+   <span class="legend-key"><i class="swatch related"></i> Face-related</span>
+  </div>
+  <div class="panel-heading">Drawing features and mappings</div>
+  <div class="feature-list" id="featureList"></div>
+  <div class="panel-heading">Drawing dimensions</div><div class="feature-list" id="dimensionList"></div>
+  <div class="panel-heading">GD&amp;T annotations</div><div class="feature-list" id="gdtList"></div>
+  <div class="panel-heading">Manufacturing notes</div><div class="feature-list" id="notesList"></div>
+  <div class="panel-heading">Other annotations</div><div class="feature-list" id="textList"></div>
+  <div class="panel-heading">Recognition uncertainties</div><div class="feature-list" id="uncertaintyList"></div>
+ </section>
 
-    <aside class="panel left-panel">
+ <main class="viewport">
+  <div class="viewport-toolbar">
+   <button class="tool-button" id="resetView">Reset view</button>
+   <button class="tool-button" id="clearSelection">Clear selection</button>
+   <button class="tool-button" id="toggleWireframe">Wireframe</button>
+  </div>
+  <div class="viewport-label">STEP B-Rep face visualization</div>
+  <canvas id="viewer"></canvas>
+  <div class="viewport-help">Left drag: rotate · Right drag: pan · Scroll: zoom · Click: select face</div>
+  <div class="loading" id="loading">Loading drawing, correspondence data and STEP face meshes…</div>
+ </main>
 
-        <div class="panel-heading">3D model</div>
-        <div class="model-info" id="modelInfo">
-            Loading model metadata...
-        </div>
-
-        <div class="panel-heading">Drawing features and mappings</div>
-        <div class="feature-list" id="featureList"></div>
-
-        <div class="panel-heading">Drawing dimensions</div>
-        <div class="feature-list" id="dimensionList"></div>
-
-        <div class="panel-heading">GD&T annotations</div>
-        <div class="feature-list" id="gdtList"></div>
-
-        <div class="panel-heading">Manufacturing notes</div>
-        <div class="feature-list" id="notesList"></div>
-
-        <div class="panel-heading">Other drawing annotations</div>
-        <div class="feature-list" id="textList"></div>
-
-        <div class="panel-heading">Recognition uncertainties</div>
-        <div class="feature-list" id="uncertaintyList"></div>
-
-    </aside>
-
-    <main class="viewport">
-
-        <div class="viewport-toolbar">
-            <button class="tool-button" id="resetView">Reset view</button>
-            <button class="tool-button" id="clearSelection">Clear selection</button>
-            <button class="tool-button" id="toggleWireframe">Wireframe</button>
-        </div>
-
-        <div class="viewport-label">STEP B-Rep face visualization</div>
-
-        <canvas id="viewer"></canvas>
-
-        <div class="viewport-help">
-            Left drag: rotate · Right drag: pan · Scroll: zoom · Click: select face
-        </div>
-
-        <div class="loading" id="loading">
-            Loading project data and STEP face meshes...
-        </div>
-
-    </main>
-
-    <aside class="panel right-panel">
-
-        <div class="panel-heading">Selection inspector</div>
-
-        <div class="inspector-content" id="inspector">
-            <div class="empty-state">
-                Select a face on the 3D model or select a drawing feature to inspect its CAD candidates.
-            </div>
-        </div>
-
-        <div class="legend">
-            <div class="legend-item">
-                <span class="swatch" style="background:#ffd166"></span>
-                Selected
-            </div>
-            <div class="legend-item">
-                <span class="swatch" style="background:#f4a261"></span>
-                Candidate
-            </div>
-            <div class="legend-item">
-                <span class="swatch" style="background:#7895b2"></span>
-                Other faces
-            </div>
-        </div>
-
-    </aside>
-
+ <aside class="panel right-panel">
+  <div class="panel-heading">PMI correspondence inspector</div>
+  <div class="inspector-content" id="inspector">
+   <div class="empty-state">Select a drawing annotation or a B-Rep face to inspect its correspondence.</div>
+  </div>
+  <div class="legend">
+   <span class="legend-key"><i class="swatch active"></i> Selected</span>
+   <span class="legend-key"><i class="swatch" style="background:#f4a261"></i> Candidate face</span>
+   <span class="legend-key"><i class="swatch" style="background:#7895b2"></i> Other faces</span>
+  </div>
+ </aside>
 </div>
 
 <script type="module">
-
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 
-// ============================================================
-// CONFIGURATION
-// ============================================================
-
-const DATA_PATHS = {
-    mesh: "../outputs/3d/face_mesh.json",
-    geometry: "../outputs/3d/3d_geometry.json",
-    semantic: "../outputs/3d/semantic_features.json",
-    mapping: "../outputs/mapping/final_correspondence.json",
-    drawing: "../outputs/2d/2d_annotations.json"
+const PATHS={
+ mesh:"../outputs/3d/face_mesh.json",
+ geometry:"../outputs/3d/3d_geometry.json",
+ semantic:"../outputs/3d/semantic_features.json",
+ drawing:"../outputs/2d/2d_annotations.json",
+ normalized:"../outputs/mapping/normalized_features.json",
+ mapping:"../outputs/mapping/final_correspondence.json",
+ confidence:"../outputs/mapping/confidence_assessment.json"
 };
+const $=id=>document.getElementById(id);
+const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+const fmt=(v,n=3)=>v===null||v===undefined?"—":typeof v==="number"?(Number.isFinite(v)?v.toFixed(n):"—"):escapeHTML(typeof v==="object"?JSON.stringify(v):v);
+const row=(k,v)=>`<div class="data-row"><span class="key">${escapeHTML(k)}</span><span class="value">${v??"—"}</span></div>`;
+const section=(t,c)=>`<div class="section"><div class="section-title">${escapeHTML(t)}</div>${c}</div>`;
+const empty=(t)=>`<div class="muted">${escapeHTML(t)}</div>`;
+const asArray=v=>Array.isArray(v)?v:[];
 
-const $ = id => document.getElementById(id);
-
-const loadingElement = $("loading");
-const headerStatus = $("headerStatus");
-
-function escapeHTML(value) {
-    return String(value ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+function showError(err){
+ console.error(err);$("loading").classList.add("error");
+ $("loading").textContent="VIEWER INITIALIZATION FAILED\n\n"+(err?.stack||err?.message||String(err))+"\n\nCheck the browser Console and Network tabs.";
+ $("headerStatus").textContent="Viewer initialization failed";
 }
 
-function displayValue(value, digits = 3) {
-    if (value === null || value === undefined) return "—";
-
-    if (typeof value === "number") {
-        return Number.isFinite(value) ? value.toFixed(digits) : "—";
-    }
-
-    if (typeof value === "object") {
-        return escapeHTML(JSON.stringify(value));
-    }
-
-    return escapeHTML(value);
+async function loadJSON(path,label){
+ const r=await fetch(path,{cache:"no-store"});
+ if(!r.ok)throw new Error(`${label} could not be loaded: HTTP ${r.status}\n${path}`);
+ return r.json();
 }
 
-function pointText(point) {
-    if (!point) return "—";
+async function main(){
+ const keys=Object.keys(PATHS);
+ const values=await Promise.all(keys.map(k=>loadJSON(PATHS[k],k)));
+ const data=Object.fromEntries(keys.map((k,i)=>[k,values[i]]));
+ const meshData=data.mesh,geometryData=data.geometry,semanticData=data.semantic;
+ const drawingData=data.drawing,normalizedData=data.normalized,mappingData=data.mapping,confidenceData=data.confidence;
+ if(!asArray(meshData.faces).length)throw new Error("face_mesh.json has no faces array.");
+ if(!asArray(geometryData.faces).length)throw new Error("3d_geometry.json has no faces array.");
 
-    return `(${displayValue(point.x)}, ${displayValue(point.y)}, ${displayValue(point.z)})`;
+ const faceById=new Map(geometryData.faces.map(f=>[Number(f.face_id),f]));
+ const semanticFeatures=asArray(semanticData.features);
+ const correspondences=asArray(mappingData.correspondences);
+ const normalizedFeatures=asArray(normalizedData.drawing_2d?.features);
+ const correspondenceById=new Map(correspondences.map(c=>[c.drawing_feature_id,c]));
+ const confidenceRecords=asArray(confidenceData.assessments||confidenceData.feature_assessments||confidenceData.results);
+ const confidenceById=new Map(confidenceRecords.map(c=>[c.drawing_feature_id||c.feature_id,c]));
+ const featureItems=normalizedFeatures.map(f=>({
+  id:f.feature_id,sourceAnnotationId:f.source_annotation_id||f.evidence?.original_annotation?.annotation_id||null,
+  type:f.feature_type||"unknown",description:f.description||"",view:f.view||"",
+  confidence:f.recognition_confidence??null,boundingBox:f.bounding_box||null,
+  localizationConfidence:f.localization_confidence??null,
+  localizationStatus:f.localization_status||"unlocalized",
+  correspondence:correspondenceById.get(f.feature_id)||null,
+  confidenceAssessment:confidenceById.get(f.feature_id)||null,
+  validationStatus:f.validation_status||""
+ }));
+ const semanticByFace=new Map();
+ for(const f of semanticFeatures)for(const id0 of asArray(f.source_face_ids)){
+  const id=Number(id0);if(!semanticByFace.has(id))semanticByFace.set(id,[]);semanticByFace.get(id).push(f);
+ }
+
+ const candidateFaceIds=item=>{
+  const ids=new Set();
+  for(const c of asArray(item?.correspondence?.candidates))
+   for(const fid of asArray(c.source_face_ids)){const id=Number(fid);if(faceById.has(id))ids.add(id);}
+  return [...ids].sort((a,b)=>a-b);
+ };
+ const statusClass=s=>String(s||"").toLowerCase().includes("ambiguous")?"ambiguous":
+  String(s||"").toLowerCase().includes("unmatched")?"unmatched":
+  String(s||"").toLowerCase().includes("supported")?"supported":"";
+
+ // Three.js scene: each exported B-Rep face remains a separate selectable mesh.
+ const canvas=$("viewer"),viewport=document.querySelector(".viewport");
+ const scene=new THREE.Scene();scene.background=new THREE.Color("#111923");
+ const camera=new THREE.PerspectiveCamera(42,1,.001,100000);camera.up.set(0,0,1);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;
+ controls.screenSpacePanning=true;
+ scene.add(new THREE.HemisphereLight(0xffffff,0x536477,2));
+ const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(60,-70,100);scene.add(key);
+ const fill=new THREE.DirectionalLight(0xb6d5f3,1);fill.position.set(-60,40,-20);scene.add(fill);
+ const baseColor=new THREE.Color("#7895b2"),selectedColor=new THREE.Color("#ffd166"),candidateColor=new THREE.Color("#f4a261"),relatedColor=new THREE.Color("#e58b8b"),hoverColor=new THREE.Color("#8ed1fc");
+ const faceMeshes=new Map(),raycastObjects=[];
+ for(const rec of meshData.faces){
+  const faceId=Number(rec.face_id);
+  if(!Array.isArray(rec.vertices)||!Array.isArray(rec.triangles))throw new Error(`Invalid mesh arrays for face ${faceId}`);
+  const positions=rec.vertices.flat(),indices=rec.triangles.flat();
+  if(!positions.length||!indices.length)throw new Error(`Face ${faceId} has no triangles`);
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();
+  const mat=new THREE.MeshStandardMaterial({color:baseColor,roughness:.62,metalness:.12,side:THREE.DoubleSide});
+  const m=new THREE.Mesh(geo,mat);m.userData.faceId=faceId;faceMeshes.set(faceId,m);raycastObjects.push(m);scene.add(m);
+ }
+ const bounds=new THREE.Box3();for(const m of raycastObjects)bounds.expandByObject(m);
+ const center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
+ const radius=Math.max(size.length()/2,.001);for(const m of raycastObjects)m.position.sub(center);
+ const viewDir=new THREE.Vector3(1.8,-2.2,1.7).normalize();
+ function fitCamera(){
+  const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;
+  const vf=THREE.MathUtils.degToRad(camera.fov),hf=2*Math.atan(Math.tan(vf/2)*(w/h));
+  camera.position.copy(viewDir.clone().multiplyScalar(radius/Math.sin(Math.min(vf,hf)/2)*1.25));
+  camera.near=Math.max(radius/1000,.0001);camera.far=radius*1000;camera.updateProjectionMatrix();
+  controls.target.set(0,0,0);controls.update();
+ }
+ function resize(){const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ let selectedFaceId=null,selectedDrawingId=null,hoveredFaceId=null,wireframe=false;
+ const relatedDrawingIds=new Set();
+ function updateDrawingHighlight(){
+  document.querySelectorAll(".annotation-hotspot").forEach(b=>{
+   b.classList.toggle("active",b.dataset.feature===selectedDrawingId);
+   b.classList.toggle("related",relatedDrawingIds.has(b.dataset.feature)&&b.dataset.feature!==selectedDrawingId);
+  });
+ }
+ function resetFaceColors(){
+  const candidateIds=new Set();
+  if(selectedDrawingId){const item=featureItems.find(x=>x.id===selectedDrawingId);for(const id of candidateFaceIds(item))candidateIds.add(id);}
+  for(const [id,m] of faceMeshes){
+   let color=baseColor;
+   if(candidateIds.has(id))color=candidateColor;
+   if(relatedDrawingIds.size&&[...relatedDrawingIds].some(fid=>candidateFaceIds(featureItems.find(x=>x.id===fid)).includes(id)))color=relatedColor;
+   if(id===selectedFaceId)color=selectedColor;
+   if(id===hoveredFaceId&&id!==selectedFaceId)color=hoverColor;
+   m.material.color.copy(color);m.material.wireframe=wireframe;
+  }
+ }
+
+ function bindInspectorButtons(){
+  document.querySelectorAll("[data-face]").forEach(b=>b.addEventListener("click",()=>selectFace(Number(b.dataset.face))));
+  document.querySelectorAll("[data-drawing]").forEach(b=>b.addEventListener("click",()=>selectDrawingFeature(b.dataset.drawing)));
+ }
+ function renderDrawingInspector(item){
+  const c=item.correspondence,ids=candidateFaceIds(item);
+  let html=section("Drawing annotation",`
+   <div class="link-card"><div class="link-title">${escapeHTML(item.sourceAnnotationId||item.id)} · ${escapeHTML(item.type)}</div>
+   <div class="link-description">${escapeHTML(item.description||"No description")}</div></div>
+   ${row("Normalized feature ID",escapeHTML(item.id))}
+   ${row("Drawing view",escapeHTML(item.view||"—"))}
+   ${row("Recognition confidence",fmt(item.confidence))}
+   ${row("Localization confidence",fmt(item.localizationConfidence))}
+   ${row("Localization status",escapeHTML(item.localizationStatus))}
+   ${row("Validation",escapeHTML(item.validationStatus||"—"))}`);
+  if(c){
+   html+=section("Mapping assessment",`
+    ${row("Decision",escapeHTML(c.decision||"—"))}
+    ${row("Candidate count",fmt(c.candidate_count,0))}
+    ${row("Best support score",fmt(c.ranking?.best_score))}
+    ${row("Second-best score",fmt(c.ranking?.second_best_score))}
+    ${row("Score margin",fmt(c.ranking?.score_margin))}
+    <div class="link-description">${escapeHTML(c.decision_reason||"")}</div>
+    <div class="link-description">Scores are heuristic support scores, not calibrated probabilities.</div>`);
+  }else html+=section("Mapping assessment",empty("No correspondence record exists."));
+  html+=section("Candidate B-Rep faces",ids.length?`<div>${ids.map(id=>`<button class="face-chip" data-face="${id}">Face ${id}</button>`).join("")}</div>`:empty("No candidate faces are linked to this drawing feature."));
+  if(asArray(c?.candidates).length){
+   html+=section("Candidate details",c.candidates.map(x=>`
+    <div class="link-card"><div class="link-title">${escapeHTML(x.cad_feature_id)} · ${escapeHTML(x.cad_feature_type)}</div>
+    <div class="link-description">Rank: ${fmt(x.rank,0)}<br>Support score: ${fmt(x.context_score)}<br>Faces: ${asArray(x.source_face_ids).join(", ")||"—"}<br>Status: ${escapeHTML(x.original_candidate_status||"—")}</div></div>`).join(""));
+  }
+  if(item.confidenceAssessment){
+   const a=item.confidenceAssessment;
+   html+=section("Evidence and identifiability",Object.entries(a).filter(([k])=>!["drawing_feature_id","feature_id"].includes(k)).map(([k,v])=>row(k.replaceAll("_"," "),fmt(v))).join(""));
+  }
+  if(c?.group_analysis)html+=section("Group analysis",`${row("Supported",fmt(c.group_analysis.supported))}<div class="link-description">${escapeHTML(c.group_analysis.reason||"")}</div>`);
+  $("inspector").innerHTML=html;bindInspectorButtons();
+ }
+ function renderFaceInspector(faceId){
+  const f=faceById.get(faceId);if(!f)return;
+  const semantic=semanticByFace.get(faceId)||[],neighbors=asArray(f.adjacent_faces);
+  let html=section("Selected B-Rep face",`
+   <div class="link-card"><div class="link-title">Face ${faceId}</div><div class="link-description">${escapeHTML(f.surface_type||"Unknown")} surface</div></div>
+   ${row("Surface type",escapeHTML(f.surface_type||"—"))}${row("Area",fmt(f.area))}${row("Centroid",fmt(f.centroid))}
+   ${row("Orientation",fmt(f.orientation))}${row("Boundary loops",fmt(f.boundary_loop_count,0))}${row("Edge count",fmt(f.edge_count,0))}`);
+  const params=f.surface_parameters||{};
+  if(Object.keys(params).length)html+=section("Surface parameters",Object.entries(params).map(([k,v])=>row(k.replaceAll("_"," "),fmt(v))).join(""));
+  html+=section("Adjacent faces",neighbors.length?`<div>${neighbors.map(id=>`<button class="face-chip" data-face="${Number(id)}">Face ${Number(id)}</button>`).join("")}</div>`:empty("No adjacency data."));
+  html+=section("Recognized 3D features",semantic.length?semantic.map(x=>`<div class="link-card"><div class="link-title">${escapeHTML(x.feature_id)} · ${escapeHTML(x.feature_type)}</div><div class="link-description">Status: ${escapeHTML(x.recognition_status||"—")}<br>Rule score: ${fmt(x.rule_match_score)}<br>Faces: ${asArray(x.source_face_ids).join(", ")}</div></div>`).join(""):empty("No semantic feature candidate includes this face."));
+  const links=[];
+  for(const item of featureItems)for(const c of asArray(item.correspondence?.candidates)){
+   if(asArray(c.source_face_ids).map(Number).includes(faceId))links.push({item,c});
+  }
+  html+=section("Linked drawing annotations",links.length?links.map(x=>`
+   <div class="link-card"><div class="link-title">${escapeHTML(x.item.sourceAnnotationId||x.item.id)} · ${escapeHTML(x.item.type)}</div>
+   <div class="link-description">${escapeHTML(x.item.description)}<br>CAD candidate: ${escapeHTML(x.c.cad_feature_id)}<br>Heuristic score: ${fmt(x.c.context_score)}<br>Mapping decision: ${escapeHTML(x.item.correspondence.decision)}</div>
+   <button class="face-chip" data-drawing="${escapeHTML(x.item.id)}">Inspect drawing feature</button></div>`).join(""):empty("No current correspondence candidate references this face."));
+  $("inspector").innerHTML=html;bindInspectorButtons();
+ }
+ function updateFeatureList(){
+  $("featureList").innerHTML=featureItems.map(x=>{
+   const d=x.correspondence?.decision||"not assessed",n=candidateFaceIds(x).length;
+   return `<button class="feature-item ${selectedDrawingId===x.id?"active":""}" data-feature="${escapeHTML(x.id)}">
+    <div class="feature-name">${escapeHTML(x.sourceAnnotationId||x.id)} · ${escapeHTML(x.type)}</div>
+    <div class="feature-sub">${escapeHTML(x.description)}</div><span class="status ${statusClass(d)}">${escapeHTML(d)}</span>
+    <div class="feature-sub">${n} candidate face(s) · ${escapeHTML(x.localizationStatus)}</div></button>`;
+  }).join("");
+  document.querySelectorAll("[data-feature]").forEach(b=>b.addEventListener("click",()=>selectDrawingFeature(b.dataset.feature)));
+ }
+ function selectDrawingFeature(id){
+  const item=featureItems.find(x=>x.id===id);if(!item)return;
+  selectedDrawingId=id;selectedFaceId=null;relatedDrawingIds.clear();resetFaceColors();updateDrawingHighlight();
+  renderDrawingInspector(item);updateFeatureList();
+  $("headerStatus").textContent=`${id} · ${candidateFaceIds(item).length} candidate faces · ${item.correspondence?.decision||"unmatched"}`;
+ }
+ function selectFace(id){
+  if(!faceById.has(id))return;
+  selectedFaceId=id;selectedDrawingId=null;relatedDrawingIds.clear();
+  for(const item of featureItems)if(asArray(item.correspondence?.candidates).some(c=>asArray(c.source_face_ids).map(Number).includes(id)))relatedDrawingIds.add(item.id);
+  resetFaceColors();updateDrawingHighlight();renderFaceInspector(id);updateFeatureList();
+  $("headerStatus").textContent=`Face ${id} selected · ${relatedDrawingIds.size} linked drawing feature(s)`;
+ }
+ function clearSelection(){
+  selectedFaceId=null;selectedDrawingId=null;hoveredFaceId=null;relatedDrawingIds.clear();
+  resetFaceColors();updateDrawingHighlight();updateFeatureList();
+  $("inspector").innerHTML='<div class="empty-state">Select a drawing annotation or B-Rep face to inspect correspondence.</div>';
+  $("headerStatus").textContent=`${meshData.faces.length} STEP faces loaded`;
+ }
+
+ // Drawing hotspots use normalized 0–1000 coordinates. CSS percentages remain tied to the displayed image.
+ function renderDrawingHotspots(){
+  const overlay=$("drawingOverlay");overlay.innerHTML="";
+  for(const item of featureItems){
+   const b=item.boundingBox;
+   if(!b||item.localizationStatus!=="localized")continue;
+   const vals=[b.x_min,b.y_min,b.x_max,b.y_max].map(Number);
+   if(vals.some(v=>!Number.isFinite(v))||vals[2]<=vals[0]||vals[3]<=vals[1])continue;
+   const button=document.createElement("button");button.type="button";button.className="annotation-hotspot";
+   button.dataset.feature=item.id;button.title=`${item.sourceAnnotationId||item.id}: ${item.description}`;
+   button.setAttribute("aria-label",button.title);
+   button.style.left=`${Math.max(0,vals[0]/10)}%`;button.style.top=`${Math.max(0,vals[1]/10)}%`;
+   button.style.width=`${Math.min(100,vals[2]/10)-Math.max(0,vals[0]/10)}%`;
+   button.style.height=`${Math.min(100,vals[3]/10)-Math.max(0,vals[1]/10)}%`;
+   button.addEventListener("click",()=>selectDrawingFeature(item.id));overlay.appendChild(button);
+  }
+  updateDrawingHighlight();
+ }
+ $("originalDrawing").addEventListener("error",()=>{
+  $("drawingStage").innerHTML='<div style="padding:24px;color:#9b1c1c;line-height:1.5">Could not load the drawing image. Verify datasets/drawings_2d/drawing.png and the relative path from visualization/index.html.</div>';
+ });
+
+ // Drawing recognition side lists: render the records without pretending they have 3D mappings.
+ function renderList(id,items,formatter){
+  const el=$(id);const arr=asArray(items);
+  el.innerHTML=arr.length?arr.map(formatter).join(""):empty("No records in this category.");
+ }
+ function renderDrawingContext(){
+  renderList("dimensionList",drawingData.dimensions,x=>`<div class="link-card"><div class="link-title">${escapeHTML(x.value||x.text||x.dimension||"Dimension")}</div><div class="link-description">Type: ${escapeHTML(x.type||"—")} · View: ${escapeHTML(x.view||"—")}<br>Confidence: ${fmt(x.confidence)}</div></div>`);
+  renderList("gdtList",drawingData.gdt_annotations||drawingData.gd_t_annotations,x=>`<div class="link-card"><div class="link-title">${escapeHTML(x.symbol||x.value||x.text||"GD&T annotation")}</div><div class="link-description">${escapeHTML(x.description||"")}<br>View: ${escapeHTML(x.view||"—")}</div></div>`);
+  renderList("notesList",drawingData.manufacturing_notes,x=>`<div class="link-card"><div class="link-description">${escapeHTML(typeof x==="string"?x:JSON.stringify(x))}</div></div>`);
+  renderList("textList",drawingData.text_annotations,x=>`<div class="link-card"><div class="link-title">${escapeHTML(x.text||"Text annotation")}</div><div class="link-description">View: ${escapeHTML(x.view||"—")} · Confidence: ${fmt(x.confidence)}</div></div>`);
+  renderList("uncertaintyList",drawingData.uncertainties,x=>`<div class="link-card"><div class="link-description">${escapeHTML(typeof x==="string"?x:JSON.stringify(x))}</div></div>`);
+ }
+
+ // Raycasting preserves the face IDs emitted by export_step_mesh.py.
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ function intersectFace(event){
+  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return null;
+  pointer.x=((event.clientX-r.left)/r.width)*2-1;pointer.y=-((event.clientY-r.top)/r.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(raycastObjects,false);
+  return hits.length?hits[0].object.userData.faceId:null;
+ }
+ let down=null;
+ canvas.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY};});
+ canvas.addEventListener("pointerup",e=>{
+  if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y)>5;down=null;
+  if(moved||e.button!==0)return;const id=intersectFace(e);if(id!==null)selectFace(id);
+ });
+ canvas.addEventListener("pointermove",e=>{
+  if(down)return;const id=intersectFace(e);if(id!==hoveredFaceId){hoveredFaceId=id;resetFaceColors();}
+  canvas.style.cursor=id===null?"default":"pointer";
+ });
+ canvas.addEventListener("pointerleave",()=>{hoveredFaceId=null;resetFaceColors();canvas.style.cursor="default";});
+
+ $("clearSelection").addEventListener("click",clearSelection);
+ $("resetView").addEventListener("click",()=>{fitCamera();$("headerStatus").textContent="Camera reset";});
+ $("toggleWireframe").addEventListener("click",()=>{
+  wireframe=!wireframe;resetFaceColors();$("toggleWireframe").textContent=wireframe?"Solid view":"Wireframe";
+ });
+
+ const metadata=geometryData.model_metadata||{};
+ $("modelInfo").innerHTML=`
+  <div><strong>${escapeHTML(metadata.source_file||"STEP model")}</strong></div>
+  <div>Faces: <strong>${fmt(metadata.face_count??meshData.face_count,0)}</strong></div>
+  <div>Edges: <strong>${fmt(metadata.edge_count,0)}</strong></div>
+  <div>Vertices: <strong>${fmt(metadata.vertex_count,0)}</strong></div>
+  <div>Units: ${escapeHTML(metadata.coordinate_units||"Unverified / unspecified")}</div>
+  <div>Semantic features: ${semanticFeatures.length}</div><div>Drawing features: ${featureItems.length}</div>`;
+ const ro=new ResizeObserver(()=>resize());ro.observe(viewport);resize();fitCamera();
+ function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
+ renderDrawingContext();renderDrawingHotspots();updateFeatureList();
+ $("inspector").innerHTML='<div class="empty-state">Select a drawing annotation or B-Rep face to inspect its correspondence.</div>';
+ $("headerStatus").textContent=`${meshData.faces.length} STEP faces · ${featureItems.length} drawing features · ${correspondences.length} correspondence records`;
+ $("loading").style.display="none";
+ console.log("Drawing-linked PMI viewer initialized",{faces:meshData.faces.length,drawingFeatures:featureItems.length,correspondences:correspondences.length});
 }
-
-function row(label, value) {
-    return `
-        <div class="data-row">
-            <span class="key">${escapeHTML(label)}</span>
-            <span class="value">${value ?? "—"}</span>
-        </div>
-    `;
-}
-
-function section(title, content) {
-    return `
-        <div class="section">
-            <div class="section-title">${escapeHTML(title)}</div>
-            ${content}
-        </div>
-    `;
-}
-
-function showError(error) {
-    console.error("CAD viewer initialization failed:", error);
-
-    loadingElement.style.display = "flex";
-    loadingElement.classList.add("error");
-
-    loadingElement.textContent =
-        "VIEWER INITIALIZATION FAILED\n\n" +
-        (error?.stack || error?.message || String(error)) +
-        "\n\nCheck the browser Console and Network tabs.";
-
-    headerStatus.textContent = "Viewer loading failed";
-}
-
-// ============================================================
-// MAIN INITIALIZATION
-// ============================================================
-
-async function main() {
-
-    // --------------------------------------------------------
-    // LOAD ALL PROJECT JSON FILES
-    // --------------------------------------------------------
-
-    const entries = await Promise.all(
-        Object.entries(DATA_PATHS).map(async ([key, path]) => {
-            const response = await fetch(path, { cache: "no-store" });
-
-            if (!response.ok) {
-                throw new Error(
-                    `${key} JSON failed: HTTP ${response.status}\n${path}`
-                );
-            }
-
-            return [key, await response.json()];
-        })
-    );
-
-    const data = Object.fromEntries(entries);
-
-    const meshData = data.mesh;
-    const geometryData = data.geometry;
-    const semanticData = data.semantic;
-    const mappingData = data.mapping;
-    const drawingData = data.drawing;
-
-    if (!Array.isArray(meshData.faces) || !meshData.faces.length) {
-        throw new Error("face_mesh.json has no faces array.");
-    }
-
-    if (!Array.isArray(geometryData.faces)) {
-        throw new Error("3d_geometry.json has no faces array.");
-    }
-
-    // --------------------------------------------------------
-    // INDEX DATA
-    // --------------------------------------------------------
-
-    const faceById = new Map(
-        geometryData.faces.map(face => [Number(face.face_id), face])
-    );
-
-    const semanticFeatures = semanticData.features || [];
-    const correspondences = mappingData.correspondences || [];
-    const drawingFeatures = drawingData.geometric_features || [];
-
-    const semanticByFace = new Map();
-
-    for (const feature of semanticFeatures) {
-        for (const faceId of feature.source_face_ids || []) {
-            const id = Number(faceId);
-
-            if (!semanticByFace.has(id)) {
-                semanticByFace.set(id, []);
-            }
-
-            semanticByFace.get(id).push(feature);
-        }
-    }
-
-    const correspondenceByDrawingId = new Map(
-        correspondences.map(item => [item.drawing_feature_id, item])
-    );
-
-    // The drawing recognizer does not necessarily return IDs.
-    // The correspondence engine uses sequential 2D_FEATURE IDs.
-    const featureItems = drawingFeatures.map((feature, index) => {
-        const id = `2D_FEATURE_${String(index + 1).padStart(3, "0")}`;
-
-        return {
-            id,
-            type: feature.type || "unclassified",
-            description: feature.description || "",
-            view: feature.view || "",
-            confidence: feature.confidence ?? null,
-            correspondence: correspondenceByDrawingId.get(id) || null
-        };
-    });
-
-    // Preserve mapping records even when no matching drawing
-    // geometric feature exists.
-    const knownIds = new Set(featureItems.map(item => item.id));
-
-    for (const correspondence of correspondences) {
-        if (!knownIds.has(correspondence.drawing_feature_id)) {
-            featureItems.push({
-                id: correspondence.drawing_feature_id,
-                type: correspondence.drawing_feature_type || "unclassified",
-                description: correspondence.description || "",
-                view: "",
-                confidence: null,
-                correspondence
-            });
-        }
-    }
-
-    // --------------------------------------------------------
-    // VALIDATE FACE IDS BETWEEN MESH AND GEOMETRY JSON
-    // --------------------------------------------------------
-
-    const meshIds = meshData.faces.map(face => Number(face.face_id));
-    const geometryIds = geometryData.faces.map(face => Number(face.face_id));
-
-    const meshIdSet = new Set(meshIds);
-    const geometryIdSet = new Set(geometryIds);
-
-    const missingGeometryIds = meshIds.filter(id => !geometryIdSet.has(id));
-    const missingMeshIds = geometryIds.filter(id => !meshIdSet.has(id));
-
-    if (missingGeometryIds.length || missingMeshIds.length) {
-        throw new Error(
-            "Face ID mismatch between face_mesh.json and 3d_geometry.json.\n" +
-            `Missing geometry IDs: ${missingGeometryIds.join(", ") || "none"}\n` +
-            `Missing mesh IDs: ${missingMeshIds.join(", ") || "none"}`
-        );
-    }
-
-    // --------------------------------------------------------
-    // DRAWING CONTEXT
-    // --------------------------------------------------------
-
-    function renderSimpleList(containerId, items, formatter) {
-        const container = $(containerId);
-
-        if (!items || !items.length) {
-            container.innerHTML = `<div class="muted">No records available.</div>`;
-            return;
-        }
-
-        container.innerHTML = items.map(formatter).join("");
-    }
-
-    function renderDrawingContext() {
-
-        renderSimpleList(
-            "dimensionList",
-            drawingData.dimensions || [],
-            item => `
-                <div class="link-card">
-                    <div class="link-title">
-                        ${escapeHTML(item.value ?? "Unspecified")}
-                        · ${escapeHTML(item.type ?? "dimension")}
-                    </div>
-                    <div class="link-description">
-                        View: ${escapeHTML(item.view ?? "—")}
-                        <br>
-                        Confidence: ${displayValue(item.confidence)}
-                    </div>
-                </div>
-            `
-        );
-
-        renderSimpleList(
-            "gdtList",
-            drawingData.gdt_annotations || [],
-            item => `
-                <div class="link-card">
-                    <div class="link-title">
-                        ${escapeHTML(item.type || item.symbol || "GD&T annotation")}
-                    </div>
-                    <div class="link-description">
-                        ${escapeHTML(item.description || JSON.stringify(item))}
-                    </div>
-                </div>
-            `
-        );
-
-        renderSimpleList(
-            "notesList",
-            drawingData.manufacturing_notes || [],
-            note => `
-                <div class="link-card">
-                    <div class="link-description">${escapeHTML(note)}</div>
-                </div>
-            `
-        );
-
-        renderSimpleList(
-            "textList",
-            drawingData.text_annotations || [],
-            item => `
-                <div class="link-card">
-                    <div class="link-title">${escapeHTML(item.text || "Text annotation")}</div>
-                    <div class="link-description">
-                        Location: ${escapeHTML(item.location || "—")}
-                        <br>
-                        Confidence: ${displayValue(item.confidence)}
-                    </div>
-                </div>
-            `
-        );
-
-        renderSimpleList(
-            "uncertaintyList",
-            drawingData.uncertainties || [],
-            item => `
-                <div class="link-card">
-                    <div class="link-description">${escapeHTML(item)}</div>
-                </div>
-            `
-        );
-    }
-
-    // --------------------------------------------------------
-    // DRAWING FEATURE HELPERS
-    // --------------------------------------------------------
-
-    function getCandidateFaceIds(item) {
-        if (!item?.correspondence) return [];
-
-        const ids = new Set();
-
-        for (const candidate of item.correspondence.candidates || []) {
-            for (const faceId of candidate.source_face_ids || []) {
-                const id = Number(faceId);
-
-                if (faceById.has(id)) ids.add(id);
-            }
-        }
-
-        return [...ids].sort((a, b) => a - b);
-    }
-
-    function statusClass(status) {
-        const value = String(status || "").toLowerCase();
-
-        if (value.includes("ambiguous")) return "ambiguous";
-        if (value.includes("unmatched")) return "unmatched";
-        if (value.includes("supported")) return "supported";
-
-        return "";
-    }
-
-    // --------------------------------------------------------
-    // THREE.JS SCENE
-    // --------------------------------------------------------
-
-    const canvas = $("viewer");
-    const viewport = document.querySelector(".viewport");
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#111923");
-
-    const camera = new THREE.PerspectiveCamera(
-        42,
-        1,
-        0.001,
-        100000
-    );
-
-    // STEP model coordinates use Z as the vertical axis.
-    camera.up.set(0, 0, 1);
-
-    const renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: true,
-        alpha: false
-    });
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
-    controls.screenSpacePanning = true;
-    controls.enablePan = true;
-    controls.enableZoom = true;
-    controls.enableRotate = true;
-
-    scene.add(
-        new THREE.HemisphereLight(0xffffff, 0x536477, 2.0)
-    );
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
-    keyLight.position.set(60, -70, 100);
-    scene.add(keyLight);
-
-    const fillLight = new THREE.DirectionalLight(0xb6d5f3, 1.0);
-    fillLight.position.set(-60, 40, -20);
-    scene.add(fillLight);
-
-    const rimLight = new THREE.DirectionalLight(0xffffff, 0.6);
-    rimLight.position.set(0, 80, 60);
-    scene.add(rimLight);
-
-    // --------------------------------------------------------
-    // MODEL FACE MESHES
-    // --------------------------------------------------------
-
-    const faceMeshes = new Map();
-    const raycastObjects = [];
-
-    const baseColor = new THREE.Color("#7895b2");
-    const selectedColor = new THREE.Color("#ffd166");
-    const candidateColor = new THREE.Color("#f4a261");
-    const hoverColor = new THREE.Color("#8ed1fc");
-
-    for (const faceRecord of meshData.faces) {
-
-        const faceId = Number(faceRecord.face_id);
-
-        if (!Array.isArray(faceRecord.vertices) ||
-            !Array.isArray(faceRecord.triangles)) {
-            throw new Error(`Invalid mesh data for Face ${faceId}.`);
-        }
-
-        const positions = faceRecord.vertices.flat();
-        const indices = faceRecord.triangles.flat();
-
-        if (!positions.length || !indices.length) {
-            throw new Error(`Face ${faceId} contains no triangles.`);
-        }
-
-        const faceGeometry = new THREE.BufferGeometry();
-
-        faceGeometry.setAttribute(
-            "position",
-            new THREE.Float32BufferAttribute(positions, 3)
-        );
-
-        faceGeometry.setIndex(indices);
-        faceGeometry.computeVertexNormals();
-
-        const material = new THREE.MeshStandardMaterial({
-            color: baseColor,
-            roughness: 0.62,
-            metalness: 0.12,
-            side: THREE.DoubleSide
-        });
-
-        const mesh = new THREE.Mesh(faceGeometry, material);
-
-        mesh.userData.faceId = faceId;
-
-        faceMeshes.set(faceId, mesh);
-        raycastObjects.push(mesh);
-        scene.add(mesh);
-    }
-
-    // --------------------------------------------------------
-    // CENTER MODEL AND CAMERA
-    // --------------------------------------------------------
-
-    const fullBounds = new THREE.Box3();
-
-    for (const mesh of raycastObjects) {
-        fullBounds.expandByObject(mesh);
-    }
-
-    const modelCenter = fullBounds.getCenter(new THREE.Vector3());
-    const modelSize = fullBounds.getSize(new THREE.Vector3());
-
-    const modelRadius = Math.max(
-        modelSize.length() / 2,
-        0.001
-    );
-
-    // Move the solid to the scene origin without changing
-    // the original geometry or face IDs.
-    for (const mesh of raycastObjects) {
-        mesh.position.sub(modelCenter);
-    }
-
-    const initialViewDirection = new THREE.Vector3(
-        1.8, -2.2, 1.7
-    ).normalize();
-
-    function fitCamera() {
-        const width = viewport.clientWidth;
-        const height = viewport.clientHeight;
-
-        if (!width || !height) return;
-
-        const verticalFov = THREE.MathUtils.degToRad(camera.fov);
-
-        const horizontalFov = 2 * Math.atan(
-            Math.tan(verticalFov / 2) * (width / height)
-        );
-
-        const limitingFov = Math.min(verticalFov, horizontalFov);
-
-        const distance =
-            (modelRadius / Math.sin(limitingFov / 2)) * 1.25;
-
-        camera.position.copy(
-            initialViewDirection.clone().multiplyScalar(distance)
-        );
-
-        camera.near = Math.max(modelRadius / 1000, 0.0001);
-        camera.far = modelRadius * 1000;
-
-        camera.updateProjectionMatrix();
-
-        controls.target.set(0, 0, 0);
-        controls.update();
-    }
-
-    function resizeViewer() {
-        const width = viewport.clientWidth;
-        const height = viewport.clientHeight;
-
-        if (!width || !height) return;
-
-        renderer.setSize(width, height, false);
-
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-    }
-
-    // --------------------------------------------------------
-    // SELECTION STATE
-    // --------------------------------------------------------
-
-    let selectedFaceId = null;
-    let selectedDrawingId = null;
-    let hoveredFaceId = null;
-    let wireframeEnabled = false;
-
-    function resetFaceColors() {
-
-        for (const [faceId, mesh] of faceMeshes) {
-
-            let color = baseColor;
-
-            if (selectedDrawingId) {
-                const item = featureItems.find(
-                    feature => feature.id === selectedDrawingId
-                );
-
-                if (getCandidateFaceIds(item).includes(faceId)) {
-                    color = candidateColor;
-                }
-            }
-
-            if (faceId === selectedFaceId) {
-                color = selectedColor;
-            }
-
-            if (faceId === hoveredFaceId && faceId !== selectedFaceId) {
-                color = hoverColor;
-            }
-
-            mesh.material.color.copy(color);
-            mesh.material.wireframe = wireframeEnabled;
-        }
-    }
-
-    // --------------------------------------------------------
-    // INSPECTOR: FACE SELECTION
-    // --------------------------------------------------------
-
-    function renderFaceInspector(faceId) {
-
-        const face = faceById.get(faceId);
-
-        if (!face) return;
-
-        const linkedSemantic = semanticByFace.get(faceId) || [];
-        const neighbors = face.adjacent_faces || [];
-
-        let html = `
-            <div class="section">
-                <div class="section-title">Selected B-Rep face</div>
-
-                <div class="link-card">
-                    <div class="link-title">Face ${faceId}</div>
-                    <div class="link-description">
-                        ${escapeHTML(face.surface_type || "Unknown")} surface
-                    </div>
-                </div>
-
-                ${row("Surface type", displayValue(face.surface_type))}
-                ${row("Area", displayValue(face.area))}
-                ${row("Centroid", pointText(face.centroid))}
-                ${row("Orientation", displayValue(face.orientation))}
-                ${row("Boundary loops", displayValue(face.boundary_loop_count, 0))}
-                ${row("Edge count", displayValue(face.edge_count, 0))}
-            </div>
-        `;
-
-        const parameters = face.surface_parameters || {};
-
-        if (Object.keys(parameters).length) {
-            let parameterRows = "";
-
-            for (const [key, value] of Object.entries(parameters)) {
-                parameterRows += row(
-                    key.replaceAll("_", " "),
-                    displayValue(value)
-                );
-            }
-
-            html += section("Surface parameters", parameterRows);
-        }
-
-        html += section(
-            "Adjacent faces",
-            neighbors.length
-                ? `<div>${neighbors.map(id =>
-                    `<button class="face-chip" data-face="${Number(id)}">Face ${Number(id)}</button>`
-                  ).join("")}</div>`
-                : `<div class="muted">No adjacency data.</div>`
-        );
-
-        // Semantic feature links
-        if (linkedSemantic.length) {
-
-            const cards = linkedSemantic.map(feature => `
-                <div class="link-card">
-                    <div class="link-title">
-                        ${escapeHTML(feature.feature_id)} ·
-                        ${escapeHTML(feature.feature_type)}
-                    </div>
-
-                    <div class="link-description">
-                        Recognition: ${escapeHTML(feature.recognition_status || "—")}
-                        <br>
-                        Rule match score: ${displayValue(feature.rule_match_score)}
-                        <br>
-                        Source faces: ${(feature.source_face_ids || []).join(", ")}
-                    </div>
-                </div>
-            `).join("");
-
-            html += section("Recognized 3D features", cards);
-
-        } else {
-
-            html += section(
-                "Recognized 3D features",
-                `<div class="muted">No semantic feature candidate includes this face.</div>`
-            );
-        }
-
-        // Find every drawing mapping candidate referencing this face.
-        const linkedMappings = [];
-
-        for (const item of featureItems) {
-            const candidates = item.correspondence?.candidates || [];
-
-            for (const candidate of candidates) {
-                const candidateFaces = (candidate.source_face_ids || []).map(Number);
-
-                if (candidateFaces.includes(faceId)) {
-                    linkedMappings.push({ item, candidate });
-                }
-            }
-        }
-
-        if (linkedMappings.length) {
-
-            const cards = linkedMappings.map(link => `
-                <div class="link-card">
-                    <div class="link-title">
-                        ${escapeHTML(link.item.id)} ·
-                        ${escapeHTML(link.item.type)}
-                    </div>
-
-                    <div class="link-description">
-                        ${escapeHTML(link.item.description)}
-                        <br><br>
-                        CAD candidate: ${escapeHTML(link.candidate.cad_feature_id)}
-                        <br>
-                        Support score: ${displayValue(link.candidate.context_score)}
-                        <br>
-                        Decision: ${escapeHTML(link.item.correspondence.decision)}
-                    </div>
-
-                    <button class="face-chip" data-drawing="${escapeHTML(link.item.id)}">
-                        Inspect drawing mapping
-                    </button>
-                </div>
-            `).join("");
-
-            html += section("Drawing correspondences", cards);
-
-        } else {
-
-            html += section(
-                "Drawing correspondences",
-                `<div class="muted">No drawing correspondence currently references this face.</div>`
-            );
-        }
-
-        $("inspector").innerHTML = html;
-
-        bindInspectorButtons();
-    }
-
-    // --------------------------------------------------------
-    // INSPECTOR: DRAWING FEATURE SELECTION
-    // --------------------------------------------------------
-
-    function renderDrawingInspector(item) {
-
-        const correspondence = item.correspondence;
-        const candidateIds = getCandidateFaceIds(item);
-
-        let html = `
-            <div class="section">
-                <div class="section-title">Drawing annotation</div>
-
-                <div class="link-card">
-                    <div class="link-title">
-                        ${escapeHTML(item.id)} · ${escapeHTML(item.type)}
-                    </div>
-
-                    <div class="link-description">
-                        ${escapeHTML(item.description || "No description")}
-                    </div>
-                </div>
-
-                ${row("Drawing view", displayValue(item.view))}
-                ${row("Recognition confidence", displayValue(item.confidence))}
-            </div>
-        `;
-
-        if (!correspondence) {
-
-            html += section(
-                "CAD mapping",
-                `<div class="muted">No correspondence record exists for this drawing feature.</div>`
-            );
-
-        } else {
-
-            html += `
-                <div class="section">
-                    <div class="section-title">Mapping assessment</div>
-
-                    ${row("Decision", displayValue(correspondence.decision))}
-                    ${row("Status", displayValue(correspondence.status))}
-                    ${row("Candidate count", displayValue(correspondence.candidate_count, 0))}
-                    ${row("Best support score", displayValue(correspondence.ranking?.best_score))}
-                    ${row("Score margin", displayValue(correspondence.ranking?.score_margin))}
-
-                    <div class="link-description">
-                        ${escapeHTML(correspondence.decision_reason || "")}
-                    </div>
-                </div>
-            `;
-        }
-
-        html += section(
-            "Candidate B-Rep faces",
-            candidateIds.length
-                ? `<div>${candidateIds.map(id =>
-                    `<button class="face-chip" data-face="${id}">Face ${id}</button>`
-                  ).join("")}</div>`
-                : `<div class="muted">No candidate faces are currently linked.</div>`
-        );
-
-        if (correspondence?.candidates?.length) {
-
-            const cards = correspondence.candidates.map(candidate => `
-                <div class="link-card">
-                    <div class="link-title">
-                        ${escapeHTML(candidate.cad_feature_id)} ·
-                        ${escapeHTML(candidate.cad_feature_type)}
-                    </div>
-
-                    <div class="link-description">
-                        Support score: ${displayValue(candidate.context_score)}
-                        <br>
-                        Candidate faces: ${(candidate.source_face_ids || []).join(", ")}
-                        <br>
-                        Candidate status: ${escapeHTML(candidate.original_candidate_status || "—")}
-                    </div>
-                </div>
-            `).join("");
-
-            html += section("Candidate details", cards);
-        }
-
-        if (correspondence?.group_analysis) {
-            html += section(
-                "Group analysis",
-                `
-                    ${row("Group supported", displayValue(correspondence.group_analysis.supported))}
-                    <div class="link-description">
-                        ${escapeHTML(correspondence.group_analysis.reason || "")}
-                    </div>
-                `
-            );
-        }
-
-        $("inspector").innerHTML = html;
-
-        bindInspectorButtons();
-    }
-
-    // --------------------------------------------------------
-    // INSPECTOR BUTTON EVENTS
-    // --------------------------------------------------------
-
-    function bindInspectorButtons() {
-
-        document.querySelectorAll("[data-face]").forEach(button => {
-            button.addEventListener("click", () => {
-                selectFace(Number(button.dataset.face));
-            });
-        });
-
-        document.querySelectorAll("[data-drawing]").forEach(button => {
-            button.addEventListener("click", () => {
-                selectDrawingFeature(button.dataset.drawing);
-            });
-        });
-    }
-
-    // --------------------------------------------------------
-    // SELECTION ACTIONS
-    // --------------------------------------------------------
-
-    function selectFace(faceId) {
-
-        if (!faceById.has(faceId)) return;
-
-        selectedFaceId = faceId;
-        selectedDrawingId = null;
-
-        resetFaceColors();
-        renderFaceInspector(faceId);
-        updateFeatureList();
-
-        headerStatus.textContent = `Selected Face ${faceId}`;
-    }
-
-    function selectDrawingFeature(featureId) {
-
-        const item = featureItems.find(
-            feature => feature.id === featureId
-        );
-
-        if (!item) return;
-
-        selectedDrawingId = featureId;
-        selectedFaceId = null;
-
-        resetFaceColors();
-        renderDrawingInspector(item);
-        updateFeatureList();
-
-        const count = getCandidateFaceIds(item).length;
-
-        headerStatus.textContent =
-            `${featureId} · ${count} candidate faces`;
-    }
-
-    function clearSelection() {
-
-        selectedFaceId = null;
-        selectedDrawingId = null;
-        hoveredFaceId = null;
-
-        resetFaceColors();
-        updateFeatureList();
-
-        $("inspector").innerHTML = `
-            <div class="empty-state">
-                Select a face on the 3D model or select a drawing feature
-                to inspect its CAD candidates.
-            </div>
-        `;
-
-        headerStatus.textContent =
-            `${meshData.face_count} STEP faces loaded`;
-    }
-
-    // --------------------------------------------------------
-    // DRAWING FEATURE LIST
-    // --------------------------------------------------------
-
-    function updateFeatureList() {
-
-        const container = $("featureList");
-
-        container.innerHTML = featureItems.map(item => {
-
-            const decision =
-                item.correspondence?.decision || "not assessed";
-
-            const candidateCount =
-                getCandidateFaceIds(item).length;
-
-            return `
-                <button
-                    class="feature-item ${selectedDrawingId === item.id ? "active" : ""}"
-                    data-feature="${escapeHTML(item.id)}"
-                >
-                    <div class="feature-name">
-                        ${escapeHTML(item.id)} · ${escapeHTML(item.type)}
-                    </div>
-
-                    <div class="feature-sub">
-                        ${escapeHTML(item.description || "No description")}
-                    </div>
-
-                    <span class="status ${statusClass(decision)}">
-                        ${escapeHTML(decision)}
-                    </span>
-
-                    <div class="feature-sub">
-                        ${candidateCount} candidate face(s)
-                    </div>
-                </button>
-            `;
-        }).join("");
-
-        container.querySelectorAll("[data-feature]").forEach(button => {
-            button.addEventListener("click", () => {
-                selectDrawingFeature(button.dataset.feature);
-            });
-        });
-    }
-
-    // --------------------------------------------------------
-    // RAYCASTING: CLICK AND HOVER REAL STEP FACES
-    // --------------------------------------------------------
-
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-
-    function getIntersectedFace(event) {
-
-        const rect = canvas.getBoundingClientRect();
-
-        if (!rect.width || !rect.height) return null;
-
-        pointer.x =
-            ((event.clientX - rect.left) / rect.width) * 2 - 1;
-
-        pointer.y =
-            -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
-        raycaster.setFromCamera(pointer, camera);
-
-        const hits = raycaster.intersectObjects(raycastObjects, false);
-
-        if (!hits.length) return null;
-
-        return hits[0].object.userData.faceId;
-    }
-
-    // Do not interpret an orbit/pan drag as a face click.
-    let pointerDownPosition = null;
-
-    canvas.addEventListener("pointerdown", event => {
-        pointerDownPosition = {
-            x: event.clientX,
-            y: event.clientY
-        };
-    });
-
-    canvas.addEventListener("pointerup", event => {
-
-        if (!pointerDownPosition) return;
-
-        const dx = event.clientX - pointerDownPosition.x;
-        const dy = event.clientY - pointerDownPosition.y;
-
-        pointerDownPosition = null;
-
-        if (Math.hypot(dx, dy) > 5) return;
-
-        if (event.button !== 0) return;
-
-        const faceId = getIntersectedFace(event);
-
-        if (faceId !== null) {
-            selectFace(faceId);
-        }
-    });
-
-    canvas.addEventListener("pointermove", event => {
-
-        if (pointerDownPosition) return;
-
-        const faceId = getIntersectedFace(event);
-
-        if (faceId !== hoveredFaceId) {
-            hoveredFaceId = faceId;
-            resetFaceColors();
-        }
-
-        canvas.style.cursor =
-            faceId === null ? "default" : "pointer";
-    });
-
-    canvas.addEventListener("pointerleave", () => {
-        hoveredFaceId = null;
-        resetFaceColors();
-        canvas.style.cursor = "default";
-    });
-
-    // --------------------------------------------------------
-    // TOOLBAR
-    // --------------------------------------------------------
-
-    $("clearSelection").addEventListener("click", clearSelection);
-
-    $("resetView").addEventListener("click", () => {
-        fitCamera();
-        headerStatus.textContent = "Camera view reset";
-    });
-
-    $("toggleWireframe").addEventListener("click", () => {
-
-        wireframeEnabled = !wireframeEnabled;
-
-        resetFaceColors();
-
-        $("toggleWireframe").textContent =
-            wireframeEnabled ? "Solid view" : "Wireframe";
-    });
-
-    // --------------------------------------------------------
-    // MODEL METADATA
-    // --------------------------------------------------------
-
-    const metadata = geometryData.model_metadata || {};
-
-    $("modelInfo").innerHTML = `
-        <div><strong>${escapeHTML(metadata.source_file || "STEP model")}</strong></div>
-        <div>Faces: <strong>${displayValue(metadata.face_count, 0)}</strong></div>
-        <div>Edges: <strong>${displayValue(metadata.edge_count, 0)}</strong></div>
-        <div>Vertices: <strong>${displayValue(metadata.vertex_count, 0)}</strong></div>
-        <div>Units: ${escapeHTML(metadata.coordinate_units || "Unspecified")}</div>
-        <div>Semantic features: ${semanticFeatures.length}</div>
-        <div>Drawing mappings: ${correspondences.length}</div>
-    `;
-
-    // --------------------------------------------------------
-    // RESIZE AND ANIMATION
-    // --------------------------------------------------------
-
-    const resizeObserver = new ResizeObserver(() => {
-        resizeViewer();
-    });
-
-    resizeObserver.observe(viewport);
-
-    resizeViewer();
-    fitCamera();
-
-    function animate() {
-        requestAnimationFrame(animate);
-
-        controls.update();
-        renderer.render(scene, camera);
-    }
-
-    animate();
-
-    // --------------------------------------------------------
-    // INITIALIZE CONTEXT AND HIDE LOADING OVERLAY
-    // --------------------------------------------------------
-
-    renderDrawingContext();
-    updateFeatureList();
-
-    $("inspector").innerHTML = `
-        <div class="empty-state">
-            Select a face on the 3D model or select a drawing feature
-            to inspect its CAD candidates.
-        </div>
-    `;
-
-    headerStatus.textContent =
-        `${meshData.face_count} STEP faces loaded · ` +
-        `${featureItems.length} drawing features/mappings`;
-
-    loadingElement.style.display = "none";
-
-    console.log("CAD viewer initialized successfully.");
-    console.log("STEP faces:", meshData.face_count);
-    console.log("Drawing features and mappings:", featureItems.length);
-    console.log("Semantic features:", semanticFeatures.length);
-}
-
-// ============================================================
-// START AND ERROR HANDLING
-// ============================================================
-
 main().catch(showError);
-
 </script>
-#ddddddd
-
 </body>
 </html>
