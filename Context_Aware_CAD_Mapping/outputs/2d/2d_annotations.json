@@ -1,180 +1,615 @@
 {
     "drawing_metadata": {
         "part_name": "EJERCICIO 59 ONSHAPE",
-        "material": null,
+        "material": "",
         "units": "MILLIMETERS",
         "scale": "1:1",
-        "projection_method": "FIRST ANGLE PROJECTION",
-        "sheet_size": "A4",
-        "sheet_number": "1 of 1",
-        "drawn_by": "JUAN DAVID CRUZ CRUZ",
-        "date": "2025-09-08",
-        "confidence": 0.98
+        "projection_method": "FIRST ANGLE PROJECTION"
     },
     "views": [
         {
-            "name": "Front",
-            "scale": "1:1",
-            "confidence": 0.99
+            "annotation_id": "VIEW_001",
+            "type": "view",
+            "description": "Front view",
+            "view": "Front",
+            "confidence": 0.98,
+            "bounding_box": {
+                "x_min": 100,
+                "y_min": 70,
+                "x_max": 340,
+                "y_max": 390
+            },
+            "localization_confidence": 0.9
         },
         {
-            "name": "Top",
-            "scale": "1:1",
-            "confidence": 0.99
+            "annotation_id": "VIEW_002",
+            "type": "view",
+            "description": "Top view",
+            "view": "Top",
+            "confidence": 0.98,
+            "bounding_box": {
+                "x_min": 380,
+                "y_min": 300,
+                "x_max": 530,
+                "y_max": 570
+            },
+            "localization_confidence": 0.9
         },
         {
-            "name": "Left",
-            "scale": "1:1",
-            "confidence": 0.99
+            "annotation_id": "VIEW_003",
+            "type": "view",
+            "description": "Left view",
+            "view": "Left",
+            "confidence": 0.98,
+            "bounding_box": {
+                "x_min": 660,
+                "y_min": 80,
+                "x_max": 810,
+                "y_max": 390
+            },
+            "localization_confidence": 0.9
         },
         {
-            "name": "Isometric",
-            "scale": "1:1",
-            "confidence": 0.99
+            "annotation_id": "VIEW_004",
+            "type": "view",
+            "description": "Isometric view",
+            "view": "Isometric",
+            "confidence": 0.99,
+            "bounding_box": {
+                "x_min": 100,
+                "y_min": 590,
+                "x_max": 290,
+                "y_max": 910
+            },
+            "localization_confidence": 0.95
         }
     ],
     "geometric_features": [
         {
+            "annotation_id": "GEO_001",
             "type": "hole",
-            "description": "Through hole in each upright lug",
-            "diameter": "Ø14",
+            "description": "Through hole diameter 14",
             "view": "Front",
-            "confidence": 0.95
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 215.0,
+                "y_min": 175.0,
+                "x_max": 265.0,
+                "y_max": 235.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
         },
         {
-            "type": "cylinder",
-            "description": "Two upright cylindrical lugs (rounded tops)",
-            "view": "Front, Isometric",
-            "confidence": 0.9
-        },
-        {
+            "annotation_id": "GEO_002",
             "type": "fillet",
-            "description": "Rounded top of lugs",
-            "radius": "R12,5",
+            "description": "Rounded top of lug radius 12.5",
             "view": "Front",
-            "confidence": 0.95
+            "confidence": 0.9,
+            "bounding_box": {
+                "x_min": 200.0,
+                "y_min": 150.0,
+                "x_max": 285.0,
+                "y_max": 230.0
+            },
+            "localization_confidence": 0.8,
+            "localization_status": "localized"
         },
         {
+            "annotation_id": "GEO_003",
             "type": "slot",
-            "description": "Notch/slot at bottom of base (width 5)",
-            "view": "Front, Isometric",
-            "confidence": 0.85
+            "description": "Bottom notch / slot in base",
+            "view": "Front",
+            "confidence": 0.8,
+            "bounding_box": {
+                "x_min": 180.0,
+                "y_min": 290.0,
+                "x_max": 245.0,
+                "y_max": 320.0
+            },
+            "localization_confidence": 0.7,
+            "localization_status": "localized"
         },
         {
+            "annotation_id": "GEO_004",
             "type": "boss",
-            "description": "Rectangular base plate with two raised lugs",
+            "description": "Base plate",
+            "view": "Front",
+            "confidence": 0.85,
+            "bounding_box": {
+                "x_min": 180.0,
+                "y_min": 255.0,
+                "x_max": 285.0,
+                "y_max": 320.0
+            },
+            "localization_confidence": 0.75,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "GEO_005",
+            "type": "cylinder",
+            "description": "Lug with hole (left)",
             "view": "Isometric",
-            "confidence": 0.85
+            "confidence": 0.9,
+            "bounding_box": {
+                "x_min": 120.0,
+                "y_min": 595.0,
+                "x_max": 210.0,
+                "y_max": 740.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "GEO_006",
+            "type": "cylinder",
+            "description": "Lug with hole (right)",
+            "view": "Isometric",
+            "confidence": 0.9,
+            "bounding_box": {
+                "x_min": 195.0,
+                "y_min": 655.0,
+                "x_max": 280.0,
+                "y_max": 810.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "GEO_007",
+            "type": "pocket",
+            "description": "U-shaped cutout",
+            "view": "Left",
+            "confidence": 0.85,
+            "bounding_box": {
+                "x_min": 665.0,
+                "y_min": 145.0,
+                "x_max": 805.0,
+                "y_max": 255.0
+            },
+            "localization_confidence": 0.8,
+            "localization_status": "localized"
         }
     ],
     "dimensions": [
         {
+            "annotation_id": "DIM_001",
+            "type": "linear",
             "value": "19",
-            "type": "linear",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.97,
+            "bounding_box": {
+                "x_min": 190.0,
+                "y_min": 75.0,
+                "x_max": 215.0,
+                "y_max": 95.0
+            },
+            "localization_confidence": 0.9,
+            "localization_status": "localized"
         },
         {
+            "annotation_id": "DIM_002",
+            "type": "linear",
             "value": "12",
-            "type": "linear",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.97,
+            "bounding_box": {
+                "x_min": 255.0,
+                "y_min": 75.0,
+                "x_max": 278.0,
+                "y_max": 95.0
+            },
+            "localization_confidence": 0.9,
+            "localization_status": "localized"
         },
         {
-            "value": "R12,5",
+            "annotation_id": "DIM_003",
             "type": "radius",
+            "value": "R12,5",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.96,
+            "bounding_box": {
+                "x_min": 100.0,
+                "y_min": 105.0,
+                "x_max": 145.0,
+                "y_max": 140.0
+            },
+            "localization_confidence": 0.9,
+            "localization_status": "localized"
         },
         {
-            "value": "Ø14",
+            "annotation_id": "DIM_004",
             "type": "diameter",
+            "value": "Ø14",
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.96,
+            "bounding_box": {
+                "x_min": 300.0,
+                "y_min": 115.0,
+                "x_max": 335.0,
+                "y_max": 145.0
+            },
+            "localization_confidence": 0.9,
+            "localization_status": "localized"
         },
         {
+            "annotation_id": "DIM_005",
+            "type": "linear",
             "value": "11",
-            "type": "linear",
             "view": "Front",
-            "confidence": 0.95
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 128.0,
+                "y_min": 215.0,
+                "x_max": 145.0,
+                "y_max": 255.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
         },
         {
+            "annotation_id": "DIM_006",
+            "type": "linear",
             "value": "7,5",
-            "type": "linear",
             "view": "Front",
-            "confidence": 0.95
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 118.0,
+                "y_min": 250.0,
+                "x_max": 138.0,
+                "y_max": 290.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
         },
         {
+            "annotation_id": "DIM_007",
+            "type": "linear",
             "value": "5",
-            "type": "linear",
             "view": "Front",
-            "confidence": 0.95
+            "confidence": 0.93,
+            "bounding_box": {
+                "x_min": 180.0,
+                "y_min": 295.0,
+                "x_max": 195.0,
+                "y_max": 315.0
+            },
+            "localization_confidence": 0.8,
+            "localization_status": "localized"
         },
         {
+            "annotation_id": "DIM_008",
+            "type": "linear",
             "value": "20",
-            "type": "linear",
             "view": "Top",
-            "confidence": 0.95
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 380.0,
+                "y_min": 390.0,
+                "x_max": 400.0,
+                "y_max": 430.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
         },
         {
+            "annotation_id": "DIM_009",
+            "type": "linear",
             "value": "10",
-            "type": "linear",
             "view": "Top",
-            "confidence": 0.95
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 380.0,
+                "y_min": 460.0,
+                "x_max": 400.0,
+                "y_max": 495.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
         },
         {
-            "value": "40",
+            "annotation_id": "DIM_010",
             "type": "linear",
+            "value": "40",
             "view": "Left",
-            "confidence": 0.97
+            "confidence": 0.96,
+            "bounding_box": {
+                "x_min": 725.0,
+                "y_min": 75.0,
+                "x_max": 750.0,
+                "y_max": 95.0
+            },
+            "localization_confidence": 0.9,
+            "localization_status": "localized"
         }
     ],
     "gdt_annotations": [],
     "text_annotations": [
         {
-            "text": "UNLESS OTHERWISE SPECIFIED, DIMENSIONS ARE IN MILLIMETERS",
-            "location": "title block",
-            "confidence": 0.98
+            "annotation_id": "TXT_001",
+            "type": "view_label",
+            "value": "Front 1:1",
+            "view": "Front",
+            "confidence": 0.98,
+            "bounding_box": {
+                "x_min": 210.0,
+                "y_min": 335.0,
+                "x_max": 255.0,
+                "y_max": 385.0
+            },
+            "localization_confidence": 0.9,
+            "localization_status": "localized"
         },
         {
-            "text": "ANGULAR = ± °",
-            "location": "title block",
-            "confidence": 0.9
+            "annotation_id": "TXT_002",
+            "type": "view_label",
+            "value": "Top 1:1",
+            "view": "Top",
+            "confidence": 0.98,
+            "bounding_box": {
+                "x_min": 460.0,
+                "y_min": 530.0,
+                "x_max": 500.0,
+                "y_max": 575.0
+            },
+            "localization_confidence": 0.9,
+            "localization_status": "localized"
         },
         {
-            "text": "SURFACE FINISH",
-            "location": "title block",
-            "confidence": 0.9
+            "annotation_id": "TXT_003",
+            "type": "view_label",
+            "value": "Left 1:1",
+            "view": "Left",
+            "confidence": 0.98,
+            "bounding_box": {
+                "x_min": 720.0,
+                "y_min": 335.0,
+                "x_max": 760.0,
+                "y_max": 385.0
+            },
+            "localization_confidence": 0.9,
+            "localization_status": "localized"
         },
         {
-            "text": "DO NOT SCALE DRAWING",
-            "location": "title block",
-            "confidence": 0.98
+            "annotation_id": "TXT_004",
+            "type": "view_label",
+            "value": "Isometric 1:1",
+            "view": "Isometric",
+            "confidence": 0.98,
+            "bounding_box": {
+                "x_min": 155.0,
+                "y_min": 865.0,
+                "x_max": 235.0,
+                "y_max": 910.0
+            },
+            "localization_confidence": 0.9,
+            "localization_status": "localized"
         },
         {
-            "text": "BREAK ALL SHARP EDGES AND REMOVE BURRS",
-            "location": "title block",
-            "confidence": 0.98
+            "annotation_id": "TXT_005",
+            "type": "title",
+            "value": "EJERCICIO 59 ONSHAPE",
+            "view": "Title block",
+            "confidence": 0.99,
+            "bounding_box": {
+                "x_min": 755.0,
+                "y_min": 845.0,
+                "x_max": 915.0,
+                "y_max": 865.0
+            },
+            "localization_confidence": 0.95,
+            "localization_status": "localized"
         },
         {
-            "text": "FIRST ANGLE PROJECTION",
-            "location": "title block",
-            "confidence": 0.98
+            "annotation_id": "TXT_006",
+            "type": "title_block_field",
+            "value": "SIZE A4",
+            "view": "Title block",
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 705.0,
+                "y_min": 905.0,
+                "x_max": 730.0,
+                "y_max": 925.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "TXT_007",
+            "type": "title_block_field",
+            "value": "SCALE 1:1",
+            "view": "Title block",
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 725.0,
+                "y_min": 930.0,
+                "x_max": 750.0,
+                "y_max": 945.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "TXT_008",
+            "type": "title_block_field",
+            "value": "SHEET 1 of 1",
+            "view": "Title block",
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 910.0,
+                "y_min": 930.0,
+                "x_max": 950.0,
+                "y_max": 945.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "TXT_009",
+            "type": "title_block_field",
+            "value": "DRAWN JUAN DAVID CRUZ CRUZ",
+            "view": "Title block",
+            "confidence": 0.9,
+            "bounding_box": {
+                "x_min": 575.0,
+                "y_min": 800.0,
+                "x_max": 615.0,
+                "y_max": 825.0
+            },
+            "localization_confidence": 0.8,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "TXT_010",
+            "type": "title_block_field",
+            "value": "DATE 2025-09-08",
+            "view": "Title block",
+            "confidence": 0.9,
+            "bounding_box": {
+                "x_min": 670.0,
+                "y_min": 805.0,
+                "x_max": 695.0,
+                "y_max": 818.0
+            },
+            "localization_confidence": 0.8,
+            "localization_status": "localized"
         }
     ],
     "manufacturing_notes": [
-        "BREAK ALL SHARP EDGES AND REMOVE BURRS",
-        "DO NOT SCALE DRAWING",
-        "UNLESS OTHERWISE SPECIFIED, DIMENSIONS ARE IN MILLIMETERS"
+        {
+            "annotation_id": "NOTE_001",
+            "type": "note",
+            "value": "UNLESS OTHERWISE SPECIFIED, DIMENSIONS ARE IN MILLIMETERS",
+            "view": "Title block",
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 425.0,
+                "y_min": 775.0,
+                "x_max": 520.0,
+                "y_max": 795.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "NOTE_002",
+            "type": "note",
+            "value": "ANGULAR = ± °",
+            "view": "Title block",
+            "confidence": 0.9,
+            "bounding_box": {
+                "x_min": 475.0,
+                "y_min": 808.0,
+                "x_max": 510.0,
+                "y_max": 818.0
+            },
+            "localization_confidence": 0.8,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "NOTE_003",
+            "type": "note",
+            "value": "SURFACE FINISH",
+            "view": "Title block",
+            "confidence": 0.9,
+            "bounding_box": {
+                "x_min": 425.0,
+                "y_min": 833.0,
+                "x_max": 475.0,
+                "y_max": 845.0
+            },
+            "localization_confidence": 0.8,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "NOTE_004",
+            "type": "note",
+            "value": "DO NOT SCALE DRAWING",
+            "view": "Title block",
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 435.0,
+                "y_min": 863.0,
+                "x_max": 515.0,
+                "y_max": 875.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "NOTE_005",
+            "type": "note",
+            "value": "BREAK ALL SHARP EDGES AND REMOVE BURRS",
+            "view": "Title block",
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 435.0,
+                "y_min": 882.0,
+                "x_max": 515.0,
+                "y_max": 898.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
+        },
+        {
+            "annotation_id": "NOTE_006",
+            "type": "note",
+            "value": "FIRST ANGLE PROJECTION",
+            "view": "Title block",
+            "confidence": 0.95,
+            "bounding_box": {
+                "x_min": 435.0,
+                "y_min": 905.0,
+                "x_max": 515.0,
+                "y_max": 917.0
+            },
+            "localization_confidence": 0.85,
+            "localization_status": "localized"
+        }
     ],
     "uncertainties": [
-        "Material field in title block is empty",
-        "Finish field in title block is empty",
-        "Angular tolerance value after 'ANGULAR = ±' is blank",
-        "No GD&T feature control frames present in the drawing",
-        "Surface finish symbol shown but no specific value given",
-        "Decimal separator uses comma (e.g., R12,5; 7,5)"
+        "Material and finish fields in title block are empty.",
+        "No GD&T feature control frames present in the drawing.",
+        "Bounding boxes are estimated from visual layout and may have minor offsets."
     ],
+    "spatial_localization_metadata": {
+        "coordinate_system": "normalized_0_to_1000",
+        "origin": "top_left",
+        "bounding_box_format": "x_min_y_min_x_max_y_max",
+        "statistics": {
+            "total_annotations": 33,
+            "localized_annotations": 33,
+            "unlocalized_annotations": 0,
+            "categories": {
+                "geometric_features": {
+                    "total": 7,
+                    "localized": 7,
+                    "unlocalized": 0
+                },
+                "dimensions": {
+                    "total": 10,
+                    "localized": 10,
+                    "unlocalized": 0
+                },
+                "gdt_annotations": {
+                    "total": 0,
+                    "localized": 0,
+                    "unlocalized": 0
+                },
+                "text_annotations": {
+                    "total": 10,
+                    "localized": 10,
+                    "unlocalized": 0
+                },
+                "manufacturing_notes": {
+                    "total": 6,
+                    "localized": 6,
+                    "unlocalized": 0
+                }
+            }
+        }
+    },
     "processing_metadata": {
         "source_file": "drawing.png",
         "recognition_model": "Inkling-2-Mini",
