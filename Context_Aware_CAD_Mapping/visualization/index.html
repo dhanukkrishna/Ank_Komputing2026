@@ -166,11 +166,17 @@ header {
     position: relative;
     min-width: 0;
     min-height: 0;
-    background:
-        radial-gradient(ellipse at center, #202d3c 0%, #111923 75%);
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at center,
+        #202d3c 0%,
+        #111923 75%
+    );
 }
 
 #viewer {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     display: block;
@@ -532,14 +538,31 @@ const camera = new THREE.PerspectiveCamera(
 camera.up.set(0, 0, 1);
 camera.position.set(75, -90, 75);
 
+const viewport = document.querySelector(".viewport");
+
 const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
     alpha: false
 });
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
+
+// Do not write fixed dimensions into the canvas CSS.
+function resizeViewer() {
+    const width = viewport.clientWidth;
+    const height = viewport.clientHeight;
+
+    if (!width || !height) return;
+
+    renderer.setSize(width, height, false);
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+}
+
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -626,15 +649,36 @@ for (const mesh of raycastObjects) {
 
 controls.target.set(0, 0, 0);
 
-camera.position.set(
-    maxDimension * 1.8,
-    -maxDimension * 2.2,
-    maxDimension * 1.7
+const boundingSphere = fullBounds.getBoundingSphere(
+    new THREE.Sphere()
 );
 
-camera.near = Math.max(maxDimension / 1000, 0.001);
-camera.far = maxDimension * 100;
+const modelRadius = Math.max(boundingSphere.radius, 0.001);
+
+const viewDirection = new THREE.Vector3(
+    1.8, -2.2, 1.7
+).normalize();
+
+const verticalFov = THREE.MathUtils.degToRad(camera.fov);
+const horizontalFov = 2 * Math.atan(
+    Math.tan(verticalFov / 2) * camera.aspect
+);
+
+const limitingFov = Math.min(verticalFov, horizontalFov);
+
+const cameraDistance =
+    (modelRadius / Math.sin(limitingFov / 2)) * 1.15;
+
+camera.position.copy(
+    viewDirection.multiplyScalar(cameraDistance)
+);
+
+camera.near = Math.max(modelRadius / 1000, 0.001);
+camera.far = modelRadius * 100;
+
 camera.updateProjectionMatrix();
+
+controls.target.set(0, 0, 0);
 controls.update();
 
 // ------------------------------------------------------------
@@ -1171,7 +1215,12 @@ function resizeViewer() {
     renderer.setSize(width, height);
 }
 
-window.addEventListener("resize", resizeViewer);
+const resizeObserver = new ResizeObserver(() => {
+    resizeViewer();
+});
+
+resizeObserver.observe(viewport);
+resizeViewer();
 
 function animate() {
     requestAnimationFrame(animate);
