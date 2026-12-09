@@ -2,3 +2,5 @@ Pillow
 requests
 python-dotenv
 cadquery-ocp
+
+#- Drawing-linked PMI: the original 2D drawing is also available, and selecting an annotation connects it to the corresponding 3D geometry.
