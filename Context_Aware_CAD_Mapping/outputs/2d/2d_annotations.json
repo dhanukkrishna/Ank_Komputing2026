@@ -14,136 +14,128 @@
         "drawing_number": null,
         "revision": null,
         "weight": null,
-        "finish": null
+        "confidence": 0.97
     },
     "views": [
         {
             "name": "Front",
             "scale": "1:1",
-            "type": "orthographic",
             "confidence": 0.99
         },
         {
             "name": "Top",
             "scale": "1:1",
-            "type": "orthographic",
             "confidence": 0.99
         },
         {
             "name": "Left",
             "scale": "1:1",
-            "type": "orthographic",
             "confidence": 0.99
         },
         {
             "name": "Isometric",
             "scale": "1:1",
-            "type": "isometric",
             "confidence": 0.99
         }
     ],
     "geometric_features": [
         {
             "type": "hole",
-            "description": "Through hole in upright lug, diameter Ø14 (two lugs shown in isometric)",
+            "description": "Through hole in upright lug (cylindrical boss), diameter 14",
             "view": "Front",
             "confidence": 0.95
         },
         {
             "type": "cylinder",
-            "description": "Rounded top of upright lug, radius R12,5",
+            "description": "Two upright rounded lugs/bosses with concentric holes (seen in isometric)",
+            "view": "Isometric",
+            "confidence": 0.9
+        },
+        {
+            "type": "fillet",
+            "description": "Rounded top of lug, radius 12.5",
             "view": "Front",
             "confidence": 0.95
         },
         {
             "type": "slot",
-            "description": "Central notch/slot at bottom of base (gap between the two lugs)",
-            "view": "Front",
-            "confidence": 0.85
+            "description": "Central notch/slot cut into the base (visible in isometric and front step)",
+            "view": "Isometric",
+            "confidence": 0.8
         },
         {
             "type": "boss",
-            "description": "Two upright lugs/bosses rising from base plate, each with rounded top and hole",
+            "description": "Rectangular base plate supporting two lugs",
             "view": "Isometric",
             "confidence": 0.9
         },
         {
-            "type": "base",
-            "description": "Rectangular base plate with stepped notch on one side",
-            "view": "Isometric",
-            "confidence": 0.9
+            "type": "chamfer",
+            "description": null,
+            "view": null,
+            "confidence": 0.0
         }
     ],
     "dimensions": [
         {
-            "text": "19",
+            "value": "19",
             "type": "linear",
-            "value": 19,
             "view": "Front",
-            "confidence": 0.95
+            "confidence": 0.98
         },
         {
-            "text": "12",
+            "value": "12",
             "type": "linear",
-            "value": 12,
             "view": "Front",
-            "confidence": 0.95
+            "confidence": 0.98
         },
         {
-            "text": "R12,5",
+            "value": "R12,5",
             "type": "radius",
-            "value": 12.5,
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.98
         },
         {
-            "text": "Ø14",
+            "value": "Ø14",
             "type": "diameter",
-            "value": 14,
             "view": "Front",
-            "confidence": 0.97
+            "confidence": 0.98
         },
         {
-            "text": "11",
+            "value": "11",
             "type": "linear",
-            "value": 11,
             "view": "Front",
-            "confidence": 0.9
-        },
-        {
-            "text": "7,5",
-            "type": "linear",
-            "value": 7.5,
-            "view": "Front",
-            "confidence": 0.9
-        },
-        {
-            "text": "5",
-            "type": "linear",
-            "value": 5,
-            "view": "Front",
-            "confidence": 0.9
-        },
-        {
-            "text": "20",
-            "type": "linear",
-            "value": 20,
-            "view": "Top",
             "confidence": 0.95
         },
         {
-            "text": "10",
+            "value": "7,5",
             "type": "linear",
-            "value": 10,
-            "view": "Top",
+            "view": "Front",
             "confidence": 0.95
         },
         {
-            "text": "40",
+            "value": "5",
             "type": "linear",
-            "value": 40,
+            "view": "Front",
+            "confidence": 0.95
+        },
+        {
+            "value": "20",
+            "type": "linear",
+            "view": "Top",
+            "confidence": 0.98
+        },
+        {
+            "value": "10",
+            "type": "linear",
+            "view": "Top",
+            "confidence": 0.98
+        },
+        {
+            "value": "40",
+            "type": "linear",
             "view": "Left",
-            "confidence": 0.95
+            "confidence": 0.98
         }
     ],
     "gdt_annotations": [],
@@ -159,7 +151,7 @@
             "confidence": 0.95
         },
         {
-            "text": "SURFACE FINISH (symbol)",
+            "text": "SURFACE FINISH (generic symbol)",
             "location": "title block",
             "confidence": 0.9
         },
@@ -182,15 +174,15 @@
     "manufacturing_notes": [
         "BREAK ALL SHARP EDGES AND REMOVE BURRS",
         "DO NOT SCALE DRAWING",
-        "DIMENSIONS ARE IN MILLIMETERS (unless otherwise specified)"
+        "DIMENSIONS ARE IN MILLIMETERS UNLESS OTHERWISE SPECIFIED"
     ],
     "uncertainties": [
         "Material field in title block is empty.",
         "Finish field in title block is empty.",
-        "Angular tolerance value after 'ANGULAR = ±' is blank.",
-        "Exact association of vertical dimensions 11, 7,5 and 5 in the Front view to specific features is partially inferred.",
-        "No GD&T feature control frames or datum references are visible in the drawing.",
-        "Surface finish symbol in title block has no numeric value specified."
+        "No GD&T feature control frames or datum references are present.",
+        "Decimal separator uses comma (e.g., R12,5 and 7,5).",
+        "Exact interpretation of the 5 and 7,5 / 11 vertical dimensions (base step and notch depth) is inferred from view geometry.",
+        "Surface finish value not specified beyond generic symbol."
     ],
     "processing_metadata": {
         "source_file": "drawing.png",

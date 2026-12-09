@@ -4,6 +4,8 @@
         "coordinate_units": "STEP native units; not inferred by this module",
         "face_count": 18,
         "edge_count": 48,
+        "vertex_count": 32,
+        "boundary_loop_count": 22,
         "adjacency_count": 46
     },
     "recognition_method": "rule_based_semantic_geometry_topology",
