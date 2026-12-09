@@ -1,0 +1,328 @@
+{
+    "source_geometry": {
+        "source_file": "model.STEP",
+        "coordinate_units": "STEP native units; not inferred by this module",
+        "face_count": 18,
+        "edge_count": 48,
+        "adjacency_count": 46
+    },
+    "recognition_method": "parallel_planar_faces_and_topology",
+    "summary": {
+        "planar_face_count": 12,
+        "slot_candidate_count": 5
+    },
+    "features": [
+        {
+            "feature_id": "SLOT_CANDIDATE_4_6",
+            "feature_type": "slot_or_groove_candidate",
+            "source_face_ids": [
+                4,
+                6
+            ],
+            "parameters": {
+                "estimated_width": 40.0,
+                "width_unit": "STEP native units; not inferred by this module",
+                "reference_normal": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -1.0
+                }
+            },
+            "topology": {
+                "common_connecting_face_ids": [
+                    3,
+                    7,
+                    9
+                ]
+            },
+            "geometric_evidence": {
+                "parallelism": 1.0,
+                "connecting_face_count": 3,
+                "connecting_faces": [
+                    {
+                        "face_id": 3,
+                        "area": 299.9999999999999,
+                        "normal": {
+                            "x": -1.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "perpendicularity": 0.0
+                    },
+                    {
+                        "face_id": 7,
+                        "area": 479.9999999999999,
+                        "normal": {
+                            "x": 0.0,
+                            "y": 1.0,
+                            "z": 0.0
+                        },
+                        "perpendicularity": 0.0
+                    },
+                    {
+                        "face_id": 9,
+                        "area": 200.0,
+                        "normal": {
+                            "x": 1.0,
+                            "y": -0.0,
+                            "z": 0.0
+                        },
+                        "perpendicularity": 0.0
+                    }
+                ]
+            },
+            "candidate_score": 1.0,
+            "recognition_status": "candidate_requires_validation",
+            "possible_interpretations": [
+                "slot",
+                "groove",
+                "notch",
+                "channel"
+            ],
+            "recognition_notes": [
+                "Two approximately parallel planar faces detected.",
+                "A common perpendicular planar neighbor was detected.",
+                "Width is estimated from the separation of the two planes.",
+                "Further boundary and solid analysis is required to distinguish a slot from a groove or notch."
+            ]
+        },
+        {
+            "feature_id": "SLOT_CANDIDATE_8_10",
+            "feature_type": "slot_or_groove_candidate",
+            "source_face_ids": [
+                8,
+                10
+            ],
+            "parameters": {
+                "estimated_width": 7.5,
+                "width_unit": "STEP native units; not inferred by this module",
+                "reference_normal": {
+                    "x": 0.0,
+                    "y": 1.0,
+                    "z": 0.0
+                }
+            },
+            "topology": {
+                "common_connecting_face_ids": [
+                    3,
+                    4,
+                    6
+                ]
+            },
+            "geometric_evidence": {
+                "parallelism": 1.0,
+                "connecting_face_count": 3,
+                "connecting_faces": [
+                    {
+                        "face_id": 3,
+                        "area": 299.9999999999999,
+                        "normal": {
+                            "x": -1.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "perpendicularity": 0.0
+                    },
+                    {
+                        "face_id": 4,
+                        "area": 658.9988860358033,
+                        "normal": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": -1.0
+                        },
+                        "perpendicularity": 0.0
+                    },
+                    {
+                        "face_id": 6,
+                        "area": 658.9988860358033,
+                        "normal": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 1.0
+                        },
+                        "perpendicularity": 0.0
+                    }
+                ]
+            },
+            "candidate_score": 1.0,
+            "recognition_status": "candidate_requires_validation",
+            "possible_interpretations": [
+                "slot",
+                "groove",
+                "notch",
+                "channel"
+            ],
+            "recognition_notes": [
+                "Two approximately parallel planar faces detected.",
+                "A common perpendicular planar neighbor was detected.",
+                "Width is estimated from the separation of the two planes.",
+                "Further boundary and solid analysis is required to distinguish a slot from a groove or notch."
+            ]
+        },
+        {
+            "feature_id": "SLOT_CANDIDATE_4_16",
+            "feature_type": "slot_or_groove_candidate",
+            "source_face_ids": [
+                4,
+                16
+            ],
+            "parameters": {
+                "estimated_width": 10.0,
+                "width_unit": "STEP native units; not inferred by this module",
+                "reference_normal": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -1.0
+                }
+            },
+            "topology": {
+                "common_connecting_face_ids": [
+                    15
+                ]
+            },
+            "geometric_evidence": {
+                "parallelism": 1.0,
+                "connecting_face_count": 1,
+                "connecting_faces": [
+                    {
+                        "face_id": 15,
+                        "area": 109.99999999999999,
+                        "normal": {
+                            "x": -1.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "perpendicularity": 0.0
+                    }
+                ]
+            },
+            "candidate_score": 0.825,
+            "recognition_status": "candidate_requires_validation",
+            "possible_interpretations": [
+                "slot",
+                "groove",
+                "notch",
+                "channel"
+            ],
+            "recognition_notes": [
+                "Two approximately parallel planar faces detected.",
+                "A common perpendicular planar neighbor was detected.",
+                "Width is estimated from the separation of the two planes.",
+                "Further boundary and solid analysis is required to distinguish a slot from a groove or notch."
+            ]
+        },
+        {
+            "feature_id": "SLOT_CANDIDATE_6_13",
+            "feature_type": "slot_or_groove_candidate",
+            "source_face_ids": [
+                6,
+                13
+            ],
+            "parameters": {
+                "estimated_width": 10.0,
+                "width_unit": "STEP native units; not inferred by this module",
+                "reference_normal": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 1.0
+                }
+            },
+            "topology": {
+                "common_connecting_face_ids": [
+                    11
+                ]
+            },
+            "geometric_evidence": {
+                "parallelism": 1.0,
+                "connecting_face_count": 1,
+                "connecting_faces": [
+                    {
+                        "face_id": 11,
+                        "area": 109.99999999999999,
+                        "normal": {
+                            "x": -1.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "perpendicularity": 0.0
+                    }
+                ]
+            },
+            "candidate_score": 0.825,
+            "recognition_status": "candidate_requires_validation",
+            "possible_interpretations": [
+                "slot",
+                "groove",
+                "notch",
+                "channel"
+            ],
+            "recognition_notes": [
+                "Two approximately parallel planar faces detected.",
+                "A common perpendicular planar neighbor was detected.",
+                "Width is estimated from the separation of the two planes.",
+                "Further boundary and solid analysis is required to distinguish a slot from a groove or notch."
+            ]
+        },
+        {
+            "feature_id": "SLOT_CANDIDATE_7_10",
+            "feature_type": "slot_or_groove_candidate",
+            "source_face_ids": [
+                7,
+                10
+            ],
+            "parameters": {
+                "estimated_width": 5.000000000000001,
+                "width_unit": "STEP native units; not inferred by this module",
+                "reference_normal": {
+                    "x": 0.0,
+                    "y": 1.0,
+                    "z": 0.0
+                }
+            },
+            "topology": {
+                "common_connecting_face_ids": [
+                    9
+                ]
+            },
+            "geometric_evidence": {
+                "parallelism": 1.0,
+                "connecting_face_count": 1,
+                "connecting_faces": [
+                    {
+                        "face_id": 9,
+                        "area": 200.0,
+                        "normal": {
+                            "x": 1.0,
+                            "y": -0.0,
+                            "z": 0.0
+                        },
+                        "perpendicularity": 0.0
+                    }
+                ]
+            },
+            "candidate_score": 0.825,
+            "recognition_status": "candidate_requires_validation",
+            "possible_interpretations": [
+                "slot",
+                "groove",
+                "notch",
+                "channel"
+            ],
+            "recognition_notes": [
+                "Two approximately parallel planar faces detected.",
+                "A common perpendicular planar neighbor was detected.",
+                "Width is estimated from the separation of the two planes.",
+                "Further boundary and solid analysis is required to distinguish a slot from a groove or notch."
+            ]
+        }
+    ],
+    "recognition_notes": [
+        "Candidates are not confirmed slots.",
+        "The recognizer does not assume a fixed slot width.",
+        "The recognizer does not assume a fixed global orientation.",
+        "STEP native units are preserved.",
+        "Candidate scores are heuristic, not calibrated probabilities.",
+        "Some slots may not be detected by this initial planar-face method."
+    ]
+}
