@@ -8,7 +8,9 @@ from src.recognition_3d.geometry_extractor import recognize_features
 from src.recognition_3d.semantic_feature_recognizer import (
     recognize_semantic_features
 )
-
+from src.recognition_3d.slot_recognizer import (
+    recognize_slot_candidates
+)
 
 # ============================================================
 # PROJECT CONFIGURATION
@@ -40,6 +42,9 @@ OUTPUT_SEMANTIC_FEATURES = (
     PROJECT_ROOT / "outputs" / "3d" / "semantic_features.json"
 )
 
+OUTPUT_SLOT_CANDIDATES = (
+    PROJECT_ROOT / "outputs" / "3d" / "slot_candidates.json"
+)
 
 # ============================================================
 # INPUT VALIDATION
@@ -134,6 +139,35 @@ for feature in semantic_features["features"]:
         f"Faces: {feature['source_face_ids']} | "
         f"Rule score: {feature['rule_match_score']}"
     )
+
+# ============================================================
+# STEP 6: SLOT RECOGNITION
+# ============================================================
+
+print("\n[STEP 6] SLOT RECOGNITION")
+
+slot_results = recognize_slot_candidates(
+    geometry_data,
+    OUTPUT_SLOT_CANDIDATES
+)
+
+print("\nDetected slot/groove candidates:")
+
+for feature in slot_results["features"]:
+
+    print(
+        f"  {feature['feature_id']} | "
+        f"Faces: {feature['source_face_ids']} | "
+        f"Estimated width: "
+        f"{feature['parameters']['estimated_width']:.3f} | "
+        f"Score: {feature['candidate_score']}"
+    )
+
+print(
+    "Total slot candidates:",
+    slot_results["summary"]["slot_candidate_count"]
+)
+
 
 
 # ============================================================
