@@ -1,0 +1,1301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Context-Aware CAD Mapping</title>
+
+<style>
+:root {
+  --bg:#0b1120;
+  --panel:#141e30;
+  --panel2:#1b2940;
+  --border:#2c3b55;
+  --text:#e8eef8;
+  --muted:#9aabc2;
+  --blue:#70a5ff;
+  --green:#50d6a0;
+  --yellow:#f2c969;
+  --red:#ff8585;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Segoe UI,Arial,sans-serif;
+}
+
+header {
+  padding:22px 28px;
+  background:#101a2c;
+  border-bottom:1px solid var(--border);
+}
+
+header h1 { margin:0 0 5px; font-size:23px; }
+header p { margin:0; color:var(--muted); font-size:13px; }
+
+main { padding:20px; max-width:1700px; margin:auto; }
+
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.metric,.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+
+.metric { padding:15px; }
+.metric small { color:var(--muted); }
+.metric strong { display:block; font-size:25px; margin-top:5px; }
+
+.dashboard {
+  display:grid;
+  grid-template-columns:1fr 1.35fr 1fr;
+  gap:14px;
+  align-items:start;
+}
+
+.panel {
+  padding:15px;
+  margin-bottom:14px;
+  min-width:0;
+}
+
+h2 { font-size:16px; margin:0 0 13px; }
+h3 { font-size:14px; margin:12px 0 7px; }
+
+.muted,.small { color:var(--muted); }
+.small { font-size:12px; }
+
+#drawing {
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
+  background:white;
+  border-radius:7px;
+}
+
+.feature-list {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  max-height:450px;
+  overflow:auto;
+}
+
+.feature-button {
+  width:100%;
+  text-align:left;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:10px;
+  cursor:pointer;
+}
+
+.feature-button.active {
+  border-color:var(--blue);
+  background:#233b5d;
+}
+
+button {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:7px 10px;
+  border-radius:6px;
+  cursor:pointer;
+  margin:3px;
+}
+
+button:hover { border-color:var(--blue); }
+
+.badge {
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:20px;
+  background:#293952;
+  font-size:11px;
+  margin:3px 0;
+}
+
+.good { color:var(--green); }
+.warning { color:var(--yellow); }
+.bad { color:var(--red); }
+
+#topology {
+  width:100%;
+  height:420px;
+  background:#0d1728;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+
+.face-node { cursor:pointer; }
+.face-node:hover { stroke:white; stroke-width:3; }
+.face-node.selected { stroke:white; stroke-width:4; }
+
+.edge {
+  stroke:#536782;
+  stroke-width:1.2;
+  opacity:.65;
+}
+
+.details {
+  background:var(--panel2);
+  padding:10px;
+  border-radius:7px;
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-bottom:10px;
+}
+
+.tab.active {
+  background:#29466d;
+  border-color:var(--blue);
+}
+
+pre {
+  background:#0b1423;
+  color:#cbd8e9;
+  padding:10px;
+  border-radius:7px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  max-height:300px;
+  overflow:auto;
+  font-size:11px;
+}
+
+select {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:8px;
+  border-radius:6px;
+  width:100%;
+}
+
+.row {
+  padding:9px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.row:last-child { border:0; }
+
+@media(max-width:1100px) {
+  .dashboard { grid-template-columns:1fr 1fr; }
+  .dashboard section:last-child { grid-column:1/-1; }
+}
+
+@media(max-width:700px) {
+  .dashboard { grid-template-columns:1fr; }
+  .dashboard section:last-child { grid-column:auto; }
+  .metrics { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Context-Aware CAD Mapping</h1>
+  <p>Interactive 2D PMI recognition · 3D B-Rep feature recognition · Context-aware correspondence</p>
+</header>
+
+<main>
+
+<div class="metrics">
+  <div class="metric">
+    <small>2D Features</small>
+    <strong id="metric2d">—</strong>
+  </div>
+  <div class="metric">
+    <small>3D Faces</small>
+    <strong id="metricFaces">—</strong>
+  </div>
+  <div class="metric">
+    <small>Candidate Pairs</small>
+    <strong id="metricCandidates">—</strong>
+  </div>
+  <div class="metric">
+    <small>Ambiguous</small>
+    <strong id="metricAmbiguous">—</strong>
+  </div>
+  <div class="metric">
+    <small>Unmatched</small>
+    <strong id="metricUnmatched">—</strong>
+  </div>
+</div>
+
+<div class="dashboard">
+
+<!-- LEFT COLUMN -->
+<section>
+
+<div class="panel">
+  <h2>2D Engineering Drawing</h2>
+  <img id="drawing"
+       src="../datasets/drawings_2d/drawing.png"
+       alt="Engineering drawing">
+
+  <p id="drawingInfo" class="small">Loading drawing metadata...</p>
+</div>
+
+<div class="panel">
+  <h2>Recognized 2D Features</h2>
+  <div id="featureList" class="feature-list"></div>
+</div>
+
+<div class="panel">
+  <h2>PMI Information</h2>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="dimensions">Dimensions</button>
+    <button class="tab" data-tab="gdt">GD&T</button>
+    <button class="tab" data-tab="text">Annotations</button>
+    <button class="tab" data-tab="notes">Notes</button>
+    <button class="tab" data-tab="uncertainties">Uncertainties</button>
+  </div>
+
+  <div id="pmiContent"></div>
+</div>
+
+</section>
+
+<!-- CENTER COLUMN -->
+<section>
+
+<div class="panel">
+  <h2>3D B-Rep Topology Visualization</h2>
+  <p class="small">
+    Interactive face-centroid and adjacency representation.
+    This is a topology map, not a shaded CAD solid.
+  </p>
+
+  <svg id="topology" viewBox="0 0 700 420"></svg>
+
+  <p id="faceHint" class="small">
+    Select a drawing feature or a face to inspect it.
+  </p>
+</div>
+
+<div class="panel">
+  <h2>3D Feature Recognition</h2>
+  <div id="feature3d"></div>
+</div>
+
+<div class="panel">
+  <h2>Pipeline Status</h2>
+  <div id="pipelineStatus"></div>
+</div>
+
+</section>
+
+<!-- RIGHT COLUMN -->
+<section>
+
+<div class="panel">
+  <h2>2D–3D Correspondence</h2>
+  <p class="small">
+    Candidate matches, contextual evidence and mapping decisions.
+    Scores are heuristic indices, not probabilities.
+  </p>
+  <div id="mappingDetail">Select a 2D feature.</div>
+</div>
+
+<div class="panel">
+  <h2>Selected 3D Face</h2>
+  <div id="faceDetail" class="muted">No face selected.</div>
+</div>
+
+<div class="panel">
+  <h2>Confidence Assessment</h2>
+  <div id="confidenceDetail"></div>
+</div>
+
+<div class="panel">
+  <h2>JSON Data Inspector</h2>
+
+  <select id="rawSelector">
+    <option value="2d">2D Annotations</option>
+    <option value="geometry">3D Geometry</option>
+    <option value="semantic">Semantic Features</option>
+    <option value="manufacturing">Manufacturing Features</option>
+    <option value="slots">Slot Candidates</option>
+    <option value="candidates">Candidate Correspondences</option>
+    <option value="context">Context Reasoning</option>
+    <option value="correspondence">Final Correspondence</option>
+    <option value="confidence">Confidence Assessment</option>
+    <option value="normalized">Normalized Features</option>
+  </select>
+
+  <pre id="rawData">Loading...</pre>
+</div>
+
+</section>
+</div>
+
+</main>
+
+<script>
+
+// --------------------------------------------------
+// 1. DATA FILE LOCATIONS
+// --------------------------------------------------
+
+const paths = {
+  "2d": "../outputs/2d/2d_annotations.json",
+
+  geometry: "../outputs/3d/3d_geometry.json",
+  manufacturing: "../outputs/3d/manufacturing_features.json",
+  semantic: "../outputs/3d/semantic_features.json",
+  slots: "../outputs/3d/slot_candidates.json",
+
+  candidates: "../outputs/mapping/candidate_correspondences.json",
+  context: "../outputs/mapping/context_reasoning.json",
+  correspondence: "../outputs/mapping/final_correspondence.json",
+  confidence: "../outputs/mapping/confidence_assessment.json",
+  normalized: "../outputs/mapping/normalized_features.json"
+};
+
+const data = {};
+
+let selectedFeature = null;
+let selectedFace = null;
+let currentPMITab = "dimensions";
+
+const $ = id => document.getElementById(id);
+
+const asArray = value => Array.isArray(value) ? value : [];
+
+const asObject = value =>
+  value && typeof value === "object" ? value : {};
+
+const escapeHTML = value =>
+  String(value ?? "—").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+
+const formatJSON = value =>
+  JSON.stringify(value, null, 2);
+
+
+// --------------------------------------------------
+// 2. FLEXIBLE DATA ACCESS
+// --------------------------------------------------
+
+function get2DFeatures() {
+  const d = data["2d"] || {};
+
+  return asArray(
+    d.geometric_features ||
+    d.features ||
+    d.drawing_features
+  );
+}
+
+function getDimensions() {
+  const d = data["2d"] || {};
+
+  return asArray(
+    d.dimensions ||
+    d.dimension_annotations
+  );
+}
+
+function getFaces() {
+  const d = data.geometry || {};
+
+  return asArray(
+    d.faces ||
+    d.face_data ||
+    d.brep_faces
+  );
+}
+
+function getSemanticFeatures() {
+  const d = data.semantic || {};
+
+  return asArray(
+    d.semantic_features ||
+    d.features ||
+    d.candidates
+  );
+}
+
+function getDecisions() {
+  const d = data.correspondence || {};
+
+  return asArray(
+    d.features ||
+    d.decisions ||
+    d.correspondences
+  );
+}
+
+function getFeatureID(feature, index) {
+  return feature.id ||
+    feature.feature_id ||
+    feature.drawing_feature_id ||
+    `2D_FEATURE_${String(index + 1).padStart(3,"0")}`;
+}
+
+function getFaceID(face, index) {
+  return Number(
+    face.face_id ??
+    face.id ??
+    face.index ??
+    index + 1
+  );
+}
+
+function getCandidates(featureID) {
+  const decision = getDecisions().find(item =>
+    (item.drawing_feature_id ||
+     item.feature_id ||
+     item.id) === featureID
+  );
+
+  if (!decision) return [];
+
+  return asArray(
+    decision.candidates ||
+    decision.ranked_candidates ||
+    decision.alternatives
+  );
+}
+
+function getCandidateFaces(candidate) {
+  return asArray(
+    candidate.source_face_ids ||
+    candidate.face_ids ||
+    candidate.matched_face_ids ||
+    candidate.faces
+  ).map(Number);
+}
+
+
+// --------------------------------------------------
+// 3. STATUS DISPLAY
+// --------------------------------------------------
+
+function statusClass(status) {
+  const s = String(status || "").toLowerCase();
+
+  if (s.includes("support") || s.includes("match"))
+    return "good";
+
+  if (s.includes("ambig") ||
+      s.includes("candidate") ||
+      s.includes("unverified"))
+    return "warning";
+
+  return "bad";
+}
+
+function statusBadge(status) {
+  return `<span class="badge ${statusClass(status)}">
+    ${escapeHTML(status || "not specified")}
+  </span>`;
+}
+
+
+// --------------------------------------------------
+// 4. SELECT A 2D FEATURE
+// --------------------------------------------------
+
+function selectFeature(featureID) {
+
+  selectedFeature = featureID;
+  selectedFace = null;
+
+  renderFeatureList();
+  renderTopology();
+  renderMapping();
+  renderFaceDetail();
+}
+
+
+// --------------------------------------------------
+// 5. DRAWING FEATURE LIST
+// --------------------------------------------------
+
+function renderFeatureList() {
+
+  const features = get2DFeatures();
+
+  $("featureList").innerHTML = features.map((f, i) => {
+
+    const id = getFeatureID(f, i);
+
+    const decision = getDecisions().find(x =>
+      (x.drawing_feature_id ||
+       x.feature_id ||
+       x.id) === id
+    );
+
+    const status =
+      decision?.mapping_status ||
+      decision?.status ||
+      "not assessed";
+
+    return `
+      <button
+        class="feature-button ${selectedFeature === id ? "active" : ""}"
+        onclick="selectFeature('${escapeHTML(id)}')">
+
+        <b>${escapeHTML(id)}</b>
+        · ${escapeHTML(f.feature_type || f.type || "Feature")}
+
+        <div class="small">
+          ${escapeHTML(f.description || f.name || "")}
+        </div>
+
+        ${statusBadge(status)}
+
+      </button>
+    `;
+
+  }).join("") || "No 2D features found.";
+}
+
+
+// --------------------------------------------------
+// 6. 2D–3D MAPPING DETAILS
+// --------------------------------------------------
+
+function renderMapping() {
+
+  const features = get2DFeatures();
+
+  const index = features.findIndex((f, i) =>
+    getFeatureID(f, i) === selectedFeature
+  );
+
+  const feature = features[index];
+
+  if (!feature) {
+    $("mappingDetail").innerHTML =
+      "Select a drawing feature.";
+    return;
+  }
+
+  const decision = getDecisions().find(x =>
+    (x.drawing_feature_id ||
+     x.feature_id ||
+     x.id) === selectedFeature
+  );
+
+  const candidates = getCandidates(selectedFeature);
+
+  let html = `
+    <h3>${escapeHTML(selectedFeature)}</h3>
+
+    <p>
+      ${escapeHTML(feature.description || "No description")}
+    </p>
+
+    <div class="details">
+      <b>Feature type:</b>
+      ${escapeHTML(feature.feature_type || feature.type)}
+
+      <br>
+
+      <b>Drawing confidence:</b>
+      ${escapeHTML(feature.confidence ??
+                   feature.recognition_confidence ??
+                   "Not available")}
+
+      <br>
+
+      <b>Mapping status:</b>
+      ${statusBadge(decision?.mapping_status || decision?.status)}
+
+      <br>
+
+      <b>Candidate count:</b> ${candidates.length}
+    </div>
+  `;
+
+  if (decision?.decision_reason) {
+    html += `
+      <p class="small">
+        ${escapeHTML(decision.decision_reason)}
+      </p>
+    `;
+  }
+
+  html += `<h3>Candidate correspondences</h3>`;
+
+  if (!candidates.length) {
+    html += `<p class="muted">
+      No candidate correspondences available.
+    </p>`;
+  }
+
+  candidates.forEach((candidate, index) => {
+
+    const faces = getCandidateFaces(candidate);
+
+    const score =
+      candidate.context_scores?.overall_context_score ??
+      candidate.overall_context_score ??
+      candidate.score ??
+      "Not available";
+
+    html += `
+      <div class="details">
+
+        <b>
+          ${escapeHTML(
+            candidate.cad_feature_id ||
+            candidate.feature_id ||
+            `Candidate ${index + 1}`
+          )}
+        </b>
+
+        ${statusBadge(candidate.mapping_status ||
+                      candidate.status)}
+
+        <p class="small">
+          Type:
+          ${escapeHTML(candidate.cad_feature_type ||
+                       candidate.feature_type)}
+
+          <br>
+
+          Context score:
+          ${escapeHTML(score)}
+
+          <br>
+
+          Source faces:
+          ${escapeHTML(faces.join(", ") || "Not available")}
+        </p>
+
+        ${faces.map(face => `
+          <button onclick="selectFace(${face})">
+            Highlight face ${face}
+          </button>
+        `).join("")}
+
+        <details>
+          <summary>Evidence and context scores</summary>
+          <pre>${escapeHTML(formatJSON({
+            context_scores: candidate.context_scores,
+            evidence: candidate.evidence,
+            context_components: candidate.context_components
+          }))}</pre>
+        </details>
+
+      </div>
+    `;
+  });
+
+  $("mappingDetail").innerHTML = html;
+}
+
+
+// --------------------------------------------------
+// 7. INTERACTIVE B-REP TOPOLOGY MAP
+// --------------------------------------------------
+
+function selectFace(faceID) {
+
+  selectedFace = Number(faceID);
+
+  renderTopology();
+  renderFaceDetail();
+
+  const semantic = getSemanticFeatures().filter(f =>
+    asArray(
+      f.face_ids ||
+      f.source_face_ids ||
+      f.faces
+    ).map(Number).includes(selectedFace)
+  );
+
+  $("faceHint").textContent =
+    `Selected face ${selectedFace}. ` +
+    `${semantic.length} semantic feature record(s) reference this face.`;
+}
+
+
+function renderTopology() {
+
+  const svg = $("topology");
+  const faces = getFaces();
+
+  svg.innerHTML = "";
+
+  if (!faces.length) {
+    svg.innerHTML = `
+      <text x="350" y="210"
+        fill="#9aabc2"
+        text-anchor="middle">
+        No face data found.
+      </text>
+    `;
+    return;
+  }
+
+  const points = faces.map((face, i) => {
+
+    const c = face.centroid ||
+              face.center ||
+              face.center_of_mass ||
+              {};
+
+    return {
+      id: getFaceID(face, i),
+      face,
+      x: Number(Array.isArray(c) ? c[0] :
+                c.x ?? face.centroid_x ?? i) || 0,
+
+      y: Number(Array.isArray(c) ? c[1] :
+                c.y ?? face.centroid_y ?? 0) || 0
+    };
+  });
+
+  const minX = Math.min(...points.map(p => p.x));
+  const maxX = Math.max(...points.map(p => p.x));
+  const minY = Math.min(...points.map(p => p.y));
+  const maxY = Math.max(...points.map(p => p.y));
+
+  const X = x => 55 +
+    (x - minX) / (maxX - minX || 1) * 590;
+
+  const Y = y => 365 -
+    (y - minY) / (maxY - minY || 1) * 310;
+
+  const byID = new Map(points.map(p => [p.id, p]));
+
+  let lines = "";
+
+  points.forEach(p => {
+
+    const adjacent = asArray(
+      p.face.adjacent_faces ||
+      p.face.adjacent_face_ids ||
+      p.face.neighbors
+    ).map(Number);
+
+    adjacent.forEach(id => {
+
+      const q = byID.get(id);
+
+      if (q && p.id < q.id) {
+        lines += `
+          <line class="edge"
+            x1="${X(p.x)}" y1="${Y(p.y)}"
+            x2="${X(q.x)}" y2="${Y(q.y)}"/>
+        `;
+      }
+    });
+  });
+
+  const nodes = points.map(p => {
+
+    const linked = selectedFeature &&
+      getCandidates(selectedFeature).some(c =>
+        getCandidateFaces(c).includes(p.id)
+      );
+
+    const selected = selectedFace === p.id;
+
+    const type = String(
+      p.face.surface_type ||
+      p.face.surface ||
+      p.face.geometry_type ||
+      p.face.type ||
+      "face"
+    ).toLowerCase();
+
+    const color = type.includes("cyl") ? "#d69b55" :
+                  type.includes("plane") ? "#668fca" :
+                  "#9a82c5";
+
+    return `
+      <g>
+        <circle
+          class="face-node ${selected ? "selected" : ""}"
+          cx="${X(p.x)}"
+          cy="${Y(p.y)}"
+          r="${linked ? 13 : 9}"
+          fill="${color}"
+          onclick="selectFace(${p.id})">
+
+          <title>Face ${p.id}: ${escapeHTML(type)}</title>
+        </circle>
+
+        <text
+          x="${X(p.x)}"
+          y="${Y(p.y)-15}"
+          text-anchor="middle"
+          fill="#e8eef8"
+          font-size="11"
+          pointer-events="none">
+          ${p.id}
+        </text>
+      </g>
+    `;
+  }).join("");
+
+  svg.innerHTML = lines + nodes;
+}
+
+
+// --------------------------------------------------
+// 8. SELECTED FACE INFORMATION
+// --------------------------------------------------
+
+function renderFaceDetail() {
+
+  if (selectedFace === null) {
+    $("faceDetail").innerHTML = "No face selected.";
+    return;
+  }
+
+  const faces = getFaces();
+
+  const face = faces.find((f, i) =>
+    getFaceID(f, i) === selectedFace
+  );
+
+  if (!face) {
+    $("faceDetail").textContent =
+      `Face ${selectedFace} not found.`;
+    return;
+  }
+
+  const semantic = getSemanticFeatures().filter(f =>
+    asArray(
+      f.face_ids ||
+      f.source_face_ids ||
+      f.faces
+    ).map(Number).includes(selectedFace)
+  );
+
+  $("faceDetail").innerHTML = `
+    <h3>Face ${selectedFace}</h3>
+
+    <div class="details">
+      <b>Surface type:</b>
+      ${escapeHTML(face.surface_type ||
+                   face.surface ||
+                   face.geometry_type ||
+                   face.type)}
+
+      <br>
+
+      <b>Area:</b>
+      ${escapeHTML(face.area)}
+
+      <br>
+
+      <b>Centroid:</b>
+      ${escapeHTML(formatJSON(face.centroid || face.center))}
+
+      <br>
+
+      <b>Adjacent faces:</b>
+      ${escapeHTML(asArray(
+        face.adjacent_faces ||
+        face.adjacent_face_ids ||
+        face.neighbors
+      ).join(", "))}
+    </div>
+
+    <h3>Semantic feature relationships</h3>
+
+    ${semantic.length ? semantic.map(f => `
+      <div class="row">
+        <b>${escapeHTML(f.feature_id || f.id || f.feature_type)}</b>
+        <div class="small">
+          ${escapeHTML(f.feature_type || f.type)}
+          · Score:
+          ${escapeHTML(f.rule_score ??
+                       f.recognition_score ??
+                       "Not available")}
+        </div>
+      </div>
+    `).join("") : "No direct semantic feature relationship found."}
+  `;
+}
+
+
+// --------------------------------------------------
+// 9. PMI TABS
+// --------------------------------------------------
+
+function renderPMI(tab = currentPMITab) {
+
+  currentPMITab = tab;
+
+  document.querySelectorAll(".tab").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.tab === tab
+    );
+  });
+
+  const drawing = data["2d"] || {};
+
+  let items = [];
+
+  if (tab === "dimensions") {
+    items = asArray(drawing.dimensions);
+  }
+
+  if (tab === "gdt") {
+    items = asArray(
+      drawing.gdt_annotations ||
+      drawing["gd&t_annotations"] ||
+      drawing.geometric_tolerances
+    );
+  }
+
+  if (tab === "text") {
+    items = asArray(drawing.text_annotations);
+  }
+
+  if (tab === "notes") {
+    items = asArray(
+      drawing.manufacturing_notes ||
+      drawing.notes
+    );
+  }
+
+  if (tab === "uncertainties") {
+    items = asArray(drawing.uncertainties);
+  }
+
+  $("pmiContent").innerHTML = items.length
+    ? items.map((item, index) => `
+        <div class="row">
+          <b>
+            ${escapeHTML(
+              item.type ||
+              item.dimension_type ||
+              item.category ||
+              `Item ${index + 1}`
+            )}
+          </b>
+
+          <div>
+            ${escapeHTML(
+              item.value ||
+              item.text ||
+              item.description ||
+              item.symbol ||
+              ""
+            )}
+          </div>
+
+          <div class="small">
+            ${escapeHTML(item.view || "")}
+            ${item.confidence !== undefined
+              ? " · Confidence: " + escapeHTML(item.confidence)
+              : ""}
+          </div>
+        </div>
+      `).join("")
+    : `<p class="muted">No records available in this category.</p>`;
+}
+
+
+// --------------------------------------------------
+// 10. 3D FEATURE RECOGNITION
+// --------------------------------------------------
+
+function render3DFeatures() {
+
+  const semantic = getSemanticFeatures();
+
+  const manufacturing = asArray(
+    data.manufacturing?.manufacturing_features ||
+    data.manufacturing?.features ||
+    data.manufacturing?.candidates
+  );
+
+  const slots = asArray(
+    data.slots?.slot_candidates ||
+    data.slots?.candidates ||
+    data.slots?.features
+  );
+
+  const all = [
+    ...semantic,
+    ...manufacturing,
+    ...slots
+  ];
+
+  $("feature3d").innerHTML = `
+    <p class="small">
+      Semantic: ${semantic.length}
+      · Manufacturing: ${manufacturing.length}
+      · Slot candidates: ${slots.length}
+    </p>
+
+    ${all.map((f, index) => {
+
+      const faces = asArray(
+        f.face_ids ||
+        f.source_face_ids ||
+        f.faces
+      ).map(Number);
+
+      return `
+        <div class="row">
+
+          <b>
+            ${escapeHTML(
+              f.feature_id ||
+              f.id ||
+              f.feature_type ||
+              `3D candidate ${index+1}`
+            )}
+          </b>
+
+          ${statusBadge(
+            f.status ||
+            f.validation_status ||
+            "candidate"
+          )}
+
+          <div class="small">
+            ${escapeHTML(f.feature_type || f.type || "")}
+            <br>
+            Faces: ${escapeHTML(faces.join(", "))}
+            <br>
+            Score:
+            ${escapeHTML(
+              f.rule_score ??
+              f.recognition_score ??
+              f.confidence ??
+              "Not available"
+            )}
+          </div>
+
+          ${faces.map(id => `
+            <button onclick="selectFace(${id})">
+              Face ${id}
+            </button>
+          `).join("")}
+
+        </div>
+      `;
+    }).join("")}
+  `;
+}
+
+
+// --------------------------------------------------
+// 11. CONFIDENCE ASSESSMENT
+// --------------------------------------------------
+
+function renderConfidence() {
+
+  const confidence = data.confidence || {};
+
+  const summary = asObject(confidence.summary);
+
+  const assessments = asArray(
+    confidence.assessments ||
+    confidence.features ||
+    confidence.results
+  );
+
+  let html = Object.entries(summary).map(([key, value]) => `
+    <div class="details">
+      <b>${escapeHTML(key.replaceAll("_", " "))}</b>
+      <br>
+      ${escapeHTML(value)}
+    </div>
+  `).join("");
+
+  html += assessments.map(item => `
+    <div class="row">
+
+      <b>
+        ${escapeHTML(
+          item.drawing_feature_id ||
+          item.feature_id ||
+          "Feature"
+        )}
+      </b>
+
+      ${statusBadge(item.mapping_status || item.status)}
+
+      <details>
+        <summary>Confidence breakdown</summary>
+        <pre>${escapeHTML(formatJSON(item))}</pre>
+      </details>
+
+    </div>
+  `).join("");
+
+  $("confidenceDetail").innerHTML =
+    html || "No confidence assessment data found.";
+}
+
+
+// --------------------------------------------------
+// 12. PIPELINE STATUS
+// --------------------------------------------------
+
+function renderPipelineStatus() {
+
+  $("pipelineStatus").innerHTML =
+    Object.entries(paths).map(([key, path]) => `
+      <div class="row">
+
+        <b>${escapeHTML(key)}</b>
+
+        <span class="badge ${
+          data[key] ? "good" : "bad"
+        }">
+          ${data[key] ? "Loaded" : "Missing"}
+        </span>
+
+        <div class="small">
+          ${escapeHTML(path)}
+        </div>
+
+      </div>
+    `).join("");
+}
+
+
+// --------------------------------------------------
+// 13. LOAD JSON FILES
+// --------------------------------------------------
+
+async function loadDashboard() {
+
+  await Promise.all(
+    Object.entries(paths).map(async ([key, path]) => {
+
+      try {
+
+        const response = await fetch(path);
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        data[key] = await response.json();
+
+      } catch (error) {
+
+        console.error(
+          `Failed to load ${key}:`,
+          error
+        );
+
+      }
+    })
+  );
+
+  const features = get2DFeatures();
+  const faces = getFaces();
+
+  const summary = asObject(
+    data.correspondence?.summary
+  );
+
+  $("metric2d").textContent = features.length;
+  $("metricFaces").textContent = faces.length;
+
+  $("metricCandidates").textContent =
+    data.correspondence?.total_candidate_pairs ??
+    data.correspondence?.total_candidate_pairs_evaluated ??
+    summary.total_candidate_pairs ??
+    "—";
+
+  $("metricAmbiguous").textContent =
+    summary.ambiguous_features ?? "—";
+
+  $("metricUnmatched").textContent =
+    summary.unmatched_features ?? "—";
+
+  const metadata = asObject(
+    data["2d"]?.drawing_metadata
+  );
+
+  $("drawingInfo").textContent = [
+    metadata.part_name,
+    metadata.units,
+    metadata.scale,
+    metadata.projection
+  ].filter(Boolean).join(" · ") || "Drawing metadata loaded.";
+
+  renderFeatureList();
+  renderTopology();
+  renderMapping();
+  renderFaceDetail();
+  renderPMI();
+  render3DFeatures();
+  renderConfidence();
+  renderPipelineStatus();
+
+  $("rawData").textContent =
+    formatJSON(data[$("rawSelector").value] || {
+      error:"Data file not loaded."
+    });
+}
+
+
+// --------------------------------------------------
+// 14. INTERFACE EVENTS
+// --------------------------------------------------
+
+document.querySelectorAll(".tab").forEach(button => {
+
+  button.addEventListener("click", () => {
+    renderPMI(button.dataset.tab);
+  });
+
+});
+
+$("rawSelector").addEventListener("change", () => {
+
+  const key = $("rawSelector").value;
+
+  $("rawData").textContent = formatJSON(
+    data[key] || {
+      error:"File missing or not loaded."
+    }
+  );
+
+});
+
+
+// Start application
+loadDashboard();
+
+</script>
+
+</body>
+</html>
