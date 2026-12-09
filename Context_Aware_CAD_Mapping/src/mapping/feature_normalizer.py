@@ -110,23 +110,41 @@ def normalize_2d(drawing_data):
         description = feature.get("description")
 
         normalized_features.append({
-            "feature_id": f"2D_FEATURE_{index:03d}",
-            "source": "2d_drawing",
-            "feature_type": feature.get("type", "unknown"),
-            "description": description,
-            "view": feature.get("view"),
-            "recognition_confidence": feature.get("confidence"),
-            "parameters": {},
-            "evidence": {
-                "original_annotation": feature,
-                "extraction_method": "VLM_annotation"
-            },
-            "validation_status": (
-                "unusable_annotation"
-                if not description
-                else "unverified_annotation"
-            )
-        })
+    "feature_id": f"2D_FEATURE_{index:03d}",
+    "source": "2d_drawing",
+
+    # Preserve the original drawing annotation identity.
+    "source_annotation_id": feature.get("annotation_id"),
+
+    "feature_type": feature.get("type", "unknown"),
+    "description": description,
+    "view": feature.get("view"),
+
+    "recognition_confidence": feature.get("confidence"),
+
+    # Preserve drawing localization for the visual interface.
+    "bounding_box": feature.get("bounding_box"),
+    "localization_confidence": feature.get(
+        "localization_confidence"
+    ),
+    "localization_status": feature.get(
+        "localization_status",
+        "unlocalized"
+    ),
+
+    "parameters": {},
+
+    "evidence": {
+        "original_annotation": feature,
+        "extraction_method": "VLM_annotation"
+    },
+
+    "validation_status": (
+        "unusable_annotation"
+        if not description
+        else "unverified_annotation"
+    )
+})
 
     # --------------------------------------------------------
     # Dimensions
