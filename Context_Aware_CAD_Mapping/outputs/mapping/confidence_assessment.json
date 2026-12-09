@@ -12,9 +12,9 @@
         "note": "Do not compare dimensions until STEP units are verified."
     },
     "summary": {
-        "total_features": 6,
-        "strong_evidence_but_ambiguous": 3,
-        "strong_evidence_and_identifiability": 1,
+        "total_features": 7,
+        "strong_evidence_but_ambiguous": 5,
+        "strong_evidence_and_identifiability": 0,
         "moderate_or_unresolved": 0,
         "limited_evidence": 0,
         "not_assessable": 2
@@ -94,17 +94,17 @@
         },
         {
             "drawing_feature_id": "2D_FEATURE_002",
-            "drawing_feature_type": "cylinder",
-            "correspondence_decision": "supported_candidate_group",
+            "drawing_feature_type": "fillet",
+            "correspondence_decision": "ambiguous",
             "candidate_evidence_label": "strong_candidate_evidence",
-            "overall_assessment": "strong_evidence_and_identifiability",
-            "best_candidate_evidence_strength_index": 0.965,
+            "overall_assessment": "strong_evidence_but_ambiguous",
+            "best_candidate_evidence_strength_index": 0.8618,
             "mapping_identifiability": {
-                "mapping_identifiability_index": 0.9,
-                "decision": "supported_candidate_group",
+                "mapping_identifiability_index": 0.0,
+                "decision": "ambiguous",
                 "candidate_count": 2,
                 "score_margin": 0.0,
-                "explanation": "A group is supported by quantity and spatial symmetry evidence. Individual one-to-one assignments are not implied.",
+                "explanation": "Multiple alternatives remain. A small or zero score margin indicates poor candidate separation.",
                 "index_interpretation": "Heuristic identifiability index; not a probability."
             },
             "recognition_reliability": {
@@ -128,7 +128,7 @@
                     "cad_feature_id": "MF_004",
                     "rank": 1,
                     "assessment": {
-                        "context_score": 0.95,
+                        "context_score": 0.8025,
                         "evidence_coverage": {
                             "topology": true,
                             "symmetry": true,
@@ -139,7 +139,7 @@
                         "available_evidence_categories": 5,
                         "total_evidence_categories": 5,
                         "evidence_coverage_ratio": 1.0,
-                        "candidate_evidence_strength_index": 0.965,
+                        "candidate_evidence_strength_index": 0.8618,
                         "index_interpretation": "Heuristic index; not a calibrated probability."
                     }
                 },
@@ -147,7 +147,7 @@
                     "cad_feature_id": "MF_003",
                     "rank": 2,
                     "assessment": {
-                        "context_score": 0.95,
+                        "context_score": 0.8025,
                         "evidence_coverage": {
                             "topology": true,
                             "symmetry": true,
@@ -158,7 +158,7 @@
                         "available_evidence_categories": 5,
                         "total_evidence_categories": 5,
                         "evidence_coverage_ratio": 1.0,
-                        "candidate_evidence_strength_index": 0.965,
+                        "candidate_evidence_strength_index": 0.8618,
                         "index_interpretation": "Heuristic index; not a calibrated probability."
                     }
                 }
@@ -166,78 +166,6 @@
         },
         {
             "drawing_feature_id": "2D_FEATURE_003",
-            "drawing_feature_type": "fillet",
-            "correspondence_decision": "ambiguous",
-            "candidate_evidence_label": "strong_candidate_evidence",
-            "overall_assessment": "strong_evidence_but_ambiguous",
-            "best_candidate_evidence_strength_index": 0.8618,
-            "mapping_identifiability": {
-                "mapping_identifiability_index": 0.0,
-                "decision": "ambiguous",
-                "candidate_count": 2,
-                "score_margin": 0.0,
-                "explanation": "Multiple alternatives remain. A small or zero score margin indicates poor candidate separation.",
-                "index_interpretation": "Heuristic identifiability index; not a probability."
-            },
-            "recognition_reliability": {
-                "drawing_recognition_confidence": 0.95,
-                "cad_recognition_scores": [
-                    {
-                        "cad_feature_id": "MF_004",
-                        "recognition_score": 0.82,
-                        "score_type": "heuristic_not_probability"
-                    },
-                    {
-                        "cad_feature_id": "MF_003",
-                        "recognition_score": 0.82,
-                        "score_type": "heuristic_not_probability"
-                    }
-                ],
-                "note": "Original recognition scores are reported separately. They are not treated as calibrated probabilities."
-            },
-            "candidate_assessments": [
-                {
-                    "cad_feature_id": "MF_004",
-                    "rank": 1,
-                    "assessment": {
-                        "context_score": 0.8025,
-                        "evidence_coverage": {
-                            "topology": true,
-                            "symmetry": true,
-                            "cross_feature": true,
-                            "semantic": true,
-                            "quantity": true
-                        },
-                        "available_evidence_categories": 5,
-                        "total_evidence_categories": 5,
-                        "evidence_coverage_ratio": 1.0,
-                        "candidate_evidence_strength_index": 0.8618,
-                        "index_interpretation": "Heuristic index; not a calibrated probability."
-                    }
-                },
-                {
-                    "cad_feature_id": "MF_003",
-                    "rank": 2,
-                    "assessment": {
-                        "context_score": 0.8025,
-                        "evidence_coverage": {
-                            "topology": true,
-                            "symmetry": true,
-                            "cross_feature": true,
-                            "semantic": true,
-                            "quantity": true
-                        },
-                        "available_evidence_categories": 5,
-                        "total_evidence_categories": 5,
-                        "evidence_coverage_ratio": 1.0,
-                        "candidate_evidence_strength_index": 0.8618,
-                        "index_interpretation": "Heuristic index; not a calibrated probability."
-                    }
-                }
-            ]
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_004",
             "drawing_feature_type": "slot",
             "correspondence_decision": "ambiguous",
             "candidate_evidence_label": "strong_candidate_evidence",
@@ -381,7 +309,7 @@
             ]
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "drawing_feature_type": "boss",
             "correspondence_decision": "unmatched",
             "candidate_evidence_label": "not_assessable",
@@ -396,15 +324,159 @@
                 "index_interpretation": "Heuristic identifiability index; not a probability."
             },
             "recognition_reliability": {
-                "drawing_recognition_confidence": 0.9,
+                "drawing_recognition_confidence": 0.85,
                 "cad_recognition_scores": [],
                 "note": "Original recognition scores are reported separately. They are not treated as calibrated probabilities."
             },
             "candidate_assessments": []
         },
         {
+            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_type": "cylinder",
+            "correspondence_decision": "ambiguous",
+            "candidate_evidence_label": "strong_candidate_evidence",
+            "overall_assessment": "strong_evidence_but_ambiguous",
+            "best_candidate_evidence_strength_index": 0.965,
+            "mapping_identifiability": {
+                "mapping_identifiability_index": 0.0,
+                "decision": "ambiguous",
+                "candidate_count": 2,
+                "score_margin": 0.0,
+                "explanation": "Multiple alternatives remain. A small or zero score margin indicates poor candidate separation.",
+                "index_interpretation": "Heuristic identifiability index; not a probability."
+            },
+            "recognition_reliability": {
+                "drawing_recognition_confidence": 0.9,
+                "cad_recognition_scores": [
+                    {
+                        "cad_feature_id": "MF_004",
+                        "recognition_score": 0.82,
+                        "score_type": "heuristic_not_probability"
+                    },
+                    {
+                        "cad_feature_id": "MF_003",
+                        "recognition_score": 0.82,
+                        "score_type": "heuristic_not_probability"
+                    }
+                ],
+                "note": "Original recognition scores are reported separately. They are not treated as calibrated probabilities."
+            },
+            "candidate_assessments": [
+                {
+                    "cad_feature_id": "MF_004",
+                    "rank": 1,
+                    "assessment": {
+                        "context_score": 0.95,
+                        "evidence_coverage": {
+                            "topology": true,
+                            "symmetry": true,
+                            "cross_feature": true,
+                            "semantic": true,
+                            "quantity": true
+                        },
+                        "available_evidence_categories": 5,
+                        "total_evidence_categories": 5,
+                        "evidence_coverage_ratio": 1.0,
+                        "candidate_evidence_strength_index": 0.965,
+                        "index_interpretation": "Heuristic index; not a calibrated probability."
+                    }
+                },
+                {
+                    "cad_feature_id": "MF_003",
+                    "rank": 2,
+                    "assessment": {
+                        "context_score": 0.95,
+                        "evidence_coverage": {
+                            "topology": true,
+                            "symmetry": true,
+                            "cross_feature": true,
+                            "semantic": true,
+                            "quantity": true
+                        },
+                        "available_evidence_categories": 5,
+                        "total_evidence_categories": 5,
+                        "evidence_coverage_ratio": 1.0,
+                        "candidate_evidence_strength_index": 0.965,
+                        "index_interpretation": "Heuristic index; not a calibrated probability."
+                    }
+                }
+            ]
+        },
+        {
             "drawing_feature_id": "2D_FEATURE_006",
-            "drawing_feature_type": "chamfer",
+            "drawing_feature_type": "cylinder",
+            "correspondence_decision": "ambiguous",
+            "candidate_evidence_label": "strong_candidate_evidence",
+            "overall_assessment": "strong_evidence_but_ambiguous",
+            "best_candidate_evidence_strength_index": 0.965,
+            "mapping_identifiability": {
+                "mapping_identifiability_index": 0.0,
+                "decision": "ambiguous",
+                "candidate_count": 2,
+                "score_margin": 0.0,
+                "explanation": "Multiple alternatives remain. A small or zero score margin indicates poor candidate separation.",
+                "index_interpretation": "Heuristic identifiability index; not a probability."
+            },
+            "recognition_reliability": {
+                "drawing_recognition_confidence": 0.9,
+                "cad_recognition_scores": [
+                    {
+                        "cad_feature_id": "MF_004",
+                        "recognition_score": 0.82,
+                        "score_type": "heuristic_not_probability"
+                    },
+                    {
+                        "cad_feature_id": "MF_003",
+                        "recognition_score": 0.82,
+                        "score_type": "heuristic_not_probability"
+                    }
+                ],
+                "note": "Original recognition scores are reported separately. They are not treated as calibrated probabilities."
+            },
+            "candidate_assessments": [
+                {
+                    "cad_feature_id": "MF_004",
+                    "rank": 1,
+                    "assessment": {
+                        "context_score": 0.95,
+                        "evidence_coverage": {
+                            "topology": true,
+                            "symmetry": true,
+                            "cross_feature": true,
+                            "semantic": true,
+                            "quantity": true
+                        },
+                        "available_evidence_categories": 5,
+                        "total_evidence_categories": 5,
+                        "evidence_coverage_ratio": 1.0,
+                        "candidate_evidence_strength_index": 0.965,
+                        "index_interpretation": "Heuristic index; not a calibrated probability."
+                    }
+                },
+                {
+                    "cad_feature_id": "MF_003",
+                    "rank": 2,
+                    "assessment": {
+                        "context_score": 0.95,
+                        "evidence_coverage": {
+                            "topology": true,
+                            "symmetry": true,
+                            "cross_feature": true,
+                            "semantic": true,
+                            "quantity": true
+                        },
+                        "available_evidence_categories": 5,
+                        "total_evidence_categories": 5,
+                        "evidence_coverage_ratio": 1.0,
+                        "candidate_evidence_strength_index": 0.965,
+                        "index_interpretation": "Heuristic index; not a calibrated probability."
+                    }
+                }
+            ]
+        },
+        {
+            "drawing_feature_id": "2D_FEATURE_007",
+            "drawing_feature_type": "pocket",
             "correspondence_decision": "unmatched",
             "candidate_evidence_label": "not_assessable",
             "overall_assessment": "not_assessable",
@@ -418,7 +490,7 @@
                 "index_interpretation": "Heuristic identifiability index; not a probability."
             },
             "recognition_reliability": {
-                "drawing_recognition_confidence": 0.0,
+                "drawing_recognition_confidence": 0.85,
                 "cad_recognition_scores": [],
                 "note": "Original recognition scores are reported separately. They are not treated as calibrated probabilities."
             },
