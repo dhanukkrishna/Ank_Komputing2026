@@ -20,10 +20,19 @@
             {
                 "feature_id": "2D_FEATURE_001",
                 "source": "2d_drawing",
+                "source_annotation_id": "GEO_001",
                 "feature_type": "hole",
-                "description": "Through hole in upright lug (cylindrical boss), diameter 14",
+                "description": "Through hole diameter 14",
                 "view": "Front",
                 "recognition_confidence": 0.95,
+                "bounding_box": {
+                    "x_min": 215.0,
+                    "y_min": 175.0,
+                    "x_max": 265.0,
+                    "y_max": 235.0
+                },
+                "localization_confidence": 0.85,
+                "localization_status": "localized",
                 "parameters": {
                     "dimension_references": [
                         "2D_DIM_004"
@@ -31,10 +40,19 @@
                 },
                 "evidence": {
                     "original_annotation": {
+                        "annotation_id": "GEO_001",
                         "type": "hole",
-                        "description": "Through hole in upright lug (cylindrical boss), diameter 14",
+                        "description": "Through hole diameter 14",
                         "view": "Front",
-                        "confidence": 0.95
+                        "confidence": 0.95,
+                        "bounding_box": {
+                            "x_min": 215.0,
+                            "y_min": 175.0,
+                            "x_max": 265.0,
+                            "y_max": 235.0
+                        },
+                        "localization_confidence": 0.85,
+                        "localization_status": "localized"
                     },
                     "extraction_method": "VLM_annotation"
                 },
@@ -43,17 +61,39 @@
             {
                 "feature_id": "2D_FEATURE_002",
                 "source": "2d_drawing",
-                "feature_type": "cylinder",
-                "description": "Two upright rounded lugs/bosses with concentric holes (seen in isometric)",
-                "view": "Isometric",
+                "source_annotation_id": "GEO_002",
+                "feature_type": "fillet",
+                "description": "Rounded top of lug radius 12.5",
+                "view": "Front",
                 "recognition_confidence": 0.9,
-                "parameters": {},
+                "bounding_box": {
+                    "x_min": 200.0,
+                    "y_min": 150.0,
+                    "x_max": 285.0,
+                    "y_max": 230.0
+                },
+                "localization_confidence": 0.8,
+                "localization_status": "localized",
+                "parameters": {
+                    "dimension_references": [
+                        "2D_DIM_003"
+                    ]
+                },
                 "evidence": {
                     "original_annotation": {
-                        "type": "cylinder",
-                        "description": "Two upright rounded lugs/bosses with concentric holes (seen in isometric)",
-                        "view": "Isometric",
-                        "confidence": 0.9
+                        "annotation_id": "GEO_002",
+                        "type": "fillet",
+                        "description": "Rounded top of lug radius 12.5",
+                        "view": "Front",
+                        "confidence": 0.9,
+                        "bounding_box": {
+                            "x_min": 200.0,
+                            "y_min": 150.0,
+                            "x_max": 285.0,
+                            "y_max": 230.0
+                        },
+                        "localization_confidence": 0.8,
+                        "localization_status": "localized"
                     },
                     "extraction_method": "VLM_annotation"
                 },
@@ -62,21 +102,35 @@
             {
                 "feature_id": "2D_FEATURE_003",
                 "source": "2d_drawing",
-                "feature_type": "fillet",
-                "description": "Rounded top of lug, radius 12.5",
+                "source_annotation_id": "GEO_003",
+                "feature_type": "slot",
+                "description": "Bottom notch / slot in base",
                 "view": "Front",
-                "recognition_confidence": 0.95,
-                "parameters": {
-                    "dimension_references": [
-                        "2D_DIM_003"
-                    ]
+                "recognition_confidence": 0.8,
+                "bounding_box": {
+                    "x_min": 180.0,
+                    "y_min": 290.0,
+                    "x_max": 245.0,
+                    "y_max": 320.0
                 },
+                "localization_confidence": 0.7,
+                "localization_status": "localized",
+                "parameters": {},
                 "evidence": {
                     "original_annotation": {
-                        "type": "fillet",
-                        "description": "Rounded top of lug, radius 12.5",
+                        "annotation_id": "GEO_003",
+                        "type": "slot",
+                        "description": "Bottom notch / slot in base",
                         "view": "Front",
-                        "confidence": 0.95
+                        "confidence": 0.8,
+                        "bounding_box": {
+                            "x_min": 180.0,
+                            "y_min": 290.0,
+                            "x_max": 245.0,
+                            "y_max": 320.0
+                        },
+                        "localization_confidence": 0.7,
+                        "localization_status": "localized"
                     },
                     "extraction_method": "VLM_annotation"
                 },
@@ -85,17 +139,35 @@
             {
                 "feature_id": "2D_FEATURE_004",
                 "source": "2d_drawing",
-                "feature_type": "slot",
-                "description": "Central notch/slot cut into the base (visible in isometric and front step)",
-                "view": "Isometric",
-                "recognition_confidence": 0.8,
+                "source_annotation_id": "GEO_004",
+                "feature_type": "boss",
+                "description": "Base plate",
+                "view": "Front",
+                "recognition_confidence": 0.85,
+                "bounding_box": {
+                    "x_min": 180.0,
+                    "y_min": 255.0,
+                    "x_max": 285.0,
+                    "y_max": 320.0
+                },
+                "localization_confidence": 0.75,
+                "localization_status": "localized",
                 "parameters": {},
                 "evidence": {
                     "original_annotation": {
-                        "type": "slot",
-                        "description": "Central notch/slot cut into the base (visible in isometric and front step)",
-                        "view": "Isometric",
-                        "confidence": 0.8
+                        "annotation_id": "GEO_004",
+                        "type": "boss",
+                        "description": "Base plate",
+                        "view": "Front",
+                        "confidence": 0.85,
+                        "bounding_box": {
+                            "x_min": 180.0,
+                            "y_min": 255.0,
+                            "x_max": 285.0,
+                            "y_max": 320.0
+                        },
+                        "localization_confidence": 0.75,
+                        "localization_status": "localized"
                     },
                     "extraction_method": "VLM_annotation"
                 },
@@ -104,17 +176,35 @@
             {
                 "feature_id": "2D_FEATURE_005",
                 "source": "2d_drawing",
-                "feature_type": "boss",
-                "description": "Rectangular base plate supporting two lugs",
+                "source_annotation_id": "GEO_005",
+                "feature_type": "cylinder",
+                "description": "Lug with hole (left)",
                 "view": "Isometric",
                 "recognition_confidence": 0.9,
+                "bounding_box": {
+                    "x_min": 120.0,
+                    "y_min": 595.0,
+                    "x_max": 210.0,
+                    "y_max": 740.0
+                },
+                "localization_confidence": 0.85,
+                "localization_status": "localized",
                 "parameters": {},
                 "evidence": {
                     "original_annotation": {
-                        "type": "boss",
-                        "description": "Rectangular base plate supporting two lugs",
+                        "annotation_id": "GEO_005",
+                        "type": "cylinder",
+                        "description": "Lug with hole (left)",
                         "view": "Isometric",
-                        "confidence": 0.9
+                        "confidence": 0.9,
+                        "bounding_box": {
+                            "x_min": 120.0,
+                            "y_min": 595.0,
+                            "x_max": 210.0,
+                            "y_max": 740.0
+                        },
+                        "localization_confidence": 0.85,
+                        "localization_status": "localized"
                     },
                     "extraction_method": "VLM_annotation"
                 },
@@ -123,21 +213,76 @@
             {
                 "feature_id": "2D_FEATURE_006",
                 "source": "2d_drawing",
-                "feature_type": "chamfer",
-                "description": null,
-                "view": null,
-                "recognition_confidence": 0.0,
+                "source_annotation_id": "GEO_006",
+                "feature_type": "cylinder",
+                "description": "Lug with hole (right)",
+                "view": "Isometric",
+                "recognition_confidence": 0.9,
+                "bounding_box": {
+                    "x_min": 195.0,
+                    "y_min": 655.0,
+                    "x_max": 280.0,
+                    "y_max": 810.0
+                },
+                "localization_confidence": 0.85,
+                "localization_status": "localized",
                 "parameters": {},
                 "evidence": {
                     "original_annotation": {
-                        "type": "chamfer",
-                        "description": null,
-                        "view": null,
-                        "confidence": 0.0
+                        "annotation_id": "GEO_006",
+                        "type": "cylinder",
+                        "description": "Lug with hole (right)",
+                        "view": "Isometric",
+                        "confidence": 0.9,
+                        "bounding_box": {
+                            "x_min": 195.0,
+                            "y_min": 655.0,
+                            "x_max": 280.0,
+                            "y_max": 810.0
+                        },
+                        "localization_confidence": 0.85,
+                        "localization_status": "localized"
                     },
                     "extraction_method": "VLM_annotation"
                 },
-                "validation_status": "unusable_annotation"
+                "validation_status": "unverified_annotation"
+            },
+            {
+                "feature_id": "2D_FEATURE_007",
+                "source": "2d_drawing",
+                "source_annotation_id": "GEO_007",
+                "feature_type": "pocket",
+                "description": "U-shaped cutout",
+                "view": "Left",
+                "recognition_confidence": 0.85,
+                "bounding_box": {
+                    "x_min": 665.0,
+                    "y_min": 145.0,
+                    "x_max": 805.0,
+                    "y_max": 255.0
+                },
+                "localization_confidence": 0.8,
+                "localization_status": "localized",
+                "parameters": {},
+                "evidence": {
+                    "original_annotation": {
+                        "annotation_id": "GEO_007",
+                        "type": "pocket",
+                        "description": "U-shaped cutout",
+                        "view": "Left",
+                        "confidence": 0.85,
+                        "bounding_box": {
+                            "x_min": 665.0,
+                            "y_min": 145.0,
+                            "x_max": 805.0,
+                            "y_max": 255.0
+                        },
+                        "localization_confidence": 0.8,
+                        "localization_status": "localized"
+                    },
+                    "extraction_method": "VLM_annotation"
+                },
+                "validation_status": "unverified_annotation"
             }
         ],
         "dimensions": [
@@ -148,7 +293,7 @@
                 "value_numeric": 19.0,
                 "unit": "MILLIMETERS",
                 "view": "Front",
-                "recognition_confidence": 0.98,
+                "recognition_confidence": 0.97,
                 "source": "2d_drawing",
                 "association_status": "unassigned",
                 "associated_feature_ids": []
@@ -160,7 +305,7 @@
                 "value_numeric": 12.0,
                 "unit": "MILLIMETERS",
                 "view": "Front",
-                "recognition_confidence": 0.98,
+                "recognition_confidence": 0.97,
                 "source": "2d_drawing",
                 "association_status": "unassigned",
                 "associated_feature_ids": []
@@ -172,11 +317,11 @@
                 "value_numeric": 12.5,
                 "unit": "MILLIMETERS",
                 "view": "Front",
-                "recognition_confidence": 0.98,
+                "recognition_confidence": 0.96,
                 "source": "2d_drawing",
                 "association_status": "text_value_match_requires_validation",
                 "associated_feature_ids": [
-                    "2D_FEATURE_003"
+                    "2D_FEATURE_002"
                 ]
             },
             {
@@ -186,7 +331,7 @@
                 "value_numeric": 14.0,
                 "unit": "MILLIMETERS",
                 "view": "Front",
-                "recognition_confidence": 0.98,
+                "recognition_confidence": 0.96,
                 "source": "2d_drawing",
                 "association_status": "text_value_match_requires_validation",
                 "associated_feature_ids": [
@@ -224,7 +369,7 @@
                 "value_numeric": 5.0,
                 "unit": "MILLIMETERS",
                 "view": "Front",
-                "recognition_confidence": 0.95,
+                "recognition_confidence": 0.93,
                 "source": "2d_drawing",
                 "association_status": "unassigned",
                 "associated_feature_ids": []
@@ -236,7 +381,7 @@
                 "value_numeric": 20.0,
                 "unit": "MILLIMETERS",
                 "view": "Top",
-                "recognition_confidence": 0.98,
+                "recognition_confidence": 0.95,
                 "source": "2d_drawing",
                 "association_status": "unassigned",
                 "associated_feature_ids": []
@@ -248,7 +393,7 @@
                 "value_numeric": 10.0,
                 "unit": "MILLIMETERS",
                 "view": "Top",
-                "recognition_confidence": 0.98,
+                "recognition_confidence": 0.95,
                 "source": "2d_drawing",
                 "association_status": "unassigned",
                 "associated_feature_ids": []
@@ -260,7 +405,7 @@
                 "value_numeric": 40.0,
                 "unit": "MILLIMETERS",
                 "view": "Left",
-                "recognition_confidence": 0.98,
+                "recognition_confidence": 0.96,
                 "source": "2d_drawing",
                 "association_status": "unassigned",
                 "associated_feature_ids": []
@@ -269,48 +414,252 @@
         "gdt_annotations": [],
         "text_annotations": [
             {
-                "text": "UNLESS OTHERWISE SPECIFIED, DIMENSIONS ARE IN MILLIMETERS",
-                "location": "title block",
-                "confidence": 0.99
+                "annotation_id": "TXT_001",
+                "type": "view_label",
+                "value": "Front 1:1",
+                "view": "Front",
+                "confidence": 0.98,
+                "bounding_box": {
+                    "x_min": 210.0,
+                    "y_min": 335.0,
+                    "x_max": 255.0,
+                    "y_max": 385.0
+                },
+                "localization_confidence": 0.9,
+                "localization_status": "localized"
             },
             {
-                "text": "ANGULAR = ± °",
-                "location": "title block",
-                "confidence": 0.95
+                "annotation_id": "TXT_002",
+                "type": "view_label",
+                "value": "Top 1:1",
+                "view": "Top",
+                "confidence": 0.98,
+                "bounding_box": {
+                    "x_min": 460.0,
+                    "y_min": 530.0,
+                    "x_max": 500.0,
+                    "y_max": 575.0
+                },
+                "localization_confidence": 0.9,
+                "localization_status": "localized"
             },
             {
-                "text": "SURFACE FINISH (generic symbol)",
-                "location": "title block",
-                "confidence": 0.9
+                "annotation_id": "TXT_003",
+                "type": "view_label",
+                "value": "Left 1:1",
+                "view": "Left",
+                "confidence": 0.98,
+                "bounding_box": {
+                    "x_min": 720.0,
+                    "y_min": 335.0,
+                    "x_max": 760.0,
+                    "y_max": 385.0
+                },
+                "localization_confidence": 0.9,
+                "localization_status": "localized"
             },
             {
-                "text": "DO NOT SCALE DRAWING",
-                "location": "title block",
-                "confidence": 0.99
+                "annotation_id": "TXT_004",
+                "type": "view_label",
+                "value": "Isometric 1:1",
+                "view": "Isometric",
+                "confidence": 0.98,
+                "bounding_box": {
+                    "x_min": 155.0,
+                    "y_min": 865.0,
+                    "x_max": 235.0,
+                    "y_max": 910.0
+                },
+                "localization_confidence": 0.9,
+                "localization_status": "localized"
             },
             {
-                "text": "BREAK ALL SHARP EDGES AND REMOVE BURRS",
-                "location": "title block",
-                "confidence": 0.99
+                "annotation_id": "TXT_005",
+                "type": "title",
+                "value": "EJERCICIO 59 ONSHAPE",
+                "view": "Title block",
+                "confidence": 0.99,
+                "bounding_box": {
+                    "x_min": 755.0,
+                    "y_min": 845.0,
+                    "x_max": 915.0,
+                    "y_max": 865.0
+                },
+                "localization_confidence": 0.95,
+                "localization_status": "localized"
             },
             {
-                "text": "FIRST ANGLE PROJECTION",
-                "location": "title block",
-                "confidence": 0.99
+                "annotation_id": "TXT_006",
+                "type": "title_block_field",
+                "value": "SIZE A4",
+                "view": "Title block",
+                "confidence": 0.95,
+                "bounding_box": {
+                    "x_min": 705.0,
+                    "y_min": 905.0,
+                    "x_max": 730.0,
+                    "y_max": 925.0
+                },
+                "localization_confidence": 0.85,
+                "localization_status": "localized"
+            },
+            {
+                "annotation_id": "TXT_007",
+                "type": "title_block_field",
+                "value": "SCALE 1:1",
+                "view": "Title block",
+                "confidence": 0.95,
+                "bounding_box": {
+                    "x_min": 725.0,
+                    "y_min": 930.0,
+                    "x_max": 750.0,
+                    "y_max": 945.0
+                },
+                "localization_confidence": 0.85,
+                "localization_status": "localized"
+            },
+            {
+                "annotation_id": "TXT_008",
+                "type": "title_block_field",
+                "value": "SHEET 1 of 1",
+                "view": "Title block",
+                "confidence": 0.95,
+                "bounding_box": {
+                    "x_min": 910.0,
+                    "y_min": 930.0,
+                    "x_max": 950.0,
+                    "y_max": 945.0
+                },
+                "localization_confidence": 0.85,
+                "localization_status": "localized"
+            },
+            {
+                "annotation_id": "TXT_009",
+                "type": "title_block_field",
+                "value": "DRAWN JUAN DAVID CRUZ CRUZ",
+                "view": "Title block",
+                "confidence": 0.9,
+                "bounding_box": {
+                    "x_min": 575.0,
+                    "y_min": 800.0,
+                    "x_max": 615.0,
+                    "y_max": 825.0
+                },
+                "localization_confidence": 0.8,
+                "localization_status": "localized"
+            },
+            {
+                "annotation_id": "TXT_010",
+                "type": "title_block_field",
+                "value": "DATE 2025-09-08",
+                "view": "Title block",
+                "confidence": 0.9,
+                "bounding_box": {
+                    "x_min": 670.0,
+                    "y_min": 805.0,
+                    "x_max": 695.0,
+                    "y_max": 818.0
+                },
+                "localization_confidence": 0.8,
+                "localization_status": "localized"
             }
         ],
         "manufacturing_notes": [
-            "BREAK ALL SHARP EDGES AND REMOVE BURRS",
-            "DO NOT SCALE DRAWING",
-            "DIMENSIONS ARE IN MILLIMETERS UNLESS OTHERWISE SPECIFIED"
+            {
+                "annotation_id": "NOTE_001",
+                "type": "note",
+                "value": "UNLESS OTHERWISE SPECIFIED, DIMENSIONS ARE IN MILLIMETERS",
+                "view": "Title block",
+                "confidence": 0.95,
+                "bounding_box": {
+                    "x_min": 425.0,
+                    "y_min": 775.0,
+                    "x_max": 520.0,
+                    "y_max": 795.0
+                },
+                "localization_confidence": 0.85,
+                "localization_status": "localized"
+            },
+            {
+                "annotation_id": "NOTE_002",
+                "type": "note",
+                "value": "ANGULAR = ± °",
+                "view": "Title block",
+                "confidence": 0.9,
+                "bounding_box": {
+                    "x_min": 475.0,
+                    "y_min": 808.0,
+                    "x_max": 510.0,
+                    "y_max": 818.0
+                },
+                "localization_confidence": 0.8,
+                "localization_status": "localized"
+            },
+            {
+                "annotation_id": "NOTE_003",
+                "type": "note",
+                "value": "SURFACE FINISH",
+                "view": "Title block",
+                "confidence": 0.9,
+                "bounding_box": {
+                    "x_min": 425.0,
+                    "y_min": 833.0,
+                    "x_max": 475.0,
+                    "y_max": 845.0
+                },
+                "localization_confidence": 0.8,
+                "localization_status": "localized"
+            },
+            {
+                "annotation_id": "NOTE_004",
+                "type": "note",
+                "value": "DO NOT SCALE DRAWING",
+                "view": "Title block",
+                "confidence": 0.95,
+                "bounding_box": {
+                    "x_min": 435.0,
+                    "y_min": 863.0,
+                    "x_max": 515.0,
+                    "y_max": 875.0
+                },
+                "localization_confidence": 0.85,
+                "localization_status": "localized"
+            },
+            {
+                "annotation_id": "NOTE_005",
+                "type": "note",
+                "value": "BREAK ALL SHARP EDGES AND REMOVE BURRS",
+                "view": "Title block",
+                "confidence": 0.95,
+                "bounding_box": {
+                    "x_min": 435.0,
+                    "y_min": 882.0,
+                    "x_max": 515.0,
+                    "y_max": 898.0
+                },
+                "localization_confidence": 0.85,
+                "localization_status": "localized"
+            },
+            {
+                "annotation_id": "NOTE_006",
+                "type": "note",
+                "value": "FIRST ANGLE PROJECTION",
+                "view": "Title block",
+                "confidence": 0.95,
+                "bounding_box": {
+                    "x_min": 435.0,
+                    "y_min": 905.0,
+                    "x_max": 515.0,
+                    "y_max": 917.0
+                },
+                "localization_confidence": 0.85,
+                "localization_status": "localized"
+            }
         ],
         "uncertainties": [
-            "Material field in title block is empty.",
-            "Finish field in title block is empty.",
-            "No GD&T feature control frames or datum references are present.",
-            "Decimal separator uses comma (e.g., R12,5 and 7,5).",
-            "Exact interpretation of the 5 and 7,5 / 11 vertical dimensions (base step and notch depth) is inferred from view geometry.",
-            "Surface finish value not specified beyond generic symbol."
+            "Material and finish fields in title block are empty.",
+            "No GD&T feature control frames present in the drawing.",
+            "Bounding boxes are estimated from visual layout and may have minor offsets."
         ]
     },
     "model_3d": {
