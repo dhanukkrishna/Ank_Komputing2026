@@ -148,6 +148,7 @@ from src.mapping.confidence import (
 
 from visualization.export_step_mesh import export_face_meshes
 
+from src.mapping.pmi_review_server import PMIReviewServer
 
 # ============================================================
 # GENERAL UTILITIES
@@ -794,11 +795,15 @@ def main():
         print("Pipeline report      :", OUTPUT_PIPELINE_REPORT)
 
         print("\nINTERACTIVE VIEWER")
-        print(
-            "Open:",
-            PROJECT_ROOT / "visualization" / "index.html"
+        print("Starting local review application...")
+
+        review_server = PMIReviewServer(
+            project_root=PROJECT_ROOT,
+            drawing_path=DRAWING_PATH,
+            step_path=STEP_PATH,
         )
 
+        review_server.serve_forever()
         print("\nAP242 STATUS")
         print("Native PMI export:", ap242_status["status"])
 
