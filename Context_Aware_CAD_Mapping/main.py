@@ -117,7 +117,7 @@ def run_pipeline() -> dict:
 
     # 4. Geometric cylindrical candidates
     print_stage(4, 11, "GEOMETRIC FEATURE CANDIDATE EXTRACTION")
-    geometric_candidates = recognize_features(geometry_data, OUTPUT_GEOMETRIC)
+    geometric_data = recognize_features(geometry_data, OUTPUT_GEOMETRIC)
 
     # 5. Semantic cylindrical feature recognition
     print_stage(5, 11, "SEMANTIC 3D FEATURE RECOGNITION")
