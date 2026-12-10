@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 from collections import Counter, defaultdict
@@ -21,10 +20,13 @@ from OCP.TopAbs import (
 )
 
 from OCP.TopExp import TopExp, TopExp_Explorer
-from OCP.TopTools import (
-    TopTools_IndexedMapOfShape,
-    TopTools_IndexedDataMapOfShapeListOfShape,
+
+# OCP 8 collection classes
+from OCP.collections import (
+    IndexedMap_TopoDS_Shape_TopTools_ShapeMapHasher,
+    IndexedDataMap_TopoDS_Shape_List_TopoDS_Shape_TopTools_ShapeMapHasher,
 )
+
 from OCP.TopoDS import TopoDS
 
 from OCP.GeomAbs import (
@@ -49,7 +51,51 @@ from OCP.GeomAbs import (
 
 
 # ============================================================
-# 1. BASIC GEOMETRY HELPERS
+# 1. OCP 8 TOPOLOGY MAP HELPERS
+# ============================================================
+
+def new_shape_map():
+    """Create an OCP 8 indexed map of TopoDS shapes."""
+    return IndexedMap_TopoDS_Shape_TopTools_ShapeMapHasher()
+
+
+def new_edge_face_map():
+    """Create an OCP 8 indexed map: edge -> list of adjacent faces."""
+    return (
+        IndexedDataMap_TopoDS_Shape_List_TopoDS_Shape_TopTools_ShapeMapHasher()
+    )
+
+
+def map_subshapes(shape, shape_type):
+    """
+    Build an indexed subshape map.
+
+    This exact method and ordering are also used by export_step_mesh.py.
+    IDs are 1-based OpenCascade map indices.
+    """
+    shape_map = new_shape_map()
+    TopExp.MapShapes_s(shape, shape_type, shape_map)
+    return shape_map
+
+
+def cast_face(shape):
+    return TopoDS.Face(shape)
+
+
+def cast_edge(shape):
+    return TopoDS.Edge(shape)
+
+
+def cast_vertex(shape):
+    return TopoDS.Vertex(shape)
+
+
+def cast_wire(shape):
+    return TopoDS.Wire(shape)
+
+
+# ============================================================
+# 2. BASIC GEOMETRY HELPERS
 # ============================================================
 
 def point_to_dict(point):
@@ -79,7 +125,7 @@ def orientation_to_name(orientation):
 
 
 # ============================================================
-# 2. SURFACE AND CURVE TYPE IDENTIFICATION
+# 3. SURFACE AND CURVE TYPE IDENTIFICATION
 # ============================================================
 
 def get_surface_type(surface_type):
@@ -112,7 +158,7 @@ def get_curve_type(curve_type):
 
 
 # ============================================================
-# 3. SURFACE PARAMETERS
+# 4. SURFACE PARAMETERS
 # ============================================================
 
 def extract_surface_bounds(adaptor):
@@ -181,7 +227,7 @@ def extract_surface_parameters(adaptor, surface_type):
 
 
 # ============================================================
-# 4. FACE GEOMETRIC PROPERTIES
+# 5. FACE GEOMETRIC PROPERTIES
 # ============================================================
 
 def extract_face_properties(face):
@@ -201,14 +247,14 @@ def extract_face_properties(face):
 
 
 # ============================================================
-# 5. VERTEX EXTRACTION
+# 6. VERTEX EXTRACTION
 # ============================================================
 
 def extract_vertices(vertex_map):
     vertices = []
 
     for vertex_id in range(1, vertex_map.Extent() + 1):
-        vertex = TopoDS.Vertex_s(
+        vertex = cast_vertex(
             vertex_map.FindKey(vertex_id)
         )
 
@@ -230,7 +276,7 @@ def extract_vertices(vertex_map):
 
 
 # ============================================================
-# 6. EDGE GEOMETRY EXTRACTION
+# 7. EDGE GEOMETRY EXTRACTION
 # ============================================================
 
 def extract_edge_length(edge):
@@ -319,13 +365,31 @@ def extract_edge_curve_data(edge):
     return data
 
 
+def get_adjacent_face_ids(edge, edge_face_map, face_map):
+    """Return unique face IDs associated with an edge."""
+    adjacent_face_ids = []
+
+    map_index = edge_face_map.FindIndex(edge)
+
+    if map_index > 0:
+        face_list = edge_face_map.FindFromIndex(map_index)
+
+        for face_shape in face_list:
+            face_id = face_map.FindIndex(face_shape)
+
+            if face_id > 0:
+                adjacent_face_ids.append(face_id)
+
+    return sorted(set(adjacent_face_ids))
+
+
 def extract_edges(edge_map, vertex_map, edge_face_map, face_map):
     print("Extracting B-Rep edges...")
 
     edges = []
 
     for edge_id in range(1, edge_map.Extent() + 1):
-        edge = TopoDS.Edge_s(
+        edge = cast_edge(
             edge_map.FindKey(edge_id)
         )
 
@@ -349,22 +413,10 @@ def extract_edges(edge_map, vertex_map, edge_face_map, face_map):
             vertex_map,
         )
 
-        # Find all faces sharing this edge.
-        adjacent_face_ids = []
-
-        map_index = edge_face_map.FindIndex(edge)
-
-        if map_index > 0:
-            face_list = edge_face_map.FindFromIndex(map_index)
-
-            for face_shape in face_list:
-                face_id = face_map.FindIndex(face_shape)
-
-                if face_id > 0:
-                    adjacent_face_ids.append(face_id)
-
-        edge_record["adjacent_face_ids"] = sorted(
-            set(adjacent_face_ids)
+        edge_record["adjacent_face_ids"] = get_adjacent_face_ids(
+            edge,
+            edge_face_map,
+            face_map,
         )
 
         edges.append(edge_record)
@@ -375,24 +427,21 @@ def extract_edges(edge_map, vertex_map, edge_face_map, face_map):
 
 
 # ============================================================
-# 7. FACE EXTRACTION
+# 8. FACE EXTRACTION
 # ============================================================
 
 def extract_faces(shape):
     print("Extracting B-Rep faces...")
 
-    face_map = TopTools_IndexedMapOfShape()
-
-    TopExp.MapShapes_s(
+    face_map = map_subshapes(
         shape,
         TopAbs_FACE,
-        face_map,
     )
 
     faces = []
 
     for face_id in range(1, face_map.Extent() + 1):
-        face = TopoDS.Face_s(
+        face = cast_face(
             face_map.FindKey(face_id)
         )
 
@@ -447,7 +496,7 @@ def extract_faces(shape):
 
 
 # ============================================================
-# 8. FACE BOUNDARY LOOP EXTRACTION
+# 9. FACE BOUNDARY LOOP EXTRACTION
 # ============================================================
 
 def extract_face_boundary_loops(face_map, edge_map):
@@ -456,7 +505,7 @@ def extract_face_boundary_loops(face_map, edge_map):
     face_boundaries = {}
 
     for face_id in range(1, face_map.Extent() + 1):
-        face = TopoDS.Face_s(
+        face = cast_face(
             face_map.FindKey(face_id)
         )
 
@@ -471,7 +520,7 @@ def extract_face_boundary_loops(face_map, edge_map):
 
         while wire_explorer.More():
             wire_index += 1
-            wire = wire_explorer.Current()
+            wire = cast_wire(wire_explorer.Current())
 
             edge_explorer = TopExp_Explorer(
                 wire,
@@ -517,11 +566,11 @@ def extract_face_boundary_loops(face_map, edge_map):
 
 
 # ============================================================
-# 9. FACE ADJACENCY EXTRACTION
+# 10. FACE ADJACENCY EXTRACTION
 # ============================================================
 
 def build_edge_face_map(shape):
-    edge_face_map = TopTools_IndexedDataMapOfShapeListOfShape()
+    edge_face_map = new_edge_face_map()
 
     TopExp.MapShapesAndAncestors_s(
         shape,
@@ -542,19 +591,12 @@ def extract_face_adjacency(face_map, edge_map, edge_face_map):
     for edge_id in range(1, edge_map.Extent() + 1):
         edge = edge_map.FindKey(edge_id)
 
-        map_index = edge_face_map.FindIndex(edge)
-        adjacent_face_ids = []
+        adjacent_face_ids = get_adjacent_face_ids(
+            edge,
+            edge_face_map,
+            face_map,
+        )
 
-        if map_index > 0:
-            face_list = edge_face_map.FindFromIndex(map_index)
-
-            for face_shape in face_list:
-                face_id = face_map.FindIndex(face_shape)
-
-                if face_id > 0:
-                    adjacent_face_ids.append(face_id)
-
-        adjacent_face_ids = sorted(set(adjacent_face_ids))
         edge_to_faces[edge_id] = adjacent_face_ids
 
         for face_a, face_b in combinations(
@@ -592,7 +634,7 @@ def extract_face_adjacency(face_map, edge_map, edge_face_map):
 
 
 # ============================================================
-# 10. JSON SERIALIZATION
+# 11. JSON SERIALIZATION
 # ============================================================
 
 def make_json_serializable(obj):
@@ -624,16 +666,14 @@ def make_json_serializable(obj):
 
 
 # ============================================================
-# 11. MAIN STEP ANALYSIS FUNCTION
+# 12. MAIN STEP ANALYSIS FUNCTION
 # ============================================================
 
 def analyze_step(step_shape, step_path, output_path):
     print("\nSTARTING 3D GEOMETRIC AND TOPOLOGICAL EXTRACTION")
 
     if step_shape.IsNull():
-        raise ValueError(
-            "The supplied STEP shape is null."
-        )
+        raise ValueError("The supplied STEP shape is null.")
 
     step_path = Path(step_path)
     output_path = Path(output_path)
@@ -643,7 +683,7 @@ def analyze_step(step_shape, step_path, output_path):
         exist_ok=True,
     )
 
-    # A. Extract faces.
+    # A. Extract faces and create the canonical face map.
     faces, face_map = extract_faces(step_shape)
 
     if not faces:
@@ -651,21 +691,15 @@ def analyze_step(step_shape, step_path, output_path):
             "No B-Rep faces were extracted from the STEP model."
         )
 
-    # B. Build global edge and vertex maps.
-    edge_map = TopTools_IndexedMapOfShape()
-
-    TopExp.MapShapes_s(
+    # B. Build canonical edge and vertex maps.
+    edge_map = map_subshapes(
         step_shape,
         TopAbs_EDGE,
-        edge_map,
     )
 
-    vertex_map = TopTools_IndexedMapOfShape()
-
-    TopExp.MapShapes_s(
+    vertex_map = map_subshapes(
         step_shape,
         TopAbs_VERTEX,
-        vertex_map,
     )
 
     # C. Build edge-to-face association.
@@ -689,13 +723,13 @@ def analyze_step(step_shape, step_path, output_path):
         edge_face_map,
     )
 
-    # G. Extract boundary loops.
+    # G. Extract face boundary loops.
     face_boundaries = extract_face_boundary_loops(
         face_map,
         edge_map,
     )
 
-    # H. Attach topology to faces.
+    # H. Attach topology to each face.
     for face in faces:
         face_id = face["face_id"]
 
@@ -740,17 +774,15 @@ def analyze_step(step_shape, step_path, output_path):
         for face in faces
     )
 
-    # J. Create JSON output.
+    # J. Create output JSON.
     output_data = {
         "schema_version": "2.0",
 
         "model_metadata": {
             "source_file": step_path.name,
-
             "coordinate_units": (
                 "STEP native units; not inferred by this module"
             ),
-
             "face_count": len(faces),
             "edge_count": len(edges),
             "vertex_count": len(vertices),
@@ -805,12 +837,10 @@ def analyze_step(step_shape, step_path, output_path):
     print(f"Adjacency pairs      : {len(adjacency)}")
 
     print("\nSurface type distribution:")
-
     for surface_type, count in sorted(surface_counts.items()):
         print(f"  {surface_type:<25}: {count}")
 
     print("\nEdge curve distribution:")
-
     for curve_type, count in sorted(curve_counts.items()):
         print(f"  {curve_type:<25}: {count}")
 
