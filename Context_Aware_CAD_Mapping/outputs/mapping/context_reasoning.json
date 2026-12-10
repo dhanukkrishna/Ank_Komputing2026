@@ -5,7 +5,7 @@
     "method": "geometry_topology_and_semantic_context",
     "total_2d_features": 6,
     "total_3d_features": 9,
-    "total_candidate_pairs_evaluated": 11,
+    "total_candidate_pairs_evaluated": 16,
     "model_center": {
         "x": -3.500000000000001,
         "y": 10.728873577297385,
@@ -168,7 +168,7 @@
         {
             "drawing_feature_id": "2D_FEATURE_002",
             "drawing_feature_type": "fillet",
-            "description": "Rounded top of lug radius 12.5",
+            "description": "Rounded top of lug, radius 12.5",
             "candidate_count": 2,
             "quantity_analysis": {
                 "score": null,
@@ -296,36 +296,8 @@
         },
         {
             "drawing_feature_id": "2D_FEATURE_003",
-            "drawing_feature_type": "boss",
-            "description": "Lug / boss with hole",
-            "candidate_count": 0,
-            "quantity_analysis": {
-                "score": null,
-                "expected_quantity": null,
-                "candidate_count": 0,
-                "reason": "No explicit quantity in drawing description."
-            },
-            "mapping_status": "unmatched",
-            "candidates": []
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_004",
-            "drawing_feature_type": "base",
-            "description": "Rectangular base plate",
-            "candidate_count": 0,
-            "quantity_analysis": {
-                "score": null,
-                "expected_quantity": null,
-                "candidate_count": 0,
-                "reason": "No explicit quantity in drawing description."
-            },
-            "mapping_status": "unmatched",
-            "candidates": []
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_005",
             "drawing_feature_type": "slot",
-            "description": "Notch / slot at base front edge",
+            "description": "Base notch / step of height 5",
             "candidate_count": 5,
             "quantity_analysis": {
                 "score": null,
@@ -336,7 +308,7 @@
             "mapping_status": "ambiguous_candidates",
             "candidates": [
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_003",
                     "cad_feature_id": "SLOT_CANDIDATE_4_6",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -383,7 +355,7 @@
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_003",
                     "cad_feature_id": "SLOT_CANDIDATE_8_10",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -430,7 +402,7 @@
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_003",
                     "cad_feature_id": "SLOT_CANDIDATE_4_16",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -477,7 +449,7 @@
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_003",
                     "cad_feature_id": "SLOT_CANDIDATE_6_13",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -524,7 +496,7 @@
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_003",
                     "cad_feature_id": "SLOT_CANDIDATE_7_10",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -573,34 +545,48 @@
             ]
         },
         {
-            "drawing_feature_id": "2D_FEATURE_006",
-            "drawing_feature_type": "hole",
-            "description": "Hole shown in isometric (two lugs)",
-            "candidate_count": 2,
+            "drawing_feature_id": "2D_FEATURE_004",
+            "drawing_feature_type": "pocket",
+            "description": "Top view U-shaped pocket / slot",
+            "candidate_count": 0,
             "quantity_analysis": {
-                "score": 1.0,
-                "expected_quantity": 2,
-                "candidate_count": 2,
-                "reason": "Candidate quantity agrees with drawing description."
+                "score": null,
+                "expected_quantity": null,
+                "candidate_count": 0,
+                "reason": "No explicit quantity in drawing description."
             },
-            "mapping_status": "context_supported_candidates",
+            "mapping_status": "unmatched",
+            "candidates": []
+        },
+        {
+            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_type": "slot",
+            "description": "Left view U-shaped opening between two lugs",
+            "candidate_count": 5,
+            "quantity_analysis": {
+                "score": 0.0,
+                "expected_quantity": 2,
+                "candidate_count": 5,
+                "reason": "Candidate quantity differs from drawing description."
+            },
+            "mapping_status": "ambiguous_candidates",
             "candidates": [
                 {
-                    "drawing_feature_id": "2D_FEATURE_006",
-                    "cad_feature_id": "MF_001",
-                    "drawing_feature_type": "hole",
-                    "cad_feature_type": "through_hole_candidate",
+                    "drawing_feature_id": "2D_FEATURE_005",
+                    "cad_feature_id": "SLOT_CANDIDATE_4_6",
+                    "drawing_feature_type": "slot",
+                    "cad_feature_type": "slot_or_groove_candidate",
                     "source_face_ids": [
-                        1,
-                        18
+                        4,
+                        6
                     ],
                     "context_scores": {
-                        "type": 1.0,
+                        "type": 0.9,
                         "topology": 1.0,
-                        "symmetry": 1.0,
-                        "cross_feature": 1.0,
-                        "semantic": 1.0,
-                        "overall_context_score": 1.0,
+                        "symmetry": null,
+                        "cross_feature": null,
+                        "semantic": 0.0,
+                        "overall_context_score": 0.7917,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -609,8 +595,257 @@
                             "valid": true,
                             "source_face_count": 2,
                             "reasons": [
-                                "Source faces are cylindrical surfaces.",
-                                "Cylindrical source faces share adjacent faces."
+                                "Candidate source faces are planar.",
+                                "Source faces have common connecting faces."
+                            ]
+                        },
+                        "spatial_symmetry_score": null,
+                        "cross_feature_relationships": {
+                            "score": null,
+                            "related_features": [],
+                            "reasons": []
+                        },
+                        "semantic": {
+                            "score": 0.0,
+                            "reason": "Description provides insufficient matching evidence."
+                        },
+                        "quantity": {
+                            "score": 0.0,
+                            "expected_quantity": 2,
+                            "candidate_count": 5,
+                            "reason": "Candidate quantity differs from drawing description."
+                        }
+                    },
+                    "mapping_status": "ambiguous_candidate"
+                },
+                {
+                    "drawing_feature_id": "2D_FEATURE_005",
+                    "cad_feature_id": "SLOT_CANDIDATE_8_10",
+                    "drawing_feature_type": "slot",
+                    "cad_feature_type": "slot_or_groove_candidate",
+                    "source_face_ids": [
+                        8,
+                        10
+                    ],
+                    "context_scores": {
+                        "type": 0.9,
+                        "topology": 1.0,
+                        "symmetry": null,
+                        "cross_feature": null,
+                        "semantic": 0.0,
+                        "overall_context_score": 0.7917,
+                        "score_type": "heuristic_not_probability"
+                    },
+                    "evidence": {
+                        "topology": {
+                            "score": 1.0,
+                            "valid": true,
+                            "source_face_count": 2,
+                            "reasons": [
+                                "Candidate source faces are planar.",
+                                "Source faces have common connecting faces."
+                            ]
+                        },
+                        "spatial_symmetry_score": null,
+                        "cross_feature_relationships": {
+                            "score": null,
+                            "related_features": [],
+                            "reasons": []
+                        },
+                        "semantic": {
+                            "score": 0.0,
+                            "reason": "Description provides insufficient matching evidence."
+                        },
+                        "quantity": {
+                            "score": 0.0,
+                            "expected_quantity": 2,
+                            "candidate_count": 5,
+                            "reason": "Candidate quantity differs from drawing description."
+                        }
+                    },
+                    "mapping_status": "ambiguous_candidate"
+                },
+                {
+                    "drawing_feature_id": "2D_FEATURE_005",
+                    "cad_feature_id": "SLOT_CANDIDATE_4_16",
+                    "drawing_feature_type": "slot",
+                    "cad_feature_type": "slot_or_groove_candidate",
+                    "source_face_ids": [
+                        4,
+                        16
+                    ],
+                    "context_scores": {
+                        "type": 0.9,
+                        "topology": 1.0,
+                        "symmetry": null,
+                        "cross_feature": null,
+                        "semantic": 0.0,
+                        "overall_context_score": 0.7917,
+                        "score_type": "heuristic_not_probability"
+                    },
+                    "evidence": {
+                        "topology": {
+                            "score": 1.0,
+                            "valid": true,
+                            "source_face_count": 2,
+                            "reasons": [
+                                "Candidate source faces are planar.",
+                                "Source faces have common connecting faces."
+                            ]
+                        },
+                        "spatial_symmetry_score": null,
+                        "cross_feature_relationships": {
+                            "score": null,
+                            "related_features": [],
+                            "reasons": []
+                        },
+                        "semantic": {
+                            "score": 0.0,
+                            "reason": "Description provides insufficient matching evidence."
+                        },
+                        "quantity": {
+                            "score": 0.0,
+                            "expected_quantity": 2,
+                            "candidate_count": 5,
+                            "reason": "Candidate quantity differs from drawing description."
+                        }
+                    },
+                    "mapping_status": "ambiguous_candidate"
+                },
+                {
+                    "drawing_feature_id": "2D_FEATURE_005",
+                    "cad_feature_id": "SLOT_CANDIDATE_6_13",
+                    "drawing_feature_type": "slot",
+                    "cad_feature_type": "slot_or_groove_candidate",
+                    "source_face_ids": [
+                        6,
+                        13
+                    ],
+                    "context_scores": {
+                        "type": 0.9,
+                        "topology": 1.0,
+                        "symmetry": null,
+                        "cross_feature": null,
+                        "semantic": 0.0,
+                        "overall_context_score": 0.7917,
+                        "score_type": "heuristic_not_probability"
+                    },
+                    "evidence": {
+                        "topology": {
+                            "score": 1.0,
+                            "valid": true,
+                            "source_face_count": 2,
+                            "reasons": [
+                                "Candidate source faces are planar.",
+                                "Source faces have common connecting faces."
+                            ]
+                        },
+                        "spatial_symmetry_score": null,
+                        "cross_feature_relationships": {
+                            "score": null,
+                            "related_features": [],
+                            "reasons": []
+                        },
+                        "semantic": {
+                            "score": 0.0,
+                            "reason": "Description provides insufficient matching evidence."
+                        },
+                        "quantity": {
+                            "score": 0.0,
+                            "expected_quantity": 2,
+                            "candidate_count": 5,
+                            "reason": "Candidate quantity differs from drawing description."
+                        }
+                    },
+                    "mapping_status": "ambiguous_candidate"
+                },
+                {
+                    "drawing_feature_id": "2D_FEATURE_005",
+                    "cad_feature_id": "SLOT_CANDIDATE_7_10",
+                    "drawing_feature_type": "slot",
+                    "cad_feature_type": "slot_or_groove_candidate",
+                    "source_face_ids": [
+                        7,
+                        10
+                    ],
+                    "context_scores": {
+                        "type": 0.9,
+                        "topology": 1.0,
+                        "symmetry": null,
+                        "cross_feature": null,
+                        "semantic": 0.0,
+                        "overall_context_score": 0.7917,
+                        "score_type": "heuristic_not_probability"
+                    },
+                    "evidence": {
+                        "topology": {
+                            "score": 1.0,
+                            "valid": true,
+                            "source_face_count": 2,
+                            "reasons": [
+                                "Candidate source faces are planar.",
+                                "Source faces have common connecting faces."
+                            ]
+                        },
+                        "spatial_symmetry_score": null,
+                        "cross_feature_relationships": {
+                            "score": null,
+                            "related_features": [],
+                            "reasons": []
+                        },
+                        "semantic": {
+                            "score": 0.0,
+                            "reason": "Description provides insufficient matching evidence."
+                        },
+                        "quantity": {
+                            "score": 0.0,
+                            "expected_quantity": 2,
+                            "candidate_count": 5,
+                            "reason": "Candidate quantity differs from drawing description."
+                        }
+                    },
+                    "mapping_status": "ambiguous_candidate"
+                }
+            ]
+        },
+        {
+            "drawing_feature_id": "2D_FEATURE_006",
+            "drawing_feature_type": "cylinder",
+            "description": "Cylindrical lug bosses with holes (isometric)",
+            "candidate_count": 2,
+            "quantity_analysis": {
+                "score": null,
+                "expected_quantity": null,
+                "candidate_count": 2,
+                "reason": "No explicit quantity in drawing description."
+            },
+            "mapping_status": "context_supported_candidates",
+            "candidates": [
+                {
+                    "drawing_feature_id": "2D_FEATURE_006",
+                    "cad_feature_id": "MF_003",
+                    "drawing_feature_type": "cylinder",
+                    "cad_feature_type": "rounded_lug_end_candidate",
+                    "source_face_ids": [
+                        12
+                    ],
+                    "context_scores": {
+                        "type": 0.8,
+                        "topology": 1.0,
+                        "symmetry": 1.0,
+                        "cross_feature": 1.0,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.95,
+                        "score_type": "heuristic_not_probability"
+                    },
+                    "evidence": {
+                        "topology": {
+                            "score": 1.0,
+                            "valid": true,
+                            "source_face_count": 1,
+                            "reasons": [
+                                "Rounded lug candidate is supported by cylindrical geometry.",
+                                "Rounded surface connects to multiple planar faces."
                             ]
                         },
                         "spatial_symmetry_score": 1.0,
@@ -618,7 +853,7 @@
                             "score": 1.0,
                             "related_features": [
                                 {
-                                    "related_feature_id": "MF_003",
+                                    "related_feature_id": "MF_001",
                                     "shared_planar_face_ids": [
                                         6,
                                         13
@@ -635,40 +870,39 @@
                             "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 1.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 2,
-                            "reason": "Candidate quantity agrees with drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "mapping_status": "supported_candidate"
                 },
                 {
                     "drawing_feature_id": "2D_FEATURE_006",
-                    "cad_feature_id": "MF_002",
-                    "drawing_feature_type": "hole",
-                    "cad_feature_type": "through_hole_candidate",
+                    "cad_feature_id": "MF_004",
+                    "drawing_feature_type": "cylinder",
+                    "cad_feature_type": "rounded_lug_end_candidate",
                     "source_face_ids": [
-                        2,
-                        17
+                        14
                     ],
                     "context_scores": {
-                        "type": 1.0,
+                        "type": 0.8,
                         "topology": 1.0,
                         "symmetry": 1.0,
                         "cross_feature": 1.0,
                         "semantic": 1.0,
-                        "overall_context_score": 1.0,
+                        "overall_context_score": 0.95,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
                         "topology": {
                             "score": 1.0,
                             "valid": true,
-                            "source_face_count": 2,
+                            "source_face_count": 1,
                             "reasons": [
-                                "Source faces are cylindrical surfaces.",
-                                "Cylindrical source faces share adjacent faces."
+                                "Rounded lug candidate is supported by cylindrical geometry.",
+                                "Rounded surface connects to multiple planar faces."
                             ]
                         },
                         "spatial_symmetry_score": 1.0,
@@ -676,7 +910,7 @@
                             "score": 1.0,
                             "related_features": [
                                 {
-                                    "related_feature_id": "MF_004",
+                                    "related_feature_id": "MF_002",
                                     "shared_planar_face_ids": [
                                         4,
                                         16
@@ -693,10 +927,10 @@
                             "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 1.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 2,
-                            "reason": "Candidate quantity agrees with drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "mapping_status": "supported_candidate"
@@ -936,7 +1170,7 @@
             "mapping_status": "supported_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_003",
             "cad_feature_id": "SLOT_CANDIDATE_4_6",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -983,7 +1217,7 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_003",
             "cad_feature_id": "SLOT_CANDIDATE_8_10",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1030,7 +1264,7 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_003",
             "cad_feature_id": "SLOT_CANDIDATE_4_16",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1077,7 +1311,7 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_003",
             "cad_feature_id": "SLOT_CANDIDATE_6_13",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1124,7 +1358,7 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_003",
             "cad_feature_id": "SLOT_CANDIDATE_7_10",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1171,21 +1405,21 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_006",
-            "cad_feature_id": "MF_001",
-            "drawing_feature_type": "hole",
-            "cad_feature_type": "through_hole_candidate",
+            "drawing_feature_id": "2D_FEATURE_005",
+            "cad_feature_id": "SLOT_CANDIDATE_4_6",
+            "drawing_feature_type": "slot",
+            "cad_feature_type": "slot_or_groove_candidate",
             "source_face_ids": [
-                1,
-                18
+                4,
+                6
             ],
             "context_scores": {
-                "type": 1.0,
+                "type": 0.9,
                 "topology": 1.0,
-                "symmetry": 1.0,
-                "cross_feature": 1.0,
-                "semantic": 1.0,
-                "overall_context_score": 1.0,
+                "symmetry": null,
+                "cross_feature": null,
+                "semantic": 0.0,
+                "overall_context_score": 0.7917,
                 "score_type": "heuristic_not_probability"
             },
             "evidence": {
@@ -1194,8 +1428,242 @@
                     "valid": true,
                     "source_face_count": 2,
                     "reasons": [
-                        "Source faces are cylindrical surfaces.",
-                        "Cylindrical source faces share adjacent faces."
+                        "Candidate source faces are planar.",
+                        "Source faces have common connecting faces."
+                    ]
+                },
+                "spatial_symmetry_score": null,
+                "cross_feature_relationships": {
+                    "score": null,
+                    "related_features": [],
+                    "reasons": []
+                },
+                "semantic": {
+                    "score": 0.0,
+                    "reason": "Description provides insufficient matching evidence."
+                },
+                "quantity": {
+                    "score": 0.0,
+                    "expected_quantity": 2,
+                    "candidate_count": 5,
+                    "reason": "Candidate quantity differs from drawing description."
+                }
+            },
+            "mapping_status": "ambiguous_candidate"
+        },
+        {
+            "drawing_feature_id": "2D_FEATURE_005",
+            "cad_feature_id": "SLOT_CANDIDATE_8_10",
+            "drawing_feature_type": "slot",
+            "cad_feature_type": "slot_or_groove_candidate",
+            "source_face_ids": [
+                8,
+                10
+            ],
+            "context_scores": {
+                "type": 0.9,
+                "topology": 1.0,
+                "symmetry": null,
+                "cross_feature": null,
+                "semantic": 0.0,
+                "overall_context_score": 0.7917,
+                "score_type": "heuristic_not_probability"
+            },
+            "evidence": {
+                "topology": {
+                    "score": 1.0,
+                    "valid": true,
+                    "source_face_count": 2,
+                    "reasons": [
+                        "Candidate source faces are planar.",
+                        "Source faces have common connecting faces."
+                    ]
+                },
+                "spatial_symmetry_score": null,
+                "cross_feature_relationships": {
+                    "score": null,
+                    "related_features": [],
+                    "reasons": []
+                },
+                "semantic": {
+                    "score": 0.0,
+                    "reason": "Description provides insufficient matching evidence."
+                },
+                "quantity": {
+                    "score": 0.0,
+                    "expected_quantity": 2,
+                    "candidate_count": 5,
+                    "reason": "Candidate quantity differs from drawing description."
+                }
+            },
+            "mapping_status": "ambiguous_candidate"
+        },
+        {
+            "drawing_feature_id": "2D_FEATURE_005",
+            "cad_feature_id": "SLOT_CANDIDATE_4_16",
+            "drawing_feature_type": "slot",
+            "cad_feature_type": "slot_or_groove_candidate",
+            "source_face_ids": [
+                4,
+                16
+            ],
+            "context_scores": {
+                "type": 0.9,
+                "topology": 1.0,
+                "symmetry": null,
+                "cross_feature": null,
+                "semantic": 0.0,
+                "overall_context_score": 0.7917,
+                "score_type": "heuristic_not_probability"
+            },
+            "evidence": {
+                "topology": {
+                    "score": 1.0,
+                    "valid": true,
+                    "source_face_count": 2,
+                    "reasons": [
+                        "Candidate source faces are planar.",
+                        "Source faces have common connecting faces."
+                    ]
+                },
+                "spatial_symmetry_score": null,
+                "cross_feature_relationships": {
+                    "score": null,
+                    "related_features": [],
+                    "reasons": []
+                },
+                "semantic": {
+                    "score": 0.0,
+                    "reason": "Description provides insufficient matching evidence."
+                },
+                "quantity": {
+                    "score": 0.0,
+                    "expected_quantity": 2,
+                    "candidate_count": 5,
+                    "reason": "Candidate quantity differs from drawing description."
+                }
+            },
+            "mapping_status": "ambiguous_candidate"
+        },
+        {
+            "drawing_feature_id": "2D_FEATURE_005",
+            "cad_feature_id": "SLOT_CANDIDATE_6_13",
+            "drawing_feature_type": "slot",
+            "cad_feature_type": "slot_or_groove_candidate",
+            "source_face_ids": [
+                6,
+                13
+            ],
+            "context_scores": {
+                "type": 0.9,
+                "topology": 1.0,
+                "symmetry": null,
+                "cross_feature": null,
+                "semantic": 0.0,
+                "overall_context_score": 0.7917,
+                "score_type": "heuristic_not_probability"
+            },
+            "evidence": {
+                "topology": {
+                    "score": 1.0,
+                    "valid": true,
+                    "source_face_count": 2,
+                    "reasons": [
+                        "Candidate source faces are planar.",
+                        "Source faces have common connecting faces."
+                    ]
+                },
+                "spatial_symmetry_score": null,
+                "cross_feature_relationships": {
+                    "score": null,
+                    "related_features": [],
+                    "reasons": []
+                },
+                "semantic": {
+                    "score": 0.0,
+                    "reason": "Description provides insufficient matching evidence."
+                },
+                "quantity": {
+                    "score": 0.0,
+                    "expected_quantity": 2,
+                    "candidate_count": 5,
+                    "reason": "Candidate quantity differs from drawing description."
+                }
+            },
+            "mapping_status": "ambiguous_candidate"
+        },
+        {
+            "drawing_feature_id": "2D_FEATURE_005",
+            "cad_feature_id": "SLOT_CANDIDATE_7_10",
+            "drawing_feature_type": "slot",
+            "cad_feature_type": "slot_or_groove_candidate",
+            "source_face_ids": [
+                7,
+                10
+            ],
+            "context_scores": {
+                "type": 0.9,
+                "topology": 1.0,
+                "symmetry": null,
+                "cross_feature": null,
+                "semantic": 0.0,
+                "overall_context_score": 0.7917,
+                "score_type": "heuristic_not_probability"
+            },
+            "evidence": {
+                "topology": {
+                    "score": 1.0,
+                    "valid": true,
+                    "source_face_count": 2,
+                    "reasons": [
+                        "Candidate source faces are planar.",
+                        "Source faces have common connecting faces."
+                    ]
+                },
+                "spatial_symmetry_score": null,
+                "cross_feature_relationships": {
+                    "score": null,
+                    "related_features": [],
+                    "reasons": []
+                },
+                "semantic": {
+                    "score": 0.0,
+                    "reason": "Description provides insufficient matching evidence."
+                },
+                "quantity": {
+                    "score": 0.0,
+                    "expected_quantity": 2,
+                    "candidate_count": 5,
+                    "reason": "Candidate quantity differs from drawing description."
+                }
+            },
+            "mapping_status": "ambiguous_candidate"
+        },
+        {
+            "drawing_feature_id": "2D_FEATURE_006",
+            "cad_feature_id": "MF_003",
+            "drawing_feature_type": "cylinder",
+            "cad_feature_type": "rounded_lug_end_candidate",
+            "source_face_ids": [
+                12
+            ],
+            "context_scores": {
+                "type": 0.8,
+                "topology": 1.0,
+                "symmetry": 1.0,
+                "cross_feature": 1.0,
+                "semantic": 1.0,
+                "overall_context_score": 0.95,
+                "score_type": "heuristic_not_probability"
+            },
+            "evidence": {
+                "topology": {
+                    "score": 1.0,
+                    "valid": true,
+                    "source_face_count": 1,
+                    "reasons": [
+                        "Rounded lug candidate is supported by cylindrical geometry.",
+                        "Rounded surface connects to multiple planar faces."
                     ]
                 },
                 "spatial_symmetry_score": 1.0,
@@ -1203,7 +1671,7 @@
                     "score": 1.0,
                     "related_features": [
                         {
-                            "related_feature_id": "MF_003",
+                            "related_feature_id": "MF_001",
                             "shared_planar_face_ids": [
                                 6,
                                 13
@@ -1220,40 +1688,39 @@
                     "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": 1.0,
-                    "expected_quantity": 2,
+                    "score": null,
+                    "expected_quantity": null,
                     "candidate_count": 2,
-                    "reason": "Candidate quantity agrees with drawing description."
+                    "reason": "No explicit quantity in drawing description."
                 }
             },
             "mapping_status": "supported_candidate"
         },
         {
             "drawing_feature_id": "2D_FEATURE_006",
-            "cad_feature_id": "MF_002",
-            "drawing_feature_type": "hole",
-            "cad_feature_type": "through_hole_candidate",
+            "cad_feature_id": "MF_004",
+            "drawing_feature_type": "cylinder",
+            "cad_feature_type": "rounded_lug_end_candidate",
             "source_face_ids": [
-                2,
-                17
+                14
             ],
             "context_scores": {
-                "type": 1.0,
+                "type": 0.8,
                 "topology": 1.0,
                 "symmetry": 1.0,
                 "cross_feature": 1.0,
                 "semantic": 1.0,
-                "overall_context_score": 1.0,
+                "overall_context_score": 0.95,
                 "score_type": "heuristic_not_probability"
             },
             "evidence": {
                 "topology": {
                     "score": 1.0,
                     "valid": true,
-                    "source_face_count": 2,
+                    "source_face_count": 1,
                     "reasons": [
-                        "Source faces are cylindrical surfaces.",
-                        "Cylindrical source faces share adjacent faces."
+                        "Rounded lug candidate is supported by cylindrical geometry.",
+                        "Rounded surface connects to multiple planar faces."
                     ]
                 },
                 "spatial_symmetry_score": 1.0,
@@ -1261,7 +1728,7 @@
                     "score": 1.0,
                     "related_features": [
                         {
-                            "related_feature_id": "MF_004",
+                            "related_feature_id": "MF_002",
                             "shared_planar_face_ids": [
                                 4,
                                 16
@@ -1278,10 +1745,10 @@
                     "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": 1.0,
-                    "expected_quantity": 2,
+                    "score": null,
+                    "expected_quantity": null,
                     "candidate_count": 2,
-                    "reason": "Candidate quantity agrees with drawing description."
+                    "reason": "No explicit quantity in drawing description."
                 }
             },
             "mapping_status": "supported_candidate"
