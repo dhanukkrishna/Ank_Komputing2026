@@ -12,12 +12,12 @@
         "note": "Do not compare dimensions until STEP units are verified."
     },
     "summary": {
-        "total_features": 6,
+        "total_features": 5,
         "strong_evidence_but_ambiguous": 4,
-        "strong_evidence_and_identifiability": 0,
-        "moderate_or_unresolved": 1,
+        "strong_evidence_and_identifiability": 1,
+        "moderate_or_unresolved": 0,
         "limited_evidence": 0,
-        "not_assessable": 1
+        "not_assessable": 0
     },
     "assessments": [
         {
@@ -310,33 +310,11 @@
         },
         {
             "drawing_feature_id": "2D_FEATURE_004",
-            "drawing_feature_type": "pocket",
-            "correspondence_decision": "unmatched",
-            "candidate_evidence_label": "not_assessable",
-            "overall_assessment": "not_assessable",
-            "best_candidate_evidence_strength_index": null,
-            "mapping_identifiability": {
-                "mapping_identifiability_index": 0.0,
-                "decision": "unmatched",
-                "candidate_count": 0,
-                "score_margin": null,
-                "explanation": "No compatible candidate is currently available.",
-                "index_interpretation": "Heuristic identifiability index; not a probability."
-            },
-            "recognition_reliability": {
-                "drawing_recognition_confidence": 0.8,
-                "cad_recognition_scores": [],
-                "note": "Original recognition scores are reported separately. They are not treated as calibrated probabilities."
-            },
-            "candidate_assessments": []
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_005",
             "drawing_feature_type": "slot",
             "correspondence_decision": "ambiguous",
-            "candidate_evidence_label": "moderate_candidate_evidence",
-            "overall_assessment": "moderate_or_unresolved",
-            "best_candidate_evidence_strength_index": 0.7342,
+            "candidate_evidence_label": "strong_candidate_evidence",
+            "overall_assessment": "strong_evidence_but_ambiguous",
+            "best_candidate_evidence_strength_index": 0.8508,
             "mapping_identifiability": {
                 "mapping_identifiability_index": 0.0,
                 "decision": "ambiguous",
@@ -381,7 +359,7 @@
                     "cad_feature_id": "SLOT_CANDIDATE_8_10",
                     "rank": 1,
                     "assessment": {
-                        "context_score": 0.7917,
+                        "context_score": 0.9583,
                         "evidence_coverage": {
                             "topology": true,
                             "symmetry": false,
@@ -392,7 +370,7 @@
                         "available_evidence_categories": 3,
                         "total_evidence_categories": 5,
                         "evidence_coverage_ratio": 0.6,
-                        "candidate_evidence_strength_index": 0.7342,
+                        "candidate_evidence_strength_index": 0.8508,
                         "index_interpretation": "Heuristic index; not a calibrated probability."
                     }
                 },
@@ -400,7 +378,7 @@
                     "cad_feature_id": "SLOT_CANDIDATE_7_10",
                     "rank": 2,
                     "assessment": {
-                        "context_score": 0.7917,
+                        "context_score": 0.9583,
                         "evidence_coverage": {
                             "topology": true,
                             "symmetry": false,
@@ -411,7 +389,7 @@
                         "available_evidence_categories": 3,
                         "total_evidence_categories": 5,
                         "evidence_coverage_ratio": 0.6,
-                        "candidate_evidence_strength_index": 0.7342,
+                        "candidate_evidence_strength_index": 0.8508,
                         "index_interpretation": "Heuristic index; not a calibrated probability."
                     }
                 },
@@ -419,7 +397,7 @@
                     "cad_feature_id": "SLOT_CANDIDATE_6_13",
                     "rank": 3,
                     "assessment": {
-                        "context_score": 0.7917,
+                        "context_score": 0.9583,
                         "evidence_coverage": {
                             "topology": true,
                             "symmetry": false,
@@ -430,7 +408,7 @@
                         "available_evidence_categories": 3,
                         "total_evidence_categories": 5,
                         "evidence_coverage_ratio": 0.6,
-                        "candidate_evidence_strength_index": 0.7342,
+                        "candidate_evidence_strength_index": 0.8508,
                         "index_interpretation": "Heuristic index; not a calibrated probability."
                     }
                 },
@@ -438,7 +416,7 @@
                     "cad_feature_id": "SLOT_CANDIDATE_4_6",
                     "rank": 4,
                     "assessment": {
-                        "context_score": 0.7917,
+                        "context_score": 0.9583,
                         "evidence_coverage": {
                             "topology": true,
                             "symmetry": false,
@@ -449,7 +427,7 @@
                         "available_evidence_categories": 3,
                         "total_evidence_categories": 5,
                         "evidence_coverage_ratio": 0.6,
-                        "candidate_evidence_strength_index": 0.7342,
+                        "candidate_evidence_strength_index": 0.8508,
                         "index_interpretation": "Heuristic index; not a calibrated probability."
                     }
                 },
@@ -457,7 +435,7 @@
                     "cad_feature_id": "SLOT_CANDIDATE_4_16",
                     "rank": 5,
                     "assessment": {
-                        "context_score": 0.7917,
+                        "context_score": 0.9583,
                         "evidence_coverage": {
                             "topology": true,
                             "symmetry": false,
@@ -468,25 +446,25 @@
                         "available_evidence_categories": 3,
                         "total_evidence_categories": 5,
                         "evidence_coverage_ratio": 0.6,
-                        "candidate_evidence_strength_index": 0.7342,
+                        "candidate_evidence_strength_index": 0.8508,
                         "index_interpretation": "Heuristic index; not a calibrated probability."
                     }
                 }
             ]
         },
         {
-            "drawing_feature_id": "2D_FEATURE_006",
+            "drawing_feature_id": "2D_FEATURE_005",
             "drawing_feature_type": "cylinder",
-            "correspondence_decision": "ambiguous",
+            "correspondence_decision": "supported_candidate_group",
             "candidate_evidence_label": "strong_candidate_evidence",
-            "overall_assessment": "strong_evidence_but_ambiguous",
+            "overall_assessment": "strong_evidence_and_identifiability",
             "best_candidate_evidence_strength_index": 0.965,
             "mapping_identifiability": {
-                "mapping_identifiability_index": 0.0,
-                "decision": "ambiguous",
+                "mapping_identifiability_index": 0.9,
+                "decision": "supported_candidate_group",
                 "candidate_count": 2,
                 "score_margin": 0.0,
-                "explanation": "Multiple alternatives remain. A small or zero score margin indicates poor candidate separation.",
+                "explanation": "A group is supported by quantity and spatial symmetry evidence. Individual one-to-one assignments are not implied.",
                 "index_interpretation": "Heuristic identifiability index; not a probability."
             },
             "recognition_reliability": {

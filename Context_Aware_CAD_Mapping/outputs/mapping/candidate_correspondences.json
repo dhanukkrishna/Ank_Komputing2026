@@ -4,14 +4,14 @@
     "status": "completed",
     "method": "rule_based_candidate_generation",
     "unit_comparison_enabled": false,
-    "total_2d_features": 6,
+    "total_2d_features": 5,
     "total_3d_features": 9,
     "total_candidate_pairs": 16,
     "features": [
         {
             "drawing_feature_id": "2D_FEATURE_001",
             "drawing_feature_type": "hole",
-            "description": "Through hole diameter 14",
+            "description": "Central through hole Ø14",
             "candidate_count": 2,
             "mapping_status": "candidates_generated",
             "candidates": [
@@ -60,7 +60,7 @@
         {
             "drawing_feature_id": "2D_FEATURE_002",
             "drawing_feature_type": "fillet",
-            "description": "Rounded top of lug, radius 12.5",
+            "description": "Top rounded boss radius R12,5",
             "candidate_count": 2,
             "mapping_status": "candidates_generated",
             "candidates": [
@@ -107,7 +107,7 @@
         {
             "drawing_feature_id": "2D_FEATURE_003",
             "drawing_feature_type": "slot",
-            "description": "Base notch / step of height 5",
+            "description": "Bottom central notch/slot width 5",
             "candidate_count": 5,
             "mapping_status": "candidates_generated",
             "candidates": [
@@ -215,21 +215,13 @@
         },
         {
             "drawing_feature_id": "2D_FEATURE_004",
-            "drawing_feature_type": "pocket",
-            "description": "Top view U-shaped pocket / slot",
-            "candidate_count": 0,
-            "mapping_status": "no_compatible_candidate",
-            "candidates": []
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_005",
             "drawing_feature_type": "slot",
-            "description": "Left view U-shaped opening between two lugs",
+            "description": "U-shaped slot in left view",
             "candidate_count": 5,
             "mapping_status": "candidates_generated",
             "candidates": [
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_004",
                     "cad_feature_id": "SLOT_CANDIDATE_4_6",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -249,7 +241,7 @@
                     "mapping_status": "unverified_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_004",
                     "cad_feature_id": "SLOT_CANDIDATE_8_10",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -269,7 +261,7 @@
                     "mapping_status": "unverified_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_004",
                     "cad_feature_id": "SLOT_CANDIDATE_4_16",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -289,7 +281,7 @@
                     "mapping_status": "unverified_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_004",
                     "cad_feature_id": "SLOT_CANDIDATE_6_13",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -309,7 +301,7 @@
                     "mapping_status": "unverified_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_004",
                     "cad_feature_id": "SLOT_CANDIDATE_7_10",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -331,14 +323,14 @@
             ]
         },
         {
-            "drawing_feature_id": "2D_FEATURE_006",
+            "drawing_feature_id": "2D_FEATURE_005",
             "drawing_feature_type": "cylinder",
-            "description": "Cylindrical lug bosses with holes (isometric)",
+            "description": "Two cylindrical bosses with holes (isometric)",
             "candidate_count": 2,
             "mapping_status": "candidates_generated",
             "candidates": [
                 {
-                    "drawing_feature_id": "2D_FEATURE_006",
+                    "drawing_feature_id": "2D_FEATURE_005",
                     "cad_feature_id": "MF_003",
                     "drawing_feature_type": "cylinder",
                     "cad_feature_type": "rounded_lug_end_candidate",
@@ -357,7 +349,7 @@
                     "mapping_status": "unverified_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_006",
+                    "drawing_feature_id": "2D_FEATURE_005",
                     "cad_feature_id": "MF_004",
                     "drawing_feature_type": "cylinder",
                     "cad_feature_type": "rounded_lug_end_candidate",
@@ -558,7 +550,7 @@
             "mapping_status": "unverified_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "cad_feature_id": "SLOT_CANDIDATE_4_6",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -578,7 +570,7 @@
             "mapping_status": "unverified_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "cad_feature_id": "SLOT_CANDIDATE_8_10",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -598,7 +590,7 @@
             "mapping_status": "unverified_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "cad_feature_id": "SLOT_CANDIDATE_4_16",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -618,7 +610,7 @@
             "mapping_status": "unverified_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "cad_feature_id": "SLOT_CANDIDATE_6_13",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -638,7 +630,7 @@
             "mapping_status": "unverified_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "cad_feature_id": "SLOT_CANDIDATE_7_10",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -658,7 +650,7 @@
             "mapping_status": "unverified_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_006",
+            "drawing_feature_id": "2D_FEATURE_005",
             "cad_feature_id": "MF_003",
             "drawing_feature_type": "cylinder",
             "cad_feature_type": "rounded_lug_end_candidate",
@@ -677,7 +669,7 @@
             "mapping_status": "unverified_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_006",
+            "drawing_feature_id": "2D_FEATURE_005",
             "cad_feature_id": "MF_004",
             "drawing_feature_type": "cylinder",
             "cad_feature_type": "rounded_lug_end_candidate",

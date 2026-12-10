@@ -6,13 +6,13 @@
     "score_interpretation": "Scores are heuristic support scores, not calibrated probabilities.",
     "unit_status": "STEP units must be verified before dimensional comparison.",
     "summary": {
-        "total_drawing_features": 6,
-        "supported_candidate_groups": 0,
+        "total_drawing_features": 5,
+        "supported_candidate_groups": 1,
         "single_supported_candidates": 0,
         "leading_candidates": 0,
-        "ambiguous_features": 5,
+        "ambiguous_features": 4,
         "weak_features": 0,
-        "unmatched_features": 1
+        "unmatched_features": 0
     },
     "spatial_groups": {
         "through_hole_candidate": [
@@ -40,7 +40,7 @@
         {
             "drawing_feature_id": "2D_FEATURE_001",
             "drawing_feature_type": "hole",
-            "description": "Through hole diameter 14",
+            "description": "Central through hole Ø14",
             "expected_quantity": null,
             "candidate_count": 2,
             "decision": "ambiguous",
@@ -184,7 +184,7 @@
         {
             "drawing_feature_id": "2D_FEATURE_002",
             "drawing_feature_type": "fillet",
-            "description": "Rounded top of lug, radius 12.5",
+            "description": "Top rounded boss radius R12,5",
             "expected_quantity": null,
             "candidate_count": 2,
             "decision": "ambiguous",
@@ -326,7 +326,7 @@
         {
             "drawing_feature_id": "2D_FEATURE_003",
             "drawing_feature_type": "slot",
-            "description": "Base notch / step of height 5",
+            "description": "Bottom central notch/slot width 5",
             "expected_quantity": null,
             "candidate_count": 5,
             "decision": "ambiguous",
@@ -594,31 +594,9 @@
         },
         {
             "drawing_feature_id": "2D_FEATURE_004",
-            "drawing_feature_type": "pocket",
-            "description": "Top view U-shaped pocket / slot",
-            "expected_quantity": null,
-            "candidate_count": 0,
-            "decision": "unmatched",
-            "status": "unmatched",
-            "selected_candidates": [],
-            "decision_reason": "No compatible 3D candidates were generated.",
-            "group_analysis": {
-                "supported": false,
-                "reason": "Drawing does not specify an expected quantity."
-            },
-            "ranking": {
-                "best_score": null,
-                "second_best_score": null,
-                "score_margin": null,
-                "score_type": "heuristic_not_probability"
-            },
-            "candidates": []
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_005",
             "drawing_feature_type": "slot",
-            "description": "Left view U-shaped opening between two lugs",
-            "expected_quantity": 2,
+            "description": "U-shaped slot in left view",
+            "expected_quantity": null,
             "candidate_count": 5,
             "decision": "ambiguous",
             "status": "ambiguous",
@@ -632,11 +610,11 @@
             "decision_reason": "Available evidence does not sufficiently distinguish the candidate alternatives.",
             "group_analysis": {
                 "supported": false,
-                "reason": "Candidate count does not match drawing quantity."
+                "reason": "Drawing does not specify an expected quantity."
             },
             "ranking": {
-                "best_score": 0.7917,
-                "second_best_score": 0.7917,
+                "best_score": 0.9583,
+                "second_best_score": 0.9583,
                 "score_margin": 0.0,
                 "score_type": "heuristic_not_probability"
             },
@@ -649,15 +627,15 @@
                         8,
                         10
                     ],
-                    "context_score": 0.7917,
+                    "context_score": 0.9583,
                     "score_type": "heuristic_not_probability",
                     "context_components": {
                         "type": 0.9,
                         "topology": 1.0,
                         "symmetry": null,
                         "cross_feature": null,
-                        "semantic": 0.0,
-                        "overall_context_score": 0.7917,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.9583,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -677,14 +655,14 @@
                             "reasons": []
                         },
                         "semantic": {
-                            "score": 0.0,
-                            "reason": "Description provides insufficient matching evidence."
+                            "score": 1.0,
+                            "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 0.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 5,
-                            "reason": "Candidate quantity differs from drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "original_candidate_status": "ambiguous_candidate"
@@ -697,15 +675,15 @@
                         7,
                         10
                     ],
-                    "context_score": 0.7917,
+                    "context_score": 0.9583,
                     "score_type": "heuristic_not_probability",
                     "context_components": {
                         "type": 0.9,
                         "topology": 1.0,
                         "symmetry": null,
                         "cross_feature": null,
-                        "semantic": 0.0,
-                        "overall_context_score": 0.7917,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.9583,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -725,14 +703,14 @@
                             "reasons": []
                         },
                         "semantic": {
-                            "score": 0.0,
-                            "reason": "Description provides insufficient matching evidence."
+                            "score": 1.0,
+                            "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 0.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 5,
-                            "reason": "Candidate quantity differs from drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "original_candidate_status": "ambiguous_candidate"
@@ -745,15 +723,15 @@
                         6,
                         13
                     ],
-                    "context_score": 0.7917,
+                    "context_score": 0.9583,
                     "score_type": "heuristic_not_probability",
                     "context_components": {
                         "type": 0.9,
                         "topology": 1.0,
                         "symmetry": null,
                         "cross_feature": null,
-                        "semantic": 0.0,
-                        "overall_context_score": 0.7917,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.9583,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -773,14 +751,14 @@
                             "reasons": []
                         },
                         "semantic": {
-                            "score": 0.0,
-                            "reason": "Description provides insufficient matching evidence."
+                            "score": 1.0,
+                            "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 0.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 5,
-                            "reason": "Candidate quantity differs from drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "original_candidate_status": "ambiguous_candidate"
@@ -793,15 +771,15 @@
                         4,
                         6
                     ],
-                    "context_score": 0.7917,
+                    "context_score": 0.9583,
                     "score_type": "heuristic_not_probability",
                     "context_components": {
                         "type": 0.9,
                         "topology": 1.0,
                         "symmetry": null,
                         "cross_feature": null,
-                        "semantic": 0.0,
-                        "overall_context_score": 0.7917,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.9583,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -821,14 +799,14 @@
                             "reasons": []
                         },
                         "semantic": {
-                            "score": 0.0,
-                            "reason": "Description provides insufficient matching evidence."
+                            "score": 1.0,
+                            "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 0.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 5,
-                            "reason": "Candidate quantity differs from drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "original_candidate_status": "ambiguous_candidate"
@@ -841,15 +819,15 @@
                         4,
                         16
                     ],
-                    "context_score": 0.7917,
+                    "context_score": 0.9583,
                     "score_type": "heuristic_not_probability",
                     "context_components": {
                         "type": 0.9,
                         "topology": 1.0,
                         "symmetry": null,
                         "cross_feature": null,
-                        "semantic": 0.0,
-                        "overall_context_score": 0.7917,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.9583,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -869,14 +847,14 @@
                             "reasons": []
                         },
                         "semantic": {
-                            "score": 0.0,
-                            "reason": "Description provides insufficient matching evidence."
+                            "score": 1.0,
+                            "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 0.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 5,
-                            "reason": "Candidate quantity differs from drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "original_candidate_status": "ambiguous_candidate"
@@ -884,21 +862,31 @@
             ]
         },
         {
-            "drawing_feature_id": "2D_FEATURE_006",
+            "drawing_feature_id": "2D_FEATURE_005",
             "drawing_feature_type": "cylinder",
-            "description": "Cylindrical lug bosses with holes (isometric)",
-            "expected_quantity": null,
+            "description": "Two cylindrical bosses with holes (isometric)",
+            "expected_quantity": 2,
             "candidate_count": 2,
-            "decision": "ambiguous",
-            "status": "ambiguous",
+            "decision": "supported_candidate_group",
+            "status": "candidate_supported",
             "selected_candidates": [
                 "MF_004",
                 "MF_003"
             ],
-            "decision_reason": "Available evidence does not sufficiently distinguish the candidate alternatives.",
+            "decision_reason": "Drawing quantity, candidate quantity, context scores, and spatial symmetry agree.",
             "group_analysis": {
-                "supported": false,
-                "reason": "Drawing does not specify an expected quantity."
+                "supported": true,
+                "reason": "Drawing quantity, candidate quantity, context scores, and spatial symmetry agree.",
+                "symmetry_relationships": [
+                    {
+                        "feature_a": "MF_003",
+                        "feature_b": "MF_004",
+                        "score": 1.0,
+                        "xy_error": 0.0,
+                        "z_symmetry_error": 0.0,
+                        "interpretation": "approximately_mirrored"
+                    }
+                ]
             },
             "ranking": {
                 "best_score": 0.95,
@@ -957,10 +945,10 @@
                             "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": null,
-                            "expected_quantity": null,
+                            "score": 1.0,
+                            "expected_quantity": 2,
                             "candidate_count": 2,
-                            "reason": "No explicit quantity in drawing description."
+                            "reason": "Candidate quantity agrees with drawing description."
                         }
                     },
                     "original_candidate_status": "supported_candidate"
@@ -1015,10 +1003,10 @@
                             "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": null,
-                            "expected_quantity": null,
+                            "score": 1.0,
+                            "expected_quantity": 2,
                             "candidate_count": 2,
-                            "reason": "No explicit quantity in drawing description."
+                            "reason": "Candidate quantity agrees with drawing description."
                         }
                     },
                     "original_candidate_status": "supported_candidate"

@@ -3,7 +3,7 @@
     "module": "context_reasoner",
     "status": "completed",
     "method": "geometry_topology_and_semantic_context",
-    "total_2d_features": 6,
+    "total_2d_features": 5,
     "total_3d_features": 9,
     "total_candidate_pairs_evaluated": 16,
     "model_center": {
@@ -37,7 +37,7 @@
         {
             "drawing_feature_id": "2D_FEATURE_001",
             "drawing_feature_type": "hole",
-            "description": "Through hole diameter 14",
+            "description": "Central through hole Ø14",
             "candidate_count": 2,
             "quantity_analysis": {
                 "score": null,
@@ -168,7 +168,7 @@
         {
             "drawing_feature_id": "2D_FEATURE_002",
             "drawing_feature_type": "fillet",
-            "description": "Rounded top of lug, radius 12.5",
+            "description": "Top rounded boss radius R12,5",
             "candidate_count": 2,
             "quantity_analysis": {
                 "score": null,
@@ -297,7 +297,7 @@
         {
             "drawing_feature_id": "2D_FEATURE_003",
             "drawing_feature_type": "slot",
-            "description": "Base notch / step of height 5",
+            "description": "Bottom central notch/slot width 5",
             "candidate_count": 5,
             "quantity_analysis": {
                 "score": null,
@@ -546,33 +546,19 @@
         },
         {
             "drawing_feature_id": "2D_FEATURE_004",
-            "drawing_feature_type": "pocket",
-            "description": "Top view U-shaped pocket / slot",
-            "candidate_count": 0,
+            "drawing_feature_type": "slot",
+            "description": "U-shaped slot in left view",
+            "candidate_count": 5,
             "quantity_analysis": {
                 "score": null,
                 "expected_quantity": null,
-                "candidate_count": 0,
-                "reason": "No explicit quantity in drawing description."
-            },
-            "mapping_status": "unmatched",
-            "candidates": []
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_005",
-            "drawing_feature_type": "slot",
-            "description": "Left view U-shaped opening between two lugs",
-            "candidate_count": 5,
-            "quantity_analysis": {
-                "score": 0.0,
-                "expected_quantity": 2,
                 "candidate_count": 5,
-                "reason": "Candidate quantity differs from drawing description."
+                "reason": "No explicit quantity in drawing description."
             },
             "mapping_status": "ambiguous_candidates",
             "candidates": [
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_004",
                     "cad_feature_id": "SLOT_CANDIDATE_4_6",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -585,8 +571,8 @@
                         "topology": 1.0,
                         "symmetry": null,
                         "cross_feature": null,
-                        "semantic": 0.0,
-                        "overall_context_score": 0.7917,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.9583,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -606,20 +592,20 @@
                             "reasons": []
                         },
                         "semantic": {
-                            "score": 0.0,
-                            "reason": "Description provides insufficient matching evidence."
+                            "score": 1.0,
+                            "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 0.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 5,
-                            "reason": "Candidate quantity differs from drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_004",
                     "cad_feature_id": "SLOT_CANDIDATE_8_10",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -632,8 +618,8 @@
                         "topology": 1.0,
                         "symmetry": null,
                         "cross_feature": null,
-                        "semantic": 0.0,
-                        "overall_context_score": 0.7917,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.9583,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -653,20 +639,20 @@
                             "reasons": []
                         },
                         "semantic": {
-                            "score": 0.0,
-                            "reason": "Description provides insufficient matching evidence."
+                            "score": 1.0,
+                            "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 0.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 5,
-                            "reason": "Candidate quantity differs from drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_004",
                     "cad_feature_id": "SLOT_CANDIDATE_4_16",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -679,8 +665,8 @@
                         "topology": 1.0,
                         "symmetry": null,
                         "cross_feature": null,
-                        "semantic": 0.0,
-                        "overall_context_score": 0.7917,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.9583,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -700,20 +686,20 @@
                             "reasons": []
                         },
                         "semantic": {
-                            "score": 0.0,
-                            "reason": "Description provides insufficient matching evidence."
+                            "score": 1.0,
+                            "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 0.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 5,
-                            "reason": "Candidate quantity differs from drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_004",
                     "cad_feature_id": "SLOT_CANDIDATE_6_13",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -726,8 +712,8 @@
                         "topology": 1.0,
                         "symmetry": null,
                         "cross_feature": null,
-                        "semantic": 0.0,
-                        "overall_context_score": 0.7917,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.9583,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -747,20 +733,20 @@
                             "reasons": []
                         },
                         "semantic": {
-                            "score": 0.0,
-                            "reason": "Description provides insufficient matching evidence."
+                            "score": 1.0,
+                            "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 0.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 5,
-                            "reason": "Candidate quantity differs from drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_005",
+                    "drawing_feature_id": "2D_FEATURE_004",
                     "cad_feature_id": "SLOT_CANDIDATE_7_10",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -773,8 +759,8 @@
                         "topology": 1.0,
                         "symmetry": null,
                         "cross_feature": null,
-                        "semantic": 0.0,
-                        "overall_context_score": 0.7917,
+                        "semantic": 1.0,
+                        "overall_context_score": 0.9583,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
@@ -794,14 +780,14 @@
                             "reasons": []
                         },
                         "semantic": {
-                            "score": 0.0,
-                            "reason": "Description provides insufficient matching evidence."
+                            "score": 1.0,
+                            "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": 0.0,
-                            "expected_quantity": 2,
+                            "score": null,
+                            "expected_quantity": null,
                             "candidate_count": 5,
-                            "reason": "Candidate quantity differs from drawing description."
+                            "reason": "No explicit quantity in drawing description."
                         }
                     },
                     "mapping_status": "ambiguous_candidate"
@@ -809,20 +795,20 @@
             ]
         },
         {
-            "drawing_feature_id": "2D_FEATURE_006",
+            "drawing_feature_id": "2D_FEATURE_005",
             "drawing_feature_type": "cylinder",
-            "description": "Cylindrical lug bosses with holes (isometric)",
+            "description": "Two cylindrical bosses with holes (isometric)",
             "candidate_count": 2,
             "quantity_analysis": {
-                "score": null,
-                "expected_quantity": null,
+                "score": 1.0,
+                "expected_quantity": 2,
                 "candidate_count": 2,
-                "reason": "No explicit quantity in drawing description."
+                "reason": "Candidate quantity agrees with drawing description."
             },
             "mapping_status": "context_supported_candidates",
             "candidates": [
                 {
-                    "drawing_feature_id": "2D_FEATURE_006",
+                    "drawing_feature_id": "2D_FEATURE_005",
                     "cad_feature_id": "MF_003",
                     "drawing_feature_type": "cylinder",
                     "cad_feature_type": "rounded_lug_end_candidate",
@@ -870,16 +856,16 @@
                             "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": null,
-                            "expected_quantity": null,
+                            "score": 1.0,
+                            "expected_quantity": 2,
                             "candidate_count": 2,
-                            "reason": "No explicit quantity in drawing description."
+                            "reason": "Candidate quantity agrees with drawing description."
                         }
                     },
                     "mapping_status": "supported_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_006",
+                    "drawing_feature_id": "2D_FEATURE_005",
                     "cad_feature_id": "MF_004",
                     "drawing_feature_type": "cylinder",
                     "cad_feature_type": "rounded_lug_end_candidate",
@@ -927,10 +913,10 @@
                             "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": null,
-                            "expected_quantity": null,
+                            "score": 1.0,
+                            "expected_quantity": 2,
                             "candidate_count": 2,
-                            "reason": "No explicit quantity in drawing description."
+                            "reason": "Candidate quantity agrees with drawing description."
                         }
                     },
                     "mapping_status": "supported_candidate"
@@ -1405,7 +1391,7 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "cad_feature_id": "SLOT_CANDIDATE_4_6",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1418,8 +1404,8 @@
                 "topology": 1.0,
                 "symmetry": null,
                 "cross_feature": null,
-                "semantic": 0.0,
-                "overall_context_score": 0.7917,
+                "semantic": 1.0,
+                "overall_context_score": 0.9583,
                 "score_type": "heuristic_not_probability"
             },
             "evidence": {
@@ -1439,20 +1425,20 @@
                     "reasons": []
                 },
                 "semantic": {
-                    "score": 0.0,
-                    "reason": "Description provides insufficient matching evidence."
+                    "score": 1.0,
+                    "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": 0.0,
-                    "expected_quantity": 2,
+                    "score": null,
+                    "expected_quantity": null,
                     "candidate_count": 5,
-                    "reason": "Candidate quantity differs from drawing description."
+                    "reason": "No explicit quantity in drawing description."
                 }
             },
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "cad_feature_id": "SLOT_CANDIDATE_8_10",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1465,8 +1451,8 @@
                 "topology": 1.0,
                 "symmetry": null,
                 "cross_feature": null,
-                "semantic": 0.0,
-                "overall_context_score": 0.7917,
+                "semantic": 1.0,
+                "overall_context_score": 0.9583,
                 "score_type": "heuristic_not_probability"
             },
             "evidence": {
@@ -1486,20 +1472,20 @@
                     "reasons": []
                 },
                 "semantic": {
-                    "score": 0.0,
-                    "reason": "Description provides insufficient matching evidence."
+                    "score": 1.0,
+                    "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": 0.0,
-                    "expected_quantity": 2,
+                    "score": null,
+                    "expected_quantity": null,
                     "candidate_count": 5,
-                    "reason": "Candidate quantity differs from drawing description."
+                    "reason": "No explicit quantity in drawing description."
                 }
             },
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "cad_feature_id": "SLOT_CANDIDATE_4_16",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1512,8 +1498,8 @@
                 "topology": 1.0,
                 "symmetry": null,
                 "cross_feature": null,
-                "semantic": 0.0,
-                "overall_context_score": 0.7917,
+                "semantic": 1.0,
+                "overall_context_score": 0.9583,
                 "score_type": "heuristic_not_probability"
             },
             "evidence": {
@@ -1533,20 +1519,20 @@
                     "reasons": []
                 },
                 "semantic": {
-                    "score": 0.0,
-                    "reason": "Description provides insufficient matching evidence."
+                    "score": 1.0,
+                    "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": 0.0,
-                    "expected_quantity": 2,
+                    "score": null,
+                    "expected_quantity": null,
                     "candidate_count": 5,
-                    "reason": "Candidate quantity differs from drawing description."
+                    "reason": "No explicit quantity in drawing description."
                 }
             },
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "cad_feature_id": "SLOT_CANDIDATE_6_13",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1559,8 +1545,8 @@
                 "topology": 1.0,
                 "symmetry": null,
                 "cross_feature": null,
-                "semantic": 0.0,
-                "overall_context_score": 0.7917,
+                "semantic": 1.0,
+                "overall_context_score": 0.9583,
                 "score_type": "heuristic_not_probability"
             },
             "evidence": {
@@ -1580,20 +1566,20 @@
                     "reasons": []
                 },
                 "semantic": {
-                    "score": 0.0,
-                    "reason": "Description provides insufficient matching evidence."
+                    "score": 1.0,
+                    "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": 0.0,
-                    "expected_quantity": 2,
+                    "score": null,
+                    "expected_quantity": null,
                     "candidate_count": 5,
-                    "reason": "Candidate quantity differs from drawing description."
+                    "reason": "No explicit quantity in drawing description."
                 }
             },
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
+            "drawing_feature_id": "2D_FEATURE_004",
             "cad_feature_id": "SLOT_CANDIDATE_7_10",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1606,8 +1592,8 @@
                 "topology": 1.0,
                 "symmetry": null,
                 "cross_feature": null,
-                "semantic": 0.0,
-                "overall_context_score": 0.7917,
+                "semantic": 1.0,
+                "overall_context_score": 0.9583,
                 "score_type": "heuristic_not_probability"
             },
             "evidence": {
@@ -1627,20 +1613,20 @@
                     "reasons": []
                 },
                 "semantic": {
-                    "score": 0.0,
-                    "reason": "Description provides insufficient matching evidence."
+                    "score": 1.0,
+                    "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": 0.0,
-                    "expected_quantity": 2,
+                    "score": null,
+                    "expected_quantity": null,
                     "candidate_count": 5,
-                    "reason": "Candidate quantity differs from drawing description."
+                    "reason": "No explicit quantity in drawing description."
                 }
             },
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_006",
+            "drawing_feature_id": "2D_FEATURE_005",
             "cad_feature_id": "MF_003",
             "drawing_feature_type": "cylinder",
             "cad_feature_type": "rounded_lug_end_candidate",
@@ -1688,16 +1674,16 @@
                     "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": null,
-                    "expected_quantity": null,
+                    "score": 1.0,
+                    "expected_quantity": 2,
                     "candidate_count": 2,
-                    "reason": "No explicit quantity in drawing description."
+                    "reason": "Candidate quantity agrees with drawing description."
                 }
             },
             "mapping_status": "supported_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_006",
+            "drawing_feature_id": "2D_FEATURE_005",
             "cad_feature_id": "MF_004",
             "drawing_feature_type": "cylinder",
             "cad_feature_type": "rounded_lug_end_candidate",
@@ -1745,10 +1731,10 @@
                     "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": null,
-                    "expected_quantity": null,
+                    "score": 1.0,
+                    "expected_quantity": 2,
                     "candidate_count": 2,
-                    "reason": "No explicit quantity in drawing description."
+                    "reason": "Candidate quantity agrees with drawing description."
                 }
             },
             "mapping_status": "supported_candidate"

@@ -10,56 +10,56 @@
         {
             "annotation_id": "VIEW_001",
             "type": "view",
-            "description": "Front view",
+            "description": "Front view 1:1",
             "view": "Front",
             "confidence": 0.98,
             "bounding_box": {
-                "x_min": 100,
-                "y_min": 70,
-                "x_max": 335,
-                "y_max": 380
+                "x_min": 175,
+                "y_min": 140,
+                "x_max": 290,
+                "y_max": 320
             },
             "localization_confidence": 0.9
         },
         {
             "annotation_id": "VIEW_002",
             "type": "view",
-            "description": "Top view",
+            "description": "Top view 1:1",
             "view": "Top",
             "confidence": 0.98,
             "bounding_box": {
-                "x_min": 380,
+                "x_min": 425,
                 "y_min": 300,
                 "x_max": 530,
-                "y_max": 575
+                "y_max": 500
             },
             "localization_confidence": 0.9
         },
         {
             "annotation_id": "VIEW_003",
             "type": "view",
-            "description": "Left view",
+            "description": "Left view 1:1",
             "view": "Left",
             "confidence": 0.98,
             "bounding_box": {
                 "x_min": 665,
-                "y_min": 70,
+                "y_min": 140,
                 "x_max": 805,
-                "y_max": 380
+                "y_max": 320
             },
             "localization_confidence": 0.9
         },
         {
             "annotation_id": "VIEW_004",
             "type": "view",
-            "description": "Isometric view",
+            "description": "Isometric view 1:1",
             "view": "Isometric",
             "confidence": 0.98,
             "bounding_box": {
                 "x_min": 105,
                 "y_min": 595,
                 "x_max": 285,
-                "y_max": 910
+                "y_max": 845
             },
             "localization_confidence": 0.9
         }
@@ -68,13 +68,13 @@
         {
             "annotation_id": "GEO_001",
             "type": "hole",
-            "description": "Through hole diameter 14",
+            "description": "Central through hole Ø14",
             "view": "Front",
             "confidence": 0.95,
             "bounding_box": {
                 "x_min": 218.0,
                 "y_min": 175.0,
-                "x_max": 265.0,
+                "x_max": 268.0,
                 "y_max": 240.0
             },
             "localization_confidence": 0.85,
@@ -83,14 +83,14 @@
         {
             "annotation_id": "GEO_002",
             "type": "fillet",
-            "description": "Rounded top of lug, radius 12.5",
+            "description": "Top rounded boss radius R12,5",
             "view": "Front",
             "confidence": 0.9,
             "bounding_box": {
                 "x_min": 200.0,
                 "y_min": 150.0,
                 "x_max": 285.0,
-                "y_max": 235.0
+                "y_max": 230.0
             },
             "localization_confidence": 0.8,
             "localization_status": "localized"
@@ -98,57 +98,42 @@
         {
             "annotation_id": "GEO_003",
             "type": "slot",
-            "description": "Base notch / step of height 5",
+            "description": "Bottom central notch/slot width 5",
             "view": "Front",
             "confidence": 0.85,
             "bounding_box": {
                 "x_min": 180.0,
-                "y_min": 260.0,
+                "y_min": 285.0,
                 "x_max": 245.0,
-                "y_max": 315.0
+                "y_max": 320.0
             },
             "localization_confidence": 0.75,
             "localization_status": "localized"
         },
         {
             "annotation_id": "GEO_004",
-            "type": "pocket",
-            "description": "Top view U-shaped pocket / slot",
-            "view": "Top",
-            "confidence": 0.8,
-            "bounding_box": {
-                "x_min": 445.0,
-                "y_min": 300.0,
-                "x_max": 528.0,
-                "y_max": 500.0
-            },
-            "localization_confidence": 0.7,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "GEO_005",
             "type": "slot",
-            "description": "Left view U-shaped opening between two lugs",
+            "description": "U-shaped slot in left view",
             "view": "Left",
             "confidence": 0.85,
             "bounding_box": {
-                "x_min": 668.0,
+                "x_min": 670.0,
                 "y_min": 150.0,
-                "x_max": 805.0,
-                "y_max": 315.0
+                "x_max": 800.0,
+                "y_max": 260.0
             },
             "localization_confidence": 0.75,
             "localization_status": "localized"
         },
         {
-            "annotation_id": "GEO_006",
+            "annotation_id": "GEO_005",
             "type": "cylinder",
-            "description": "Cylindrical lug bosses with holes (isometric)",
+            "description": "Two cylindrical bosses with holes (isometric)",
             "view": "Isometric",
             "confidence": 0.9,
             "bounding_box": {
-                "x_min": 120.0,
-                "y_min": 595.0,
+                "x_min": 110.0,
+                "y_min": 600.0,
                 "x_max": 280.0,
                 "y_max": 800.0
             },
@@ -164,9 +149,9 @@
             "view": "Front",
             "confidence": 0.97,
             "bounding_box": {
-                "x_min": 190.0,
-                "y_min": 70.0,
-                "x_max": 215.0,
+                "x_min": 192.0,
+                "y_min": 75.0,
+                "x_max": 213.0,
                 "y_max": 95.0
             },
             "localization_confidence": 0.9,
@@ -179,9 +164,9 @@
             "view": "Front",
             "confidence": 0.97,
             "bounding_box": {
-                "x_min": 250.0,
-                "y_min": 70.0,
-                "x_max": 275.0,
+                "x_min": 255.0,
+                "y_min": 75.0,
+                "x_max": 276.0,
                 "y_max": 95.0
             },
             "localization_confidence": 0.9,
@@ -196,8 +181,8 @@
             "bounding_box": {
                 "x_min": 100.0,
                 "y_min": 105.0,
-                "x_max": 145.0,
-                "y_max": 140.0
+                "x_max": 148.0,
+                "y_max": 145.0
             },
             "localization_confidence": 0.9,
             "localization_status": "localized"
@@ -210,8 +195,8 @@
             "confidence": 0.97,
             "bounding_box": {
                 "x_min": 300.0,
-                "y_min": 115.0,
-                "x_max": 335.0,
+                "y_min": 110.0,
+                "x_max": 338.0,
                 "y_max": 150.0
             },
             "localization_confidence": 0.9,
@@ -224,10 +209,10 @@
             "view": "Front",
             "confidence": 0.95,
             "bounding_box": {
-                "x_min": 125.0,
+                "x_min": 128.0,
                 "y_min": 215.0,
-                "x_max": 140.0,
-                "y_max": 250.0
+                "x_max": 145.0,
+                "y_max": 255.0
             },
             "localization_confidence": 0.85,
             "localization_status": "localized"
@@ -239,10 +224,10 @@
             "view": "Front",
             "confidence": 0.95,
             "bounding_box": {
-                "x_min": 115.0,
+                "x_min": 118.0,
                 "y_min": 250.0,
-                "x_max": 135.0,
-                "y_max": 290.0
+                "x_max": 138.0,
+                "y_max": 295.0
             },
             "localization_confidence": 0.85,
             "localization_status": "localized"
@@ -254,10 +239,10 @@
             "view": "Front",
             "confidence": 0.95,
             "bounding_box": {
-                "x_min": 178.0,
+                "x_min": 180.0,
                 "y_min": 295.0,
-                "x_max": 192.0,
-                "y_max": 320.0
+                "x_max": 195.0,
+                "y_max": 315.0
             },
             "localization_confidence": 0.85,
             "localization_status": "localized"
@@ -267,14 +252,14 @@
             "type": "linear",
             "value": "20",
             "view": "Top",
-            "confidence": 0.95,
+            "confidence": 0.97,
             "bounding_box": {
-                "x_min": 380.0,
+                "x_min": 382.0,
                 "y_min": 390.0,
-                "x_max": 398.0,
+                "x_max": 400.0,
                 "y_max": 430.0
             },
-            "localization_confidence": 0.85,
+            "localization_confidence": 0.9,
             "localization_status": "localized"
         },
         {
@@ -282,14 +267,14 @@
             "type": "linear",
             "value": "10",
             "view": "Top",
-            "confidence": 0.95,
+            "confidence": 0.97,
             "bounding_box": {
-                "x_min": 380.0,
-                "y_min": 455.0,
-                "x_max": 398.0,
-                "y_max": 490.0
+                "x_min": 382.0,
+                "y_min": 460.0,
+                "x_max": 400.0,
+                "y_max": 495.0
             },
-            "localization_confidence": 0.85,
+            "localization_confidence": 0.9,
             "localization_status": "localized"
         },
         {
@@ -300,8 +285,8 @@
             "confidence": 0.97,
             "bounding_box": {
                 "x_min": 725.0,
-                "y_min": 70.0,
-                "x_max": 750.0,
+                "y_min": 75.0,
+                "x_max": 752.0,
                 "y_max": 95.0
             },
             "localization_confidence": 0.9,
@@ -312,66 +297,6 @@
     "text_annotations": [
         {
             "annotation_id": "TXT_001",
-            "type": "view_label",
-            "value": "Front 1:1",
-            "view": "Front",
-            "confidence": 0.98,
-            "bounding_box": {
-                "x_min": 210.0,
-                "y_min": 330.0,
-                "x_max": 250.0,
-                "y_max": 380.0
-            },
-            "localization_confidence": 0.9,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_002",
-            "type": "view_label",
-            "value": "Top 1:1",
-            "view": "Top",
-            "confidence": 0.98,
-            "bounding_box": {
-                "x_min": 460.0,
-                "y_min": 525.0,
-                "x_max": 492.0,
-                "y_max": 575.0
-            },
-            "localization_confidence": 0.9,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_003",
-            "type": "view_label",
-            "value": "Left 1:1",
-            "view": "Left",
-            "confidence": 0.98,
-            "bounding_box": {
-                "x_min": 720.0,
-                "y_min": 330.0,
-                "x_max": 755.0,
-                "y_max": 380.0
-            },
-            "localization_confidence": 0.9,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_004",
-            "type": "view_label",
-            "value": "Isometric 1:1",
-            "view": "Isometric",
-            "confidence": 0.98,
-            "bounding_box": {
-                "x_min": 155.0,
-                "y_min": 860.0,
-                "x_max": 235.0,
-                "y_max": 910.0
-            },
-            "localization_confidence": 0.9,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_005",
             "type": "title",
             "value": "EJERCICIO 59 ONSHAPE",
             "view": "Title block",
@@ -380,264 +305,84 @@
                 "x_min": 755.0,
                 "y_min": 845.0,
                 "x_max": 915.0,
-                "y_max": 862.0
+                "y_max": 865.0
             },
             "localization_confidence": 0.95,
             "localization_status": "localized"
         },
         {
-            "annotation_id": "TXT_006",
-            "type": "title_block_field",
-            "value": "NAME",
+            "annotation_id": "TXT_002",
+            "type": "scale",
+            "value": "1:1",
             "view": "Title block",
             "confidence": 0.95,
             "bounding_box": {
-                "x_min": 575.0,
-                "y_min": 778.0,
-                "x_max": 595.0,
-                "y_max": 788.0
+                "x_min": 725.0,
+                "y_min": 930.0,
+                "x_max": 748.0,
+                "y_max": 945.0
             },
-            "localization_confidence": 0.85,
+            "localization_confidence": 0.9,
             "localization_status": "localized"
         },
         {
-            "annotation_id": "TXT_007",
-            "type": "title_block_field",
-            "value": "SIGNATURE",
+            "annotation_id": "TXT_003",
+            "type": "size",
+            "value": "A4",
             "view": "Title block",
             "confidence": 0.95,
             "bounding_box": {
-                "x_min": 630.0,
-                "y_min": 778.0,
-                "x_max": 665.0,
-                "y_max": 788.0
+                "x_min": 708.0,
+                "y_min": 900.0,
+                "x_max": 728.0,
+                "y_max": 920.0
             },
-            "localization_confidence": 0.85,
+            "localization_confidence": 0.9,
             "localization_status": "localized"
         },
         {
-            "annotation_id": "TXT_008",
-            "type": "title_block_field",
-            "value": "DATE",
+            "annotation_id": "TXT_004",
+            "type": "sheet",
+            "value": "1 of 1",
             "view": "Title block",
             "confidence": 0.95,
             "bounding_box": {
-                "x_min": 678.0,
-                "y_min": 778.0,
-                "x_max": 695.0,
-                "y_max": 788.0
+                "x_min": 912.0,
+                "y_min": 930.0,
+                "x_max": 948.0,
+                "y_max": 945.0
             },
-            "localization_confidence": 0.85,
+            "localization_confidence": 0.9,
             "localization_status": "localized"
         },
         {
-            "annotation_id": "TXT_009",
-            "type": "title_block_field",
-            "value": "DRAWN",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 525.0,
-                "y_min": 800.0,
-                "x_max": 548.0,
-                "y_max": 810.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_010",
-            "type": "title_block_field",
+            "annotation_id": "TXT_005",
+            "type": "drawn_by",
             "value": "JUAN DAVID CRUZ CRUZ",
             "view": "Title block",
             "confidence": 0.95,
             "bounding_box": {
                 "x_min": 575.0,
-                "y_min": 798.0,
-                "x_max": 605.0,
+                "y_min": 795.0,
+                "x_max": 615.0,
                 "y_max": 815.0
             },
-            "localization_confidence": 0.85,
+            "localization_confidence": 0.9,
             "localization_status": "localized"
         },
         {
-            "annotation_id": "TXT_011",
-            "type": "title_block_field",
+            "annotation_id": "TXT_006",
+            "type": "date",
             "value": "2025-09-08",
             "view": "Title block",
             "confidence": 0.95,
             "bounding_box": {
-                "x_min": 675.0,
-                "y_min": 803.0,
+                "x_min": 672.0,
+                "y_min": 800.0,
                 "x_max": 700.0,
                 "y_max": 812.0
             },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_012",
-            "type": "title_block_field",
-            "value": "CHECKED",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 525.0,
-                "y_min": 818.0,
-                "x_max": 552.0,
-                "y_max": 828.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_013",
-            "type": "title_block_field",
-            "value": "APPROVED",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 525.0,
-                "y_min": 838.0,
-                "x_max": 555.0,
-                "y_max": 848.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_014",
-            "type": "title_block_field",
-            "value": "TITLE",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 705.0,
-                "y_min": 822.0,
-                "x_max": 722.0,
-                "y_max": 832.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_015",
-            "type": "title_block_field",
-            "value": "SIZE A4",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 705.0,
-                "y_min": 893.0,
-                "x_max": 728.0,
-                "y_max": 920.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_016",
-            "type": "title_block_field",
-            "value": "DWG NO.",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 738.0,
-                "y_min": 893.0,
-                "x_max": 758.0,
-                "y_max": 900.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_017",
-            "type": "title_block_field",
-            "value": "REV.",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 948.0,
-                "y_min": 893.0,
-                "x_max": 962.0,
-                "y_max": 900.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_018",
-            "type": "title_block_field",
-            "value": "SCALE 1:1",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 705.0,
-                "y_min": 928.0,
-                "x_max": 748.0,
-                "y_max": 942.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_019",
-            "type": "title_block_field",
-            "value": "WEIGHT",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 768.0,
-                "y_min": 928.0,
-                "x_max": 788.0,
-                "y_max": 935.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_020",
-            "type": "title_block_field",
-            "value": "SHEET 1 of 1",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 878.0,
-                "y_min": 928.0,
-                "x_max": 942.0,
-                "y_max": 942.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_021",
-            "type": "title_block_field",
-            "value": "MATERIAL",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 525.0,
-                "y_min": 905.0,
-                "x_max": 558.0,
-                "y_max": 915.0
-            },
-            "localization_confidence": 0.85,
-            "localization_status": "localized"
-        },
-        {
-            "annotation_id": "TXT_022",
-            "type": "title_block_field",
-            "value": "FINISH",
-            "view": "Title block",
-            "confidence": 0.95,
-            "bounding_box": {
-                "x_min": 615.0,
-                "y_min": 905.0,
-                "x_max": 638.0,
-                "y_max": 915.0
-            },
-            "localization_confidence": 0.85,
+            "localization_confidence": 0.9,
             "localization_status": "localized"
         }
     ],
@@ -647,12 +392,12 @@
             "type": "general_tolerance",
             "value": "UNLESS OTHERWISE SPECIFIED, DIMENSIONS ARE IN MILLIMETERS",
             "view": "Title block",
-            "confidence": 0.97,
+            "confidence": 0.95,
             "bounding_box": {
-                "x_min": 422.0,
-                "y_min": 770.0,
-                "x_max": 518.0,
-                "y_max": 795.0
+                "x_min": 425.0,
+                "y_min": 775.0,
+                "x_max": 520.0,
+                "y_max": 800.0
             },
             "localization_confidence": 0.9,
             "localization_status": "localized"
@@ -662,12 +407,12 @@
             "type": "angular_tolerance",
             "value": "ANGULAR = ± °",
             "view": "Title block",
-            "confidence": 0.95,
+            "confidence": 0.9,
             "bounding_box": {
                 "x_min": 472.0,
-                "y_min": 805.0,
-                "x_max": 500.0,
-                "y_max": 815.0
+                "y_min": 808.0,
+                "x_max": 510.0,
+                "y_max": 818.0
             },
             "localization_confidence": 0.85,
             "localization_status": "localized"
@@ -679,12 +424,12 @@
             "view": "Title block",
             "confidence": 0.9,
             "bounding_box": {
-                "x_min": 422.0,
+                "x_min": 425.0,
                 "y_min": 830.0,
-                "x_max": 478.0,
+                "x_max": 490.0,
                 "y_max": 850.0
             },
-            "localization_confidence": 0.8,
+            "localization_confidence": 0.85,
             "localization_status": "localized"
         },
         {
@@ -694,10 +439,10 @@
             "view": "Title block",
             "confidence": 0.97,
             "bounding_box": {
-                "x_min": 430.0,
-                "y_min": 860.0,
+                "x_min": 435.0,
+                "y_min": 862.0,
                 "x_max": 518.0,
-                "y_max": 872.0
+                "y_max": 875.0
             },
             "localization_confidence": 0.9,
             "localization_status": "localized"
@@ -707,11 +452,11 @@
             "type": "note",
             "value": "BREAK ALL SHARP EDGES AND REMOVE BURRS",
             "view": "Title block",
-            "confidence": 0.97,
+            "confidence": 0.95,
             "bounding_box": {
-                "x_min": 432.0,
-                "y_min": 880.0,
-                "x_max": 515.0,
+                "x_min": 435.0,
+                "y_min": 882.0,
+                "x_max": 518.0,
                 "y_max": 900.0
             },
             "localization_confidence": 0.9,
@@ -722,34 +467,34 @@
             "type": "projection",
             "value": "FIRST ANGLE PROJECTION",
             "view": "Title block",
-            "confidence": 0.97,
+            "confidence": 0.95,
             "bounding_box": {
-                "x_min": 432.0,
+                "x_min": 435.0,
                 "y_min": 905.0,
-                "x_max": 515.0,
-                "y_max": 945.0
+                "x_max": 518.0,
+                "y_max": 918.0
             },
             "localization_confidence": 0.9,
             "localization_status": "localized"
         }
     ],
     "uncertainties": [
-        "Material and finish fields in the title block are empty.",
-        "No GD&T feature control frames are present in the drawing.",
-        "Bounding boxes are estimated from visual layout and may have minor offsets."
+        "Material and finish fields in title block are empty.",
+        "No GD&T feature control frames present in the drawing.",
+        "Bounding boxes are estimated from visual layout; exact pixel positions may vary."
     ],
     "spatial_localization_metadata": {
         "coordinate_system": "normalized_0_to_1000",
         "origin": "top_left",
         "bounding_box_format": "x_min_y_min_x_max_y_max",
         "statistics": {
-            "total_annotations": 44,
-            "localized_annotations": 44,
+            "total_annotations": 27,
+            "localized_annotations": 27,
             "unlocalized_annotations": 0,
             "categories": {
                 "geometric_features": {
-                    "total": 6,
-                    "localized": 6,
+                    "total": 5,
+                    "localized": 5,
                     "unlocalized": 0
                 },
                 "dimensions": {
@@ -763,8 +508,8 @@
                     "unlocalized": 0
                 },
                 "text_annotations": {
-                    "total": 22,
-                    "localized": 22,
+                    "total": 6,
+                    "localized": 6,
                     "unlocalized": 0
                 },
                 "manufacturing_notes": {
