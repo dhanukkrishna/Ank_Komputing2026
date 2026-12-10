@@ -3,9 +3,9 @@
     "module": "context_reasoner",
     "status": "completed",
     "method": "geometry_topology_and_semantic_context",
-    "total_2d_features": 7,
+    "total_2d_features": 6,
     "total_3d_features": 9,
-    "total_candidate_pairs_evaluated": 13,
+    "total_candidate_pairs_evaluated": 11,
     "model_center": {
         "x": -3.500000000000001,
         "y": 10.728873577297385,
@@ -296,8 +296,36 @@
         },
         {
             "drawing_feature_id": "2D_FEATURE_003",
+            "drawing_feature_type": "boss",
+            "description": "Lug / boss with hole",
+            "candidate_count": 0,
+            "quantity_analysis": {
+                "score": null,
+                "expected_quantity": null,
+                "candidate_count": 0,
+                "reason": "No explicit quantity in drawing description."
+            },
+            "mapping_status": "unmatched",
+            "candidates": []
+        },
+        {
+            "drawing_feature_id": "2D_FEATURE_004",
+            "drawing_feature_type": "base",
+            "description": "Rectangular base plate",
+            "candidate_count": 0,
+            "quantity_analysis": {
+                "score": null,
+                "expected_quantity": null,
+                "candidate_count": 0,
+                "reason": "No explicit quantity in drawing description."
+            },
+            "mapping_status": "unmatched",
+            "candidates": []
+        },
+        {
+            "drawing_feature_id": "2D_FEATURE_005",
             "drawing_feature_type": "slot",
-            "description": "Bottom notch / slot in base",
+            "description": "Notch / slot at base front edge",
             "candidate_count": 5,
             "quantity_analysis": {
                 "score": null,
@@ -308,7 +336,7 @@
             "mapping_status": "ambiguous_candidates",
             "candidates": [
                 {
-                    "drawing_feature_id": "2D_FEATURE_003",
+                    "drawing_feature_id": "2D_FEATURE_005",
                     "cad_feature_id": "SLOT_CANDIDATE_4_6",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -355,7 +383,7 @@
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_003",
+                    "drawing_feature_id": "2D_FEATURE_005",
                     "cad_feature_id": "SLOT_CANDIDATE_8_10",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -402,7 +430,7 @@
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_003",
+                    "drawing_feature_id": "2D_FEATURE_005",
                     "cad_feature_id": "SLOT_CANDIDATE_4_16",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -449,7 +477,7 @@
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_003",
+                    "drawing_feature_id": "2D_FEATURE_005",
                     "cad_feature_id": "SLOT_CANDIDATE_6_13",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -496,7 +524,7 @@
                     "mapping_status": "ambiguous_candidate"
                 },
                 {
-                    "drawing_feature_id": "2D_FEATURE_003",
+                    "drawing_feature_id": "2D_FEATURE_005",
                     "cad_feature_id": "SLOT_CANDIDATE_7_10",
                     "drawing_feature_type": "slot",
                     "cad_feature_type": "slot_or_groove_candidate",
@@ -545,186 +573,44 @@
             ]
         },
         {
-            "drawing_feature_id": "2D_FEATURE_004",
-            "drawing_feature_type": "boss",
-            "description": "Base plate",
-            "candidate_count": 0,
-            "quantity_analysis": {
-                "score": null,
-                "expected_quantity": null,
-                "candidate_count": 0,
-                "reason": "No explicit quantity in drawing description."
-            },
-            "mapping_status": "unmatched",
-            "candidates": []
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_005",
-            "drawing_feature_type": "cylinder",
-            "description": "Lug with hole (left)",
-            "candidate_count": 2,
-            "quantity_analysis": {
-                "score": null,
-                "expected_quantity": null,
-                "candidate_count": 2,
-                "reason": "No explicit quantity in drawing description."
-            },
-            "mapping_status": "context_supported_candidates",
-            "candidates": [
-                {
-                    "drawing_feature_id": "2D_FEATURE_005",
-                    "cad_feature_id": "MF_003",
-                    "drawing_feature_type": "cylinder",
-                    "cad_feature_type": "rounded_lug_end_candidate",
-                    "source_face_ids": [
-                        12
-                    ],
-                    "context_scores": {
-                        "type": 0.8,
-                        "topology": 1.0,
-                        "symmetry": 1.0,
-                        "cross_feature": 1.0,
-                        "semantic": 1.0,
-                        "overall_context_score": 0.95,
-                        "score_type": "heuristic_not_probability"
-                    },
-                    "evidence": {
-                        "topology": {
-                            "score": 1.0,
-                            "valid": true,
-                            "source_face_count": 1,
-                            "reasons": [
-                                "Rounded lug candidate is supported by cylindrical geometry.",
-                                "Rounded surface connects to multiple planar faces."
-                            ]
-                        },
-                        "spatial_symmetry_score": 1.0,
-                        "cross_feature_relationships": {
-                            "score": 1.0,
-                            "related_features": [
-                                {
-                                    "related_feature_id": "MF_001",
-                                    "shared_planar_face_ids": [
-                                        6,
-                                        13
-                                    ],
-                                    "overlap_score": 1.0
-                                }
-                            ],
-                            "reasons": [
-                                "Candidate shares planar neighbors with the related feature family."
-                            ]
-                        },
-                        "semantic": {
-                            "score": 1.0,
-                            "reason": "Description supports the candidate feature type."
-                        },
-                        "quantity": {
-                            "score": null,
-                            "expected_quantity": null,
-                            "candidate_count": 2,
-                            "reason": "No explicit quantity in drawing description."
-                        }
-                    },
-                    "mapping_status": "supported_candidate"
-                },
-                {
-                    "drawing_feature_id": "2D_FEATURE_005",
-                    "cad_feature_id": "MF_004",
-                    "drawing_feature_type": "cylinder",
-                    "cad_feature_type": "rounded_lug_end_candidate",
-                    "source_face_ids": [
-                        14
-                    ],
-                    "context_scores": {
-                        "type": 0.8,
-                        "topology": 1.0,
-                        "symmetry": 1.0,
-                        "cross_feature": 1.0,
-                        "semantic": 1.0,
-                        "overall_context_score": 0.95,
-                        "score_type": "heuristic_not_probability"
-                    },
-                    "evidence": {
-                        "topology": {
-                            "score": 1.0,
-                            "valid": true,
-                            "source_face_count": 1,
-                            "reasons": [
-                                "Rounded lug candidate is supported by cylindrical geometry.",
-                                "Rounded surface connects to multiple planar faces."
-                            ]
-                        },
-                        "spatial_symmetry_score": 1.0,
-                        "cross_feature_relationships": {
-                            "score": 1.0,
-                            "related_features": [
-                                {
-                                    "related_feature_id": "MF_002",
-                                    "shared_planar_face_ids": [
-                                        4,
-                                        16
-                                    ],
-                                    "overlap_score": 1.0
-                                }
-                            ],
-                            "reasons": [
-                                "Candidate shares planar neighbors with the related feature family."
-                            ]
-                        },
-                        "semantic": {
-                            "score": 1.0,
-                            "reason": "Description supports the candidate feature type."
-                        },
-                        "quantity": {
-                            "score": null,
-                            "expected_quantity": null,
-                            "candidate_count": 2,
-                            "reason": "No explicit quantity in drawing description."
-                        }
-                    },
-                    "mapping_status": "supported_candidate"
-                }
-            ]
-        },
-        {
             "drawing_feature_id": "2D_FEATURE_006",
-            "drawing_feature_type": "cylinder",
-            "description": "Lug with hole (right)",
+            "drawing_feature_type": "hole",
+            "description": "Hole shown in isometric (two lugs)",
             "candidate_count": 2,
             "quantity_analysis": {
-                "score": null,
-                "expected_quantity": null,
+                "score": 1.0,
+                "expected_quantity": 2,
                 "candidate_count": 2,
-                "reason": "No explicit quantity in drawing description."
+                "reason": "Candidate quantity agrees with drawing description."
             },
             "mapping_status": "context_supported_candidates",
             "candidates": [
                 {
                     "drawing_feature_id": "2D_FEATURE_006",
-                    "cad_feature_id": "MF_003",
-                    "drawing_feature_type": "cylinder",
-                    "cad_feature_type": "rounded_lug_end_candidate",
+                    "cad_feature_id": "MF_001",
+                    "drawing_feature_type": "hole",
+                    "cad_feature_type": "through_hole_candidate",
                     "source_face_ids": [
-                        12
+                        1,
+                        18
                     ],
                     "context_scores": {
-                        "type": 0.8,
+                        "type": 1.0,
                         "topology": 1.0,
                         "symmetry": 1.0,
                         "cross_feature": 1.0,
                         "semantic": 1.0,
-                        "overall_context_score": 0.95,
+                        "overall_context_score": 1.0,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
                         "topology": {
                             "score": 1.0,
                             "valid": true,
-                            "source_face_count": 1,
+                            "source_face_count": 2,
                             "reasons": [
-                                "Rounded lug candidate is supported by cylindrical geometry.",
-                                "Rounded surface connects to multiple planar faces."
+                                "Source faces are cylindrical surfaces.",
+                                "Cylindrical source faces share adjacent faces."
                             ]
                         },
                         "spatial_symmetry_score": 1.0,
@@ -732,7 +618,7 @@
                             "score": 1.0,
                             "related_features": [
                                 {
-                                    "related_feature_id": "MF_001",
+                                    "related_feature_id": "MF_003",
                                     "shared_planar_face_ids": [
                                         6,
                                         13
@@ -749,39 +635,40 @@
                             "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": null,
-                            "expected_quantity": null,
+                            "score": 1.0,
+                            "expected_quantity": 2,
                             "candidate_count": 2,
-                            "reason": "No explicit quantity in drawing description."
+                            "reason": "Candidate quantity agrees with drawing description."
                         }
                     },
                     "mapping_status": "supported_candidate"
                 },
                 {
                     "drawing_feature_id": "2D_FEATURE_006",
-                    "cad_feature_id": "MF_004",
-                    "drawing_feature_type": "cylinder",
-                    "cad_feature_type": "rounded_lug_end_candidate",
+                    "cad_feature_id": "MF_002",
+                    "drawing_feature_type": "hole",
+                    "cad_feature_type": "through_hole_candidate",
                     "source_face_ids": [
-                        14
+                        2,
+                        17
                     ],
                     "context_scores": {
-                        "type": 0.8,
+                        "type": 1.0,
                         "topology": 1.0,
                         "symmetry": 1.0,
                         "cross_feature": 1.0,
                         "semantic": 1.0,
-                        "overall_context_score": 0.95,
+                        "overall_context_score": 1.0,
                         "score_type": "heuristic_not_probability"
                     },
                     "evidence": {
                         "topology": {
                             "score": 1.0,
                             "valid": true,
-                            "source_face_count": 1,
+                            "source_face_count": 2,
                             "reasons": [
-                                "Rounded lug candidate is supported by cylindrical geometry.",
-                                "Rounded surface connects to multiple planar faces."
+                                "Source faces are cylindrical surfaces.",
+                                "Cylindrical source faces share adjacent faces."
                             ]
                         },
                         "spatial_symmetry_score": 1.0,
@@ -789,7 +676,7 @@
                             "score": 1.0,
                             "related_features": [
                                 {
-                                    "related_feature_id": "MF_002",
+                                    "related_feature_id": "MF_004",
                                     "shared_planar_face_ids": [
                                         4,
                                         16
@@ -806,29 +693,15 @@
                             "reason": "Description supports the candidate feature type."
                         },
                         "quantity": {
-                            "score": null,
-                            "expected_quantity": null,
+                            "score": 1.0,
+                            "expected_quantity": 2,
                             "candidate_count": 2,
-                            "reason": "No explicit quantity in drawing description."
+                            "reason": "Candidate quantity agrees with drawing description."
                         }
                     },
                     "mapping_status": "supported_candidate"
                 }
             ]
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_007",
-            "drawing_feature_type": "pocket",
-            "description": "U-shaped cutout",
-            "candidate_count": 0,
-            "quantity_analysis": {
-                "score": null,
-                "expected_quantity": null,
-                "candidate_count": 0,
-                "reason": "No explicit quantity in drawing description."
-            },
-            "mapping_status": "unmatched",
-            "candidates": []
         }
     ],
     "candidate_pairs": [
@@ -1063,7 +936,7 @@
             "mapping_status": "supported_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_003",
+            "drawing_feature_id": "2D_FEATURE_005",
             "cad_feature_id": "SLOT_CANDIDATE_4_6",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1110,7 +983,7 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_003",
+            "drawing_feature_id": "2D_FEATURE_005",
             "cad_feature_id": "SLOT_CANDIDATE_8_10",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1157,7 +1030,7 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_003",
+            "drawing_feature_id": "2D_FEATURE_005",
             "cad_feature_id": "SLOT_CANDIDATE_4_16",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1204,7 +1077,7 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_003",
+            "drawing_feature_id": "2D_FEATURE_005",
             "cad_feature_id": "SLOT_CANDIDATE_6_13",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1251,7 +1124,7 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_003",
+            "drawing_feature_id": "2D_FEATURE_005",
             "cad_feature_id": "SLOT_CANDIDATE_7_10",
             "drawing_feature_type": "slot",
             "cad_feature_type": "slot_or_groove_candidate",
@@ -1298,30 +1171,31 @@
             "mapping_status": "ambiguous_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
-            "cad_feature_id": "MF_003",
-            "drawing_feature_type": "cylinder",
-            "cad_feature_type": "rounded_lug_end_candidate",
+            "drawing_feature_id": "2D_FEATURE_006",
+            "cad_feature_id": "MF_001",
+            "drawing_feature_type": "hole",
+            "cad_feature_type": "through_hole_candidate",
             "source_face_ids": [
-                12
+                1,
+                18
             ],
             "context_scores": {
-                "type": 0.8,
+                "type": 1.0,
                 "topology": 1.0,
                 "symmetry": 1.0,
                 "cross_feature": 1.0,
                 "semantic": 1.0,
-                "overall_context_score": 0.95,
+                "overall_context_score": 1.0,
                 "score_type": "heuristic_not_probability"
             },
             "evidence": {
                 "topology": {
                     "score": 1.0,
                     "valid": true,
-                    "source_face_count": 1,
+                    "source_face_count": 2,
                     "reasons": [
-                        "Rounded lug candidate is supported by cylindrical geometry.",
-                        "Rounded surface connects to multiple planar faces."
+                        "Source faces are cylindrical surfaces.",
+                        "Cylindrical source faces share adjacent faces."
                     ]
                 },
                 "spatial_symmetry_score": 1.0,
@@ -1329,7 +1203,7 @@
                     "score": 1.0,
                     "related_features": [
                         {
-                            "related_feature_id": "MF_001",
+                            "related_feature_id": "MF_003",
                             "shared_planar_face_ids": [
                                 6,
                                 13
@@ -1346,39 +1220,40 @@
                     "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": null,
-                    "expected_quantity": null,
+                    "score": 1.0,
+                    "expected_quantity": 2,
                     "candidate_count": 2,
-                    "reason": "No explicit quantity in drawing description."
+                    "reason": "Candidate quantity agrees with drawing description."
                 }
             },
             "mapping_status": "supported_candidate"
         },
         {
-            "drawing_feature_id": "2D_FEATURE_005",
-            "cad_feature_id": "MF_004",
-            "drawing_feature_type": "cylinder",
-            "cad_feature_type": "rounded_lug_end_candidate",
+            "drawing_feature_id": "2D_FEATURE_006",
+            "cad_feature_id": "MF_002",
+            "drawing_feature_type": "hole",
+            "cad_feature_type": "through_hole_candidate",
             "source_face_ids": [
-                14
+                2,
+                17
             ],
             "context_scores": {
-                "type": 0.8,
+                "type": 1.0,
                 "topology": 1.0,
                 "symmetry": 1.0,
                 "cross_feature": 1.0,
                 "semantic": 1.0,
-                "overall_context_score": 0.95,
+                "overall_context_score": 1.0,
                 "score_type": "heuristic_not_probability"
             },
             "evidence": {
                 "topology": {
                     "score": 1.0,
                     "valid": true,
-                    "source_face_count": 1,
+                    "source_face_count": 2,
                     "reasons": [
-                        "Rounded lug candidate is supported by cylindrical geometry.",
-                        "Rounded surface connects to multiple planar faces."
+                        "Source faces are cylindrical surfaces.",
+                        "Cylindrical source faces share adjacent faces."
                     ]
                 },
                 "spatial_symmetry_score": 1.0,
@@ -1386,7 +1261,7 @@
                     "score": 1.0,
                     "related_features": [
                         {
-                            "related_feature_id": "MF_002",
+                            "related_feature_id": "MF_004",
                             "shared_planar_face_ids": [
                                 4,
                                 16
@@ -1403,124 +1278,10 @@
                     "reason": "Description supports the candidate feature type."
                 },
                 "quantity": {
-                    "score": null,
-                    "expected_quantity": null,
+                    "score": 1.0,
+                    "expected_quantity": 2,
                     "candidate_count": 2,
-                    "reason": "No explicit quantity in drawing description."
-                }
-            },
-            "mapping_status": "supported_candidate"
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_006",
-            "cad_feature_id": "MF_003",
-            "drawing_feature_type": "cylinder",
-            "cad_feature_type": "rounded_lug_end_candidate",
-            "source_face_ids": [
-                12
-            ],
-            "context_scores": {
-                "type": 0.8,
-                "topology": 1.0,
-                "symmetry": 1.0,
-                "cross_feature": 1.0,
-                "semantic": 1.0,
-                "overall_context_score": 0.95,
-                "score_type": "heuristic_not_probability"
-            },
-            "evidence": {
-                "topology": {
-                    "score": 1.0,
-                    "valid": true,
-                    "source_face_count": 1,
-                    "reasons": [
-                        "Rounded lug candidate is supported by cylindrical geometry.",
-                        "Rounded surface connects to multiple planar faces."
-                    ]
-                },
-                "spatial_symmetry_score": 1.0,
-                "cross_feature_relationships": {
-                    "score": 1.0,
-                    "related_features": [
-                        {
-                            "related_feature_id": "MF_001",
-                            "shared_planar_face_ids": [
-                                6,
-                                13
-                            ],
-                            "overlap_score": 1.0
-                        }
-                    ],
-                    "reasons": [
-                        "Candidate shares planar neighbors with the related feature family."
-                    ]
-                },
-                "semantic": {
-                    "score": 1.0,
-                    "reason": "Description supports the candidate feature type."
-                },
-                "quantity": {
-                    "score": null,
-                    "expected_quantity": null,
-                    "candidate_count": 2,
-                    "reason": "No explicit quantity in drawing description."
-                }
-            },
-            "mapping_status": "supported_candidate"
-        },
-        {
-            "drawing_feature_id": "2D_FEATURE_006",
-            "cad_feature_id": "MF_004",
-            "drawing_feature_type": "cylinder",
-            "cad_feature_type": "rounded_lug_end_candidate",
-            "source_face_ids": [
-                14
-            ],
-            "context_scores": {
-                "type": 0.8,
-                "topology": 1.0,
-                "symmetry": 1.0,
-                "cross_feature": 1.0,
-                "semantic": 1.0,
-                "overall_context_score": 0.95,
-                "score_type": "heuristic_not_probability"
-            },
-            "evidence": {
-                "topology": {
-                    "score": 1.0,
-                    "valid": true,
-                    "source_face_count": 1,
-                    "reasons": [
-                        "Rounded lug candidate is supported by cylindrical geometry.",
-                        "Rounded surface connects to multiple planar faces."
-                    ]
-                },
-                "spatial_symmetry_score": 1.0,
-                "cross_feature_relationships": {
-                    "score": 1.0,
-                    "related_features": [
-                        {
-                            "related_feature_id": "MF_002",
-                            "shared_planar_face_ids": [
-                                4,
-                                16
-                            ],
-                            "overlap_score": 1.0
-                        }
-                    ],
-                    "reasons": [
-                        "Candidate shares planar neighbors with the related feature family."
-                    ]
-                },
-                "semantic": {
-                    "score": 1.0,
-                    "reason": "Description supports the candidate feature type."
-                },
-                "quantity": {
-                    "score": null,
-                    "expected_quantity": null,
-                    "candidate_count": 2,
-                    "reason": "No explicit quantity in drawing description."
+                    "reason": "Candidate quantity agrees with drawing description."
                 }
             },
             "mapping_status": "supported_candidate"

@@ -26,9 +26,9 @@
                 "view": "Front",
                 "recognition_confidence": 0.95,
                 "bounding_box": {
-                    "x_min": 215.0,
+                    "x_min": 218.0,
                     "y_min": 175.0,
-                    "x_max": 265.0,
+                    "x_max": 268.0,
                     "y_max": 235.0
                 },
                 "localization_confidence": 0.85,
@@ -46,9 +46,9 @@
                         "view": "Front",
                         "confidence": 0.95,
                         "bounding_box": {
-                            "x_min": 215.0,
+                            "x_min": 218.0,
                             "y_min": 175.0,
-                            "x_max": 265.0,
+                            "x_max": 268.0,
                             "y_max": 235.0
                         },
                         "localization_confidence": 0.85,
@@ -67,9 +67,9 @@
                 "view": "Front",
                 "recognition_confidence": 0.9,
                 "bounding_box": {
-                    "x_min": 200.0,
+                    "x_min": 198.0,
                     "y_min": 150.0,
-                    "x_max": 285.0,
+                    "x_max": 288.0,
                     "y_max": 230.0
                 },
                 "localization_confidence": 0.8,
@@ -87,9 +87,9 @@
                         "view": "Front",
                         "confidence": 0.9,
                         "bounding_box": {
-                            "x_min": 200.0,
+                            "x_min": 198.0,
                             "y_min": 150.0,
-                            "x_max": 285.0,
+                            "x_max": 288.0,
                             "y_max": 230.0
                         },
                         "localization_confidence": 0.8,
@@ -103,12 +103,86 @@
                 "feature_id": "2D_FEATURE_003",
                 "source": "2d_drawing",
                 "source_annotation_id": "GEO_003",
+                "feature_type": "boss",
+                "description": "Lug / boss with hole",
+                "view": "Front",
+                "recognition_confidence": 0.85,
+                "bounding_box": {
+                    "x_min": 198.0,
+                    "y_min": 150.0,
+                    "x_max": 288.0,
+                    "y_max": 255.0
+                },
+                "localization_confidence": 0.75,
+                "localization_status": "localized",
+                "parameters": {},
+                "evidence": {
+                    "original_annotation": {
+                        "annotation_id": "GEO_003",
+                        "type": "boss",
+                        "description": "Lug / boss with hole",
+                        "view": "Front",
+                        "confidence": 0.85,
+                        "bounding_box": {
+                            "x_min": 198.0,
+                            "y_min": 150.0,
+                            "x_max": 288.0,
+                            "y_max": 255.0
+                        },
+                        "localization_confidence": 0.75,
+                        "localization_status": "localized"
+                    },
+                    "extraction_method": "VLM_annotation"
+                },
+                "validation_status": "unverified_annotation"
+            },
+            {
+                "feature_id": "2D_FEATURE_004",
+                "source": "2d_drawing",
+                "source_annotation_id": "GEO_004",
+                "feature_type": "base",
+                "description": "Rectangular base plate",
+                "view": "Front",
+                "recognition_confidence": 0.9,
+                "bounding_box": {
+                    "x_min": 178.0,
+                    "y_min": 255.0,
+                    "x_max": 288.0,
+                    "y_max": 320.0
+                },
+                "localization_confidence": 0.8,
+                "localization_status": "localized",
+                "parameters": {},
+                "evidence": {
+                    "original_annotation": {
+                        "annotation_id": "GEO_004",
+                        "type": "base",
+                        "description": "Rectangular base plate",
+                        "view": "Front",
+                        "confidence": 0.9,
+                        "bounding_box": {
+                            "x_min": 178.0,
+                            "y_min": 255.0,
+                            "x_max": 288.0,
+                            "y_max": 320.0
+                        },
+                        "localization_confidence": 0.8,
+                        "localization_status": "localized"
+                    },
+                    "extraction_method": "VLM_annotation"
+                },
+                "validation_status": "unverified_annotation"
+            },
+            {
+                "feature_id": "2D_FEATURE_005",
+                "source": "2d_drawing",
+                "source_annotation_id": "GEO_005",
                 "feature_type": "slot",
-                "description": "Bottom notch / slot in base",
+                "description": "Notch / slot at base front edge",
                 "view": "Front",
                 "recognition_confidence": 0.8,
                 "bounding_box": {
-                    "x_min": 180.0,
+                    "x_min": 185.0,
                     "y_min": 290.0,
                     "x_max": 245.0,
                     "y_max": 320.0
@@ -118,13 +192,13 @@
                 "parameters": {},
                 "evidence": {
                     "original_annotation": {
-                        "annotation_id": "GEO_003",
+                        "annotation_id": "GEO_005",
                         "type": "slot",
-                        "description": "Bottom notch / slot in base",
+                        "description": "Notch / slot at base front edge",
                         "view": "Front",
                         "confidence": 0.8,
                         "bounding_box": {
-                            "x_min": 180.0,
+                            "x_min": 185.0,
                             "y_min": 290.0,
                             "x_max": 245.0,
                             "y_max": 320.0
@@ -137,145 +211,34 @@
                 "validation_status": "unverified_annotation"
             },
             {
-                "feature_id": "2D_FEATURE_004",
-                "source": "2d_drawing",
-                "source_annotation_id": "GEO_004",
-                "feature_type": "boss",
-                "description": "Base plate",
-                "view": "Front",
-                "recognition_confidence": 0.85,
-                "bounding_box": {
-                    "x_min": 180.0,
-                    "y_min": 255.0,
-                    "x_max": 285.0,
-                    "y_max": 320.0
-                },
-                "localization_confidence": 0.75,
-                "localization_status": "localized",
-                "parameters": {},
-                "evidence": {
-                    "original_annotation": {
-                        "annotation_id": "GEO_004",
-                        "type": "boss",
-                        "description": "Base plate",
-                        "view": "Front",
-                        "confidence": 0.85,
-                        "bounding_box": {
-                            "x_min": 180.0,
-                            "y_min": 255.0,
-                            "x_max": 285.0,
-                            "y_max": 320.0
-                        },
-                        "localization_confidence": 0.75,
-                        "localization_status": "localized"
-                    },
-                    "extraction_method": "VLM_annotation"
-                },
-                "validation_status": "unverified_annotation"
-            },
-            {
-                "feature_id": "2D_FEATURE_005",
-                "source": "2d_drawing",
-                "source_annotation_id": "GEO_005",
-                "feature_type": "cylinder",
-                "description": "Lug with hole (left)",
-                "view": "Isometric",
-                "recognition_confidence": 0.9,
-                "bounding_box": {
-                    "x_min": 120.0,
-                    "y_min": 595.0,
-                    "x_max": 210.0,
-                    "y_max": 740.0
-                },
-                "localization_confidence": 0.85,
-                "localization_status": "localized",
-                "parameters": {},
-                "evidence": {
-                    "original_annotation": {
-                        "annotation_id": "GEO_005",
-                        "type": "cylinder",
-                        "description": "Lug with hole (left)",
-                        "view": "Isometric",
-                        "confidence": 0.9,
-                        "bounding_box": {
-                            "x_min": 120.0,
-                            "y_min": 595.0,
-                            "x_max": 210.0,
-                            "y_max": 740.0
-                        },
-                        "localization_confidence": 0.85,
-                        "localization_status": "localized"
-                    },
-                    "extraction_method": "VLM_annotation"
-                },
-                "validation_status": "unverified_annotation"
-            },
-            {
                 "feature_id": "2D_FEATURE_006",
                 "source": "2d_drawing",
                 "source_annotation_id": "GEO_006",
-                "feature_type": "cylinder",
-                "description": "Lug with hole (right)",
+                "feature_type": "hole",
+                "description": "Hole shown in isometric (two lugs)",
                 "view": "Isometric",
                 "recognition_confidence": 0.9,
                 "bounding_box": {
-                    "x_min": 195.0,
-                    "y_min": 655.0,
-                    "x_max": 280.0,
-                    "y_max": 810.0
-                },
-                "localization_confidence": 0.85,
-                "localization_status": "localized",
-                "parameters": {},
-                "evidence": {
-                    "original_annotation": {
-                        "annotation_id": "GEO_006",
-                        "type": "cylinder",
-                        "description": "Lug with hole (right)",
-                        "view": "Isometric",
-                        "confidence": 0.9,
-                        "bounding_box": {
-                            "x_min": 195.0,
-                            "y_min": 655.0,
-                            "x_max": 280.0,
-                            "y_max": 810.0
-                        },
-                        "localization_confidence": 0.85,
-                        "localization_status": "localized"
-                    },
-                    "extraction_method": "VLM_annotation"
-                },
-                "validation_status": "unverified_annotation"
-            },
-            {
-                "feature_id": "2D_FEATURE_007",
-                "source": "2d_drawing",
-                "source_annotation_id": "GEO_007",
-                "feature_type": "pocket",
-                "description": "U-shaped cutout",
-                "view": "Left",
-                "recognition_confidence": 0.85,
-                "bounding_box": {
-                    "x_min": 665.0,
-                    "y_min": 145.0,
-                    "x_max": 805.0,
-                    "y_max": 255.0
+                    "x_min": 155.0,
+                    "y_min": 650.0,
+                    "x_max": 270.0,
+                    "y_max": 770.0
                 },
                 "localization_confidence": 0.8,
                 "localization_status": "localized",
                 "parameters": {},
                 "evidence": {
                     "original_annotation": {
-                        "annotation_id": "GEO_007",
-                        "type": "pocket",
-                        "description": "U-shaped cutout",
-                        "view": "Left",
-                        "confidence": 0.85,
+                        "annotation_id": "GEO_006",
+                        "type": "hole",
+                        "description": "Hole shown in isometric (two lugs)",
+                        "view": "Isometric",
+                        "confidence": 0.9,
                         "bounding_box": {
-                            "x_min": 665.0,
-                            "y_min": 145.0,
-                            "x_max": 805.0,
-                            "y_max": 255.0
+                            "x_min": 155.0,
+                            "y_min": 650.0,
+                            "x_max": 270.0,
+                            "y_max": 770.0
                         },
                         "localization_confidence": 0.8,
                         "localization_status": "localized"
@@ -369,7 +332,7 @@
                 "value_numeric": 5.0,
                 "unit": "MILLIMETERS",
                 "view": "Front",
-                "recognition_confidence": 0.93,
+                "recognition_confidence": 0.95,
                 "source": "2d_drawing",
                 "association_status": "unassigned",
                 "associated_feature_ids": []
@@ -381,7 +344,7 @@
                 "value_numeric": 20.0,
                 "unit": "MILLIMETERS",
                 "view": "Top",
-                "recognition_confidence": 0.95,
+                "recognition_confidence": 0.96,
                 "source": "2d_drawing",
                 "association_status": "unassigned",
                 "associated_feature_ids": []
@@ -393,7 +356,7 @@
                 "value_numeric": 10.0,
                 "unit": "MILLIMETERS",
                 "view": "Top",
-                "recognition_confidence": 0.95,
+                "recognition_confidence": 0.96,
                 "source": "2d_drawing",
                 "association_status": "unassigned",
                 "associated_feature_ids": []
@@ -405,7 +368,7 @@
                 "value_numeric": 40.0,
                 "unit": "MILLIMETERS",
                 "view": "Left",
-                "recognition_confidence": 0.96,
+                "recognition_confidence": 0.97,
                 "source": "2d_drawing",
                 "association_status": "unassigned",
                 "associated_feature_ids": []
@@ -423,7 +386,7 @@
                     "x_min": 210.0,
                     "y_min": 335.0,
                     "x_max": 255.0,
-                    "y_max": 385.0
+                    "y_max": 380.0
                 },
                 "localization_confidence": 0.9,
                 "localization_status": "localized"
@@ -437,7 +400,7 @@
                 "bounding_box": {
                     "x_min": 460.0,
                     "y_min": 530.0,
-                    "x_max": 500.0,
+                    "x_max": 490.0,
                     "y_max": 575.0
                 },
                 "localization_confidence": 0.9,
@@ -452,8 +415,8 @@
                 "bounding_box": {
                     "x_min": 720.0,
                     "y_min": 335.0,
-                    "x_max": 760.0,
-                    "y_max": 385.0
+                    "x_max": 755.0,
+                    "y_max": 380.0
                 },
                 "localization_confidence": 0.9,
                 "localization_status": "localized"
@@ -467,7 +430,7 @@
                 "bounding_box": {
                     "x_min": 155.0,
                     "y_min": 865.0,
-                    "x_max": 235.0,
+                    "x_max": 245.0,
                     "y_max": 910.0
                 },
                 "localization_confidence": 0.9,
@@ -480,7 +443,7 @@
                 "view": "Title block",
                 "confidence": 0.99,
                 "bounding_box": {
-                    "x_min": 755.0,
+                    "x_min": 750.0,
                     "y_min": 845.0,
                     "x_max": 915.0,
                     "y_max": 865.0
@@ -527,7 +490,7 @@
                 "bounding_box": {
                     "x_min": 910.0,
                     "y_min": 930.0,
-                    "x_max": 950.0,
+                    "x_max": 955.0,
                     "y_max": 945.0
                 },
                 "localization_confidence": 0.85,
@@ -540,10 +503,10 @@
                 "view": "Title block",
                 "confidence": 0.9,
                 "bounding_box": {
-                    "x_min": 575.0,
+                    "x_min": 525.0,
                     "y_min": 800.0,
-                    "x_max": 615.0,
-                    "y_max": 825.0
+                    "x_max": 565.0,
+                    "y_max": 820.0
                 },
                 "localization_confidence": 0.8,
                 "localization_status": "localized"
@@ -573,7 +536,7 @@
                 "confidence": 0.95,
                 "bounding_box": {
                     "x_min": 425.0,
-                    "y_min": 775.0,
+                    "y_min": 778.0,
                     "x_max": 520.0,
                     "y_max": 795.0
                 },
@@ -604,7 +567,7 @@
                 "bounding_box": {
                     "x_min": 425.0,
                     "y_min": 833.0,
-                    "x_max": 475.0,
+                    "x_max": 478.0,
                     "y_max": 845.0
                 },
                 "localization_confidence": 0.8,
@@ -618,9 +581,9 @@
                 "confidence": 0.95,
                 "bounding_box": {
                     "x_min": 435.0,
-                    "y_min": 863.0,
-                    "x_max": 515.0,
-                    "y_max": 875.0
+                    "y_min": 865.0,
+                    "x_max": 518.0,
+                    "y_max": 877.0
                 },
                 "localization_confidence": 0.85,
                 "localization_status": "localized"
@@ -633,9 +596,9 @@
                 "confidence": 0.95,
                 "bounding_box": {
                     "x_min": 435.0,
-                    "y_min": 882.0,
-                    "x_max": 515.0,
-                    "y_max": 898.0
+                    "y_min": 883.0,
+                    "x_max": 518.0,
+                    "y_max": 900.0
                 },
                 "localization_confidence": 0.85,
                 "localization_status": "localized"
@@ -649,7 +612,7 @@
                 "bounding_box": {
                     "x_min": 435.0,
                     "y_min": 905.0,
-                    "x_max": 515.0,
+                    "x_max": 520.0,
                     "y_max": 917.0
                 },
                 "localization_confidence": 0.85,
@@ -658,8 +621,9 @@
         ],
         "uncertainties": [
             "Material and finish fields in title block are empty.",
-            "No GD&T feature control frames present in the drawing.",
-            "Bounding boxes are estimated from visual layout and may have minor offsets."
+            "No GD&T feature control frames are present in the drawing.",
+            "Bounding boxes are estimated from a normalized grid and may have minor offsets.",
+            "The 5 dimension corresponds to a notch/step at the base; exact feature interpretation is approximate."
         ]
     },
     "model_3d": {
