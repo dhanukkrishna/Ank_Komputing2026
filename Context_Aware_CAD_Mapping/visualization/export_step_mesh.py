@@ -8,6 +8,7 @@ from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
 from OCP.TopExp import TopExp
 from OCP.collections import (
     IndexedMap_TopoDS_Shape_TopTools_ShapeMapHasher,
+    IndexedDataMap_TopoDS_Shape_List_TopoDS_Shape_TopTools_ShapeMapHasher,
 )
 from OCP.TopoDS import TopoDS
 from OCP.TopLoc import TopLoc_Location
