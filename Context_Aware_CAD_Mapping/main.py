@@ -1,38 +1,37 @@
 
 """
 Context-Aware CAD Mapping
--------------------------
-Main orchestration pipeline for:
+Interactive 3D STEP PMI Viewer
 
-Objective 1:
-    Interactive PMI Viewer
-    - Original 2D drawing
-    - 3D STEP B-rep geometry
-    - Drawing annotation extraction
-    - 2D-to-3D candidate correspondence
-    - Context reasoning
-    - Final correspondence ranking
-    - Confidence and ambiguity assessment
-    - Per-face mesh generation for interactive visualization
-
-Objective 2:
-    STEP AP242 with native PMI
-    - Export readiness/status reporting
-    - Native PMI authoring is a separate stage and is
-      NOT claimed to be implemented by the current repository.
-
-Supported input:
-    STEP / STP files (AP203 or AP214 geometry input)
-    Drawing image (PNG / JPG / JPEG)
-
-Run:
+Single entry point:
     python main.py
+
+Pipeline:
+    1. Input loading
+    2. 2D drawing annotation extraction
+    3. STEP B-Rep geometry extraction
+    4. Geometric feature recognition
+    5. Semantic feature recognition
+    6. Slot and groove recognition
+    7. STEP face mesh generation
+    8. 2D/3D feature normalization
+    9. Candidate correspondence generation
+    10. Context-aware reasoning
+    11. Final correspondence
+    12. Confidence and ambiguity assessment
+    13. Interactive viewer data validation
+
+The pipeline then starts the PMI review server.
+
+AP242 export is intentionally excluded.
 """
 
 import json
 import sys
+
 from pathlib import Path
 from datetime import datetime, timezone
+
 
 # ============================================================
 # PROJECT PATHS
@@ -60,6 +59,7 @@ STEP_PATH = (
 OUTPUT_DIR = PROJECT_ROOT / "outputs"
 
 OUTPUT_2D = OUTPUT_DIR / "2d" / "2d_annotations.json"
+
 OUTPUT_3D = OUTPUT_DIR / "3d" / "3d_geometry.json"
 
 OUTPUT_GEOMETRIC_CANDIDATES = (
@@ -102,12 +102,9 @@ OUTPUT_PIPELINE_REPORT = (
     OUTPUT_DIR / "pipeline_report.json"
 )
 
-OUTPUT_AP242_STATUS = (
-    OUTPUT_DIR / "ap242" / "export_status.json"
-)
 
 # ============================================================
-# EXISTING PROJECT MODULES
+# PROJECT MODULES
 # ============================================================
 
 from src.input_loader import load_drawing, load_step
@@ -150,8 +147,9 @@ from visualization.export_step_mesh import export_face_meshes
 
 from src.mapping.pmi_review_server import PMIReviewServer
 
+
 # ============================================================
-# GENERAL UTILITIES
+# PIPELINE STATUS
 # ============================================================
 
 PIPELINE_STATUS = {}
@@ -185,7 +183,12 @@ def save_json(data, output_path):
         )
 
 
+# ============================================================
+# INPUT VALIDATION
+# ============================================================
+
 def validate_inputs():
+
     if not DRAWING_PATH.exists():
         raise FileNotFoundError(
             f"Drawing file not found: {DRAWING_PATH}"
@@ -196,18 +199,16 @@ def validate_inputs():
             f"STEP file not found: {STEP_PATH}"
         )
 
-    extension = STEP_PATH.suffix.lower()
-
-    if extension not in {".step", ".stp"}:
+    if STEP_PATH.suffix.lower() not in {".step", ".stp"}:
         raise ValueError(
-            "Input model must be a STEP or STP file."
+            "The 3D model must be a STEP or STP file."
         )
 
     if DRAWING_PATH.suffix.lower() not in {
         ".png", ".jpg", ".jpeg"
     }:
         raise ValueError(
-            "Drawing must be a PNG, JPG, or JPEG image."
+            "The engineering drawing must be PNG, JPG or JPEG."
         )
 
     print("Drawing:", DRAWING_PATH)
@@ -215,12 +216,16 @@ def validate_inputs():
 
 
 # ============================================================
-# OBJECTIVE 1 — INTERACTIVE PMI VIEWER
+# MAIN PIPELINE
 # ============================================================
 
 def run_viewer_pipeline():
 
+    global PIPELINE_STATUS
+    PIPELINE_STATUS = {}
+
     print("\nCONTEXT-AWARE CAD MAPPING PIPELINE")
+    print("Interactive 3D STEP PMI Viewer")
 
     validate_inputs()
 
@@ -233,6 +238,11 @@ def run_viewer_pipeline():
     drawing_info = load_drawing(DRAWING_PATH)
 
     step_shape, step_info = load_step(STEP_PATH)
+
+    if step_shape is None or step_shape.IsNull():
+        raise RuntimeError(
+            "The STEP loader returned an empty or null shape."
+        )
 
     mark_stage(
         "input_loading",
@@ -286,19 +296,15 @@ def run_viewer_pipeline():
         OUTPUT_3D
     )
 
-    geometry_summary = geometry_data.get(
-        "model_metadata", {}
-    )
-
     mark_stage(
         "step_geometry_extraction",
         "completed",
         OUTPUT_3D,
-        geometry_summary
+        geometry_data.get("model_metadata", {})
     )
 
     # --------------------------------------------------------
-    # STAGE 4 — GEOMETRIC FEATURE CANDIDATES
+    # STAGE 4 — GEOMETRIC FEATURE RECOGNITION
     # --------------------------------------------------------
 
     log_stage(4, "GEOMETRIC FEATURE EXTRACTION")
@@ -356,29 +362,28 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 7 — FACE MESH GENERATION
+    # STAGE 7 — STEP FACE MESH GENERATION
     # --------------------------------------------------------
-    # The existing Three.js viewer requires face_mesh.json.
-    # Mesh face IDs must match the face IDs in 3d_geometry.json.
 
-    log_stage(7, "3D FACE MESH GENERATION")
+    log_stage(7, "3D STEP FACE MESH GENERATION")
 
     face_meshes = export_face_meshes(step_shape)
 
     geometry_face_ids = [
-        face["face_id"]
+        int(face["face_id"])
         for face in geometry_data.get("faces", [])
     ]
 
     mesh_face_ids = [
-        face["face_id"]
+        int(face["face_id"])
         for face in face_meshes
     ]
 
     if geometry_face_ids != mesh_face_ids:
         raise RuntimeError(
-            "Face ID mismatch between geometry extraction "
-            "and visualization mesh generation."
+            "Face ID mismatch between STEP geometry and face mesh.\n"
+            f"Geometry face IDs: {geometry_face_ids}\n"
+            f"Mesh face IDs: {mesh_face_ids}"
         )
 
     mesh_output = {
@@ -486,7 +491,7 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 11 — FINAL CORRESPONDENCE
+    # STAGE 11 — FINAL DRAWING-TO-3D CORRESPONDENCE
     # --------------------------------------------------------
 
     log_stage(11, "FINAL DRAWING-TO-3D CORRESPONDENCE")
@@ -523,7 +528,7 @@ def run_viewer_pipeline():
             "A leading candidate is not a confirmed match.",
             "Ambiguous mappings are not arbitrarily selected.",
             "Heuristic scores are not probabilities.",
-            "Dimensions and GD&T still require annotation-level mapping."
+            "Dimensions and GD&T require annotation-level mapping."
         ]
     }
 
@@ -592,46 +597,56 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 13 — VIEWER READINESS VALIDATION
+    # STAGE 13 — VIEWER DATA VALIDATION
     # --------------------------------------------------------
 
     log_stage(13, "INTERACTIVE VIEWER DATA VALIDATION")
 
-    required_viewer_files = [
+    required_files = [
         OUTPUT_2D,
         OUTPUT_3D,
         OUTPUT_FACE_MESH,
         OUTPUT_NORMALIZED,
+        OUTPUT_CANDIDATES,
+        OUTPUT_CONTEXT,
         OUTPUT_CORRESPONDENCE,
         OUTPUT_CONFIDENCE
     ]
 
     missing_files = [
         str(path)
-        for path in required_viewer_files
+        for path in required_files
         if not path.exists()
     ]
 
     if missing_files:
         raise RuntimeError(
-            "Viewer data is incomplete:\n"
+            "Required viewer files are missing:\n"
             + "\n".join(missing_files)
         )
 
     viewer_report = {
-        "viewer": "Interactive PMI Viewer",
+        "viewer": "Interactive 3D STEP PMI Viewer",
         "status": "data_ready",
         "viewer_entry": str(
             PROJECT_ROOT / "visualization" / "index.html"
         ),
         "required_data": [
             str(path.relative_to(PROJECT_ROOT))
-            for path in required_viewer_files
+            for path in required_files
         ],
+        "mesh_face_count": len(face_meshes),
+        "annotation_count": sum([
+            len(drawing_annotations.get("geometric_features", [])),
+            len(drawing_annotations.get("dimensions", [])),
+            len(drawing_annotations.get("gdt_annotations", [])),
+            len(drawing_annotations.get("manufacturing_notes", [])),
+            len(drawing_annotations.get("text_annotations", []))
+        ]),
         "note": (
-            "Data files are prepared for the existing viewer. "
-            "This does not mean every PMI annotation has a "
-            "validated 3D association."
+            "Data files are ready for the interactive viewer. "
+            "This does not mean every annotation has a confirmed "
+            "3D geometry association."
         )
     }
 
@@ -654,100 +669,40 @@ def run_viewer_pipeline():
 
 
 # ============================================================
-# OBJECTIVE 2 — STEP AP242 NATIVE PMI
+# PIPELINE REPORT
 # ============================================================
 
-def write_ap242_status_report():
-
-    """
-    This repository branch does not yet contain a native
-    AP242 PMI authoring/export implementation.
-
-    Do not rename an AP203/AP214 file to .ap242 or claim that
-    drawing annotations have been written into STEP.
-
-    This report records the current implementation status.
-    """
-
-    log_stage(14, "STEP AP242 NATIVE PMI EXPORT STATUS")
-
-    status = {
-        "objective": "STEP AP242 with native PMI",
-        "status": "not_implemented",
-        "input_step": str(STEP_PATH),
-        "output_step": None,
-        "native_pmi_exported": False,
-        "semantic_pmi": "pending",
-        "dimensional_tolerances": "pending",
-        "gdt_and_datums": "pending",
-        "surface_finish": "pending",
-        "geometry_associations": "pending",
-        "export_validation": "pending",
-        "reason": (
-            "The current repository extracts STEP B-rep geometry "
-            "using STEPControl_Reader but does not yet implement "
-            "AP242 PMI authoring through an XDE/STEPCAF export path."
-        ),
-        "required_future_components": [
-            "AP242 document and product structure creation",
-            "Native semantic PMI entities",
-            "Dimensional tolerance authoring",
-            "GD&T and datum reference authoring",
-            "PMI-to-face/edge geometry association",
-            "STEPCAFControl_Writer AP242 export configuration",
-            "Re-import and validation of exported PMI"
-        ]
-    }
-
-    save_json(status, OUTPUT_AP242_STATUS)
-
-    mark_stage(
-        "ap242_native_pmi_export",
-        "not_implemented",
-        OUTPUT_AP242_STATUS,
-        {
-            "native_pmi_exported": False
-        }
-    )
-
-    return status
-
-
-# ============================================================
-# FINAL PIPELINE REPORT
-# ============================================================
-
-def write_pipeline_report(viewer_report, ap242_status):
+def write_pipeline_report(viewer_report):
 
     report = {
         "project": "Context_Aware_CAD_Mapping",
-        "pipeline": "Drawing-linked PMI and AP242",
+        "pipeline": "Interactive 3D STEP PMI Viewer",
         "generated_at_utc": datetime.now(
             timezone.utc
         ).isoformat(),
+
         "input": {
             "drawing": str(DRAWING_PATH),
             "step_file": str(STEP_PATH),
             "step_extension": STEP_PATH.suffix.lower()
         },
-        "objectives": {
-            "interactive_pmi_viewer": {
+
+        "objective": {
+            "interactive_3d_step_pmi_viewer": {
                 "status": "data_ready",
                 "details": viewer_report
-            },
-            "step_ap242_native_pmi": {
-                "status": ap242_status["status"],
-                "details": ap242_status
             }
         },
+
         "stages": PIPELINE_STATUS,
+
         "important_limitations": [
-            "Current drawing-to-3D matching primarily handles geometric features.",
-            "Dimensions, GD&T, datums, surface finish and notes need dedicated PMI association.",
-            "Current correspondence scores are heuristic, not probabilities.",
-            "STEP native units must be identified and normalized.",
-            "AP242 native PMI authoring/export is not implemented yet.",
-            "Viewer readiness means required data files exist, not that every PMI link is validated."
+            "Automatic correspondence is candidate generation, not proof.",
+            "Dimensions without a linked feature need manual association.",
+            "GD&T recognition depends on the drawing recognition output.",
+            "Surface finish and notes need explicit geometry associations.",
+            "Heuristic scores are not calibrated probabilities.",
+            "STEP units must be verified before dimensional comparison."
         ]
     }
 
@@ -757,65 +712,66 @@ def write_pipeline_report(viewer_report, ap242_status):
 
 
 # ============================================================
-# MAIN
+# PRINT SUMMARY
+# ============================================================
+
+def print_pipeline_summary():
+
+    print("\n" + "=" * 70)
+    print("PIPELINE EXECUTION SUMMARY")
+    print("=" * 70)
+
+    for stage, result in PIPELINE_STATUS.items():
+        print(
+            f"{stage:38} : {result['status']}"
+        )
+
+    print("\nOUTPUTS")
+    print("2D annotations       :", OUTPUT_2D)
+    print("3D geometry          :", OUTPUT_3D)
+    print("Face mesh            :", OUTPUT_FACE_MESH)
+    print("Normalized features  :", OUTPUT_NORMALIZED)
+    print("Candidate mappings   :", OUTPUT_CANDIDATES)
+    print("Context reasoning    :", OUTPUT_CONTEXT)
+    print("Final correspondence :", OUTPUT_CORRESPONDENCE)
+    print("Confidence           :", OUTPUT_CONFIDENCE)
+    print("Pipeline report      :", OUTPUT_PIPELINE_REPORT)
+
+
+# ============================================================
+# MAIN ENTRY POINT
 # ============================================================
 
 def main():
 
     try:
-
-        viewer_results = run_viewer_pipeline()
-
-        ap242_status = write_ap242_status_report()
+        results = run_viewer_pipeline()
 
         report = write_pipeline_report(
-            viewer_results["viewer"],
-            ap242_status
+            results["viewer"]
         )
 
-        print("\n" + "=" * 70)
-        print("PIPELINE EXECUTION SUMMARY")
-        print("=" * 70)
+        print_pipeline_summary()
 
-        for stage, result in PIPELINE_STATUS.items():
-            print(
-                f"{stage:38} : {result['status']}"
-            )
-
-        print("\nOUTPUTS")
-        print("2D annotations       :", OUTPUT_2D)
-        print("3D geometry          :", OUTPUT_3D)
-        print("Face mesh            :", OUTPUT_FACE_MESH)
-        print("Normalized features  :", OUTPUT_NORMALIZED)
-        print("Candidate mappings   :", OUTPUT_CANDIDATES)
-        print("Context reasoning    :", OUTPUT_CONTEXT)
-        print("Final correspondence :", OUTPUT_CORRESPONDENCE)
-        print("Confidence           :", OUTPUT_CONFIDENCE)
-        print("AP242 status         :", OUTPUT_AP242_STATUS)
-        print("Pipeline report      :", OUTPUT_PIPELINE_REPORT)
-
-        print("\nINTERACTIVE VIEWER")
+        print("\nINTERACTIVE 3D PMI VIEWER")
         print("Starting local review application...")
 
         review_server = PMIReviewServer(
             project_root=PROJECT_ROOT,
             drawing_path=DRAWING_PATH,
-            step_path=STEP_PATH,
+            step_path=STEP_PATH
         )
 
         review_server.serve_forever()
-        print("\nAP242 STATUS")
-        print("Native PMI export:", ap242_status["status"])
-
-        print("\nPipeline execution completed.")
 
         return report
 
-    except Exception as error:
+    except KeyboardInterrupt:
+        print("\nViewer stopped by user.")
 
+    except Exception as error:
         print("\nPIPELINE FAILED")
         print(type(error).__name__, ":", error)
-
         raise
 
 
