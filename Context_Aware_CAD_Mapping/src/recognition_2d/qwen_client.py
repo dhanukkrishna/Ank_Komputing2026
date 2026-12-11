@@ -62,6 +62,15 @@ class QwenClient:
             timeout=180
         )
 
+        if not response.ok:
+            print("\nQWEN API REQUEST FAILED")
+            print("HTTP status:", response.status_code)
+            print("Endpoint:", self.url)
+            print("Model:", self.model)
+            print("Server response:", response.text[:5000])
+
+        response.raise_for_status()
+
         response.raise_for_status()
 
         result = response.json()

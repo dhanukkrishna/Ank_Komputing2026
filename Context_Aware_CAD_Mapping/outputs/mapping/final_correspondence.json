@@ -664,6 +664,6 @@
         "A leading candidate is not a confirmed match.",
         "Ambiguous mappings are not arbitrarily selected.",
         "Heuristic scores are not probabilities.",
-        "Dimensions and GD&T still require annotation-level mapping."
+        "Dimensions and GD&T require annotation-level mapping."
     ]
 }

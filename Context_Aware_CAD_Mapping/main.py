@@ -1,27 +1,17 @@
 
 """
-Context-Aware CAD Mapping
-Interactive 3D STEP PMI Viewer
+ANK - CONTEXT-AWARE CAD MAPPING
+Interactive 3D STEP PMI Review Viewer
 
-Single entry point:
+Run:
     python main.py
 
-Pipeline:
-    1. Input loading
-    2. 2D drawing annotation extraction
-    3. STEP B-Rep geometry extraction
-    4. Geometric feature recognition
-    5. Semantic feature recognition
-    6. Slot and groove recognition
-    7. STEP face mesh generation
-    8. 2D/3D feature normalization
-    9. Candidate correspondence generation
-    10. Context-aware reasoning
-    11. Final correspondence
-    12. Confidence and ambiguity assessment
-    13. Interactive viewer data validation
+Default mode:
+    Reuses outputs/2d/2d_annotations.json
+    Does NOT call the Qwen API.
 
-The pipeline then starts the PMI review server.
+Final output:
+    Interactive browser-based drawing and 3D STEP review viewer.
 
 AP242 export is intentionally excluded.
 """
@@ -34,7 +24,7 @@ from datetime import datetime, timezone
 
 
 # ============================================================
-# PROJECT PATHS
+# 1. PROJECT PATHS AND SETTINGS
 # ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -98,22 +88,25 @@ OUTPUT_CONFIDENCE = (
     OUTPUT_DIR / "mapping" / "confidence_assessment.json"
 )
 
-OUTPUT_PIPELINE_REPORT = (
-    OUTPUT_DIR / "pipeline_report.json"
-)
+OUTPUT_PIPELINE_REPORT = OUTPUT_DIR / "pipeline_report.json"
+
+
+# True  = reuse the existing 2D annotation JSON.
+# False = call Qwen to recognize the drawing again.
+USE_CACHED_2D_ANNOTATIONS = True
 
 
 # ============================================================
-# PROJECT MODULES
+# 2. PROJECT MODULES
 # ============================================================
 
 from src.input_loader import load_drawing, load_step
 
-from src.recognition_2d.drawing_analyzer import analyze_drawing
-
 from src.recognition_3d.step_processor import analyze_step
 
-from src.recognition_3d.geometry_extractor import recognize_features
+from src.recognition_3d.geometry_extractor import (
+    recognize_features
+)
 
 from src.recognition_3d.semantic_feature_recognizer import (
     recognize_semantic_features
@@ -143,13 +136,16 @@ from src.mapping.confidence import (
     build_summary as build_confidence_summary
 )
 
-from visualization.export_step_mesh import export_face_meshes
+from visualization.export_step_mesh import (
+    export_face_meshes,
+    validate_face_ids
+)
 
 from src.mapping.pmi_review_server import PMIReviewServer
 
 
 # ============================================================
-# PIPELINE STATUS
+# 3. PIPELINE STATUS
 # ============================================================
 
 PIPELINE_STATUS = {}
@@ -183,32 +179,46 @@ def save_json(data, output_path):
         )
 
 
+def read_json(input_path):
+    input_path = Path(input_path)
+
+    if not input_path.exists():
+        raise FileNotFoundError(
+            f"Required JSON file not found: {input_path}"
+        )
+
+    with input_path.open("r", encoding="utf-8") as file:
+        return json.load(file)
+
+
 # ============================================================
-# INPUT VALIDATION
+# 4. INPUT VALIDATION
 # ============================================================
 
 def validate_inputs():
 
     if not DRAWING_PATH.exists():
         raise FileNotFoundError(
-            f"Drawing file not found: {DRAWING_PATH}"
+            f"Drawing file not found:\n{DRAWING_PATH}"
         )
 
     if not STEP_PATH.exists():
         raise FileNotFoundError(
-            f"STEP file not found: {STEP_PATH}"
-        )
-
-    if STEP_PATH.suffix.lower() not in {".step", ".stp"}:
-        raise ValueError(
-            "The 3D model must be a STEP or STP file."
+            f"STEP model not found:\n{STEP_PATH}"
         )
 
     if DRAWING_PATH.suffix.lower() not in {
         ".png", ".jpg", ".jpeg"
     }:
         raise ValueError(
-            "The engineering drawing must be PNG, JPG or JPEG."
+            "Drawing must be a PNG, JPG or JPEG file."
+        )
+
+    if STEP_PATH.suffix.lower() not in {
+        ".step", ".stp"
+    }:
+        raise ValueError(
+            "3D model must be a STEP or STP file."
         )
 
     print("Drawing:", DRAWING_PATH)
@@ -216,7 +226,103 @@ def validate_inputs():
 
 
 # ============================================================
-# MAIN PIPELINE
+# 5. LOAD CACHED DRAWING ANNOTATIONS
+# ============================================================
+
+def load_cached_drawing_annotations():
+
+    print("\nLoading previously generated 2D annotations...")
+
+    if not OUTPUT_2D.exists():
+        raise FileNotFoundError(
+            "Cached drawing annotations were not found:\n"
+            f"{OUTPUT_2D}\n\n"
+            "Run drawing recognition once when the Qwen service "
+            "is available, or check that the JSON file exists."
+        )
+
+    data = read_json(OUTPUT_2D)
+
+    if not isinstance(data, dict):
+        raise ValueError(
+            "Cached annotation file must contain a JSON object."
+        )
+
+    # These are the core annotation categories required
+    # by the downstream mapping pipeline.
+    required_categories = [
+        "geometric_features",
+        "dimensions",
+        "gdt_annotations",
+        "text_annotations"
+    ]
+
+    for category in required_categories:
+
+        if category not in data:
+            raise ValueError(
+                f"Cached annotation file is missing: {category}"
+            )
+
+        if not isinstance(data[category], list):
+            raise ValueError(
+                f"'{category}' must contain a JSON list."
+            )
+
+    # Optional categories are safely initialized if absent.
+    data.setdefault("drawing_metadata", {})
+    data.setdefault("views", [])
+    data.setdefault("manufacturing_notes", [])
+    data.setdefault("uncertainties", [])
+
+    optional_list_categories = [
+        "views",
+        "manufacturing_notes",
+        "uncertainties"
+    ]
+
+    for category in optional_list_categories:
+        if not isinstance(data[category], list):
+            raise ValueError(
+                f"'{category}' must contain a JSON list."
+            )
+
+    if not isinstance(data["drawing_metadata"], dict):
+        raise ValueError(
+            "'drawing_metadata' must be a JSON object."
+        )
+
+    # Check the cached filename when that metadata exists.
+    processing_metadata = data.get("processing_metadata", {})
+    cached_source = processing_metadata.get("source_file")
+
+    if cached_source and cached_source != DRAWING_PATH.name:
+        raise ValueError(
+            "The cached annotations refer to a different drawing.\n"
+            f"Cached source: {cached_source}\n"
+            f"Current drawing: {DRAWING_PATH.name}"
+        )
+
+    print("\nCACHED ANNOTATIONS LOADED")
+    print("Geometric features:", len(data["geometric_features"]))
+    print("Dimensions:", len(data["dimensions"]))
+    print("GD&T annotations:", len(data["gdt_annotations"]))
+    print("Text annotations:", len(data["text_annotations"]))
+    print("Manufacturing notes:", len(data["manufacturing_notes"]))
+    print("Views:", len(data["views"]))
+    print("Qwen API request: SKIPPED")
+
+    if not cached_source:
+        print(
+            "Warning: cached source filename is not recorded; "
+            "the drawing content could not be verified."
+        )
+
+    return data
+
+
+# ============================================================
+# 6. MAIN PIPELINE
 # ============================================================
 
 def run_viewer_pipeline():
@@ -224,13 +330,15 @@ def run_viewer_pipeline():
     global PIPELINE_STATUS
     PIPELINE_STATUS = {}
 
-    print("\nCONTEXT-AWARE CAD MAPPING PIPELINE")
-    print("Interactive 3D STEP PMI Viewer")
+    print("\n" + "=" * 70)
+    print("ANK - CONTEXT-AWARE CAD MAPPING")
+    print("INTERACTIVE 3D STEP PMI REVIEW VIEWER")
+    print("=" * 70)
 
     validate_inputs()
 
     # --------------------------------------------------------
-    # STAGE 1 — INPUT LOADING
+    # STAGE 1 - INPUT LOADING
     # --------------------------------------------------------
 
     log_stage(1, "INPUT LOADING")
@@ -254,21 +362,43 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 2 — 2D DRAWING ANNOTATION EXTRACTION
+    # STAGE 2 - 2D DRAWING ANNOTATION EXTRACTION
     # --------------------------------------------------------
 
     log_stage(2, "2D DRAWING ANNOTATION EXTRACTION")
 
-    drawing_annotations = analyze_drawing(
-        DRAWING_PATH,
-        OUTPUT_2D
-    )
+    if USE_CACHED_2D_ANNOTATIONS:
+
+        drawing_annotations = load_cached_drawing_annotations()
+
+        annotation_status = "completed_offline"
+
+    else:
+
+        # Import only when Qwen recognition is actually requested.
+        # This prevents Qwen configuration from being required
+        # when using cached annotations.
+        from src.recognition_2d.drawing_analyzer import (
+            analyze_drawing
+        )
+
+        drawing_annotations = analyze_drawing(
+            DRAWING_PATH,
+            OUTPUT_2D
+        )
+
+        annotation_status = "completed"
 
     mark_stage(
         "drawing_annotation_extraction",
-        "completed",
+        annotation_status,
         OUTPUT_2D,
         {
+            "mode": (
+                "cached_annotations"
+                if USE_CACHED_2D_ANNOTATIONS
+                else "qwen_vision"
+            ),
             "geometric_features": len(
                 drawing_annotations.get("geometric_features", [])
             ),
@@ -285,7 +415,7 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 3 — STEP B-REP GEOMETRY EXTRACTION
+    # STAGE 3 - STEP B-REP GEOMETRY EXTRACTION
     # --------------------------------------------------------
 
     log_stage(3, "STEP B-REP GEOMETRY EXTRACTION")
@@ -304,10 +434,10 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 4 — GEOMETRIC FEATURE RECOGNITION
+    # STAGE 4 - GEOMETRIC FEATURE RECOGNITION
     # --------------------------------------------------------
 
-    log_stage(4, "GEOMETRIC FEATURE EXTRACTION")
+    log_stage(4, "GEOMETRIC FEATURE RECOGNITION")
 
     geometric_candidates = recognize_features(
         geometry_data,
@@ -322,7 +452,7 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 5 — SEMANTIC FEATURE RECOGNITION
+    # STAGE 5 - SEMANTIC FEATURE RECOGNITION
     # --------------------------------------------------------
 
     log_stage(5, "SEMANTIC 3D FEATURE RECOGNITION")
@@ -344,7 +474,7 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 6 — SLOT AND GROOVE RECOGNITION
+    # STAGE 6 - SLOT AND GROOVE RECOGNITION
     # --------------------------------------------------------
 
     log_stage(6, "SLOT AND GROOVE RECOGNITION")
@@ -362,29 +492,30 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 7 — STEP FACE MESH GENERATION
+    # STAGE 7 - STEP FACE MESH GENERATION
     # --------------------------------------------------------
 
     log_stage(7, "3D STEP FACE MESH GENERATION")
 
     face_meshes = export_face_meshes(step_shape)
 
-    geometry_face_ids = [
-        int(face["face_id"])
-        for face in geometry_data.get("faces", [])
-    ]
-
-    mesh_face_ids = [
-        int(face["face_id"])
-        for face in face_meshes
-    ]
-
-    if geometry_face_ids != mesh_face_ids:
+    if not face_meshes:
         raise RuntimeError(
-            "Face ID mismatch between STEP geometry and face mesh.\n"
-            f"Geometry face IDs: {geometry_face_ids}\n"
-            f"Mesh face IDs: {mesh_face_ids}"
+            "Face mesh generation returned no faces."
         )
+
+    geometry_faces = geometry_data.get("faces", [])
+
+    if not geometry_faces:
+        raise RuntimeError(
+            "STEP geometry output contains no face records."
+        )
+
+    # Use the project's existing face-ID validation.
+    validate_face_ids(
+        geometry_faces,
+        face_meshes
+    )
 
     mesh_output = {
         "schema_version": "1.0",
@@ -394,7 +525,10 @@ def run_viewer_pipeline():
         "faces": face_meshes
     }
 
-    save_json(mesh_output, OUTPUT_FACE_MESH)
+    save_json(
+        mesh_output,
+        OUTPUT_FACE_MESH
+    )
 
     mark_stage(
         "face_mesh_generation",
@@ -407,7 +541,7 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 8 — 2D / 3D FEATURE NORMALIZATION
+    # STAGE 8 - 2D / 3D FEATURE NORMALIZATION
     # --------------------------------------------------------
 
     log_stage(8, "2D / 3D FEATURE NORMALIZATION")
@@ -427,7 +561,7 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 9 — CANDIDATE CORRESPONDENCE GENERATION
+    # STAGE 9 - CANDIDATE CORRESPONDENCE GENERATION
     # --------------------------------------------------------
 
     log_stage(9, "2D-3D CANDIDATE CORRESPONDENCE")
@@ -455,7 +589,7 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 10 — CONTEXT-AWARE REASONING
+    # STAGE 10 - CONTEXT-AWARE REASONING
     # --------------------------------------------------------
 
     log_stage(10, "CONTEXT-AWARE CORRESPONDENCE REASONING")
@@ -474,7 +608,10 @@ def run_viewer_pipeline():
         **context_results
     }
 
-    save_json(context_output, OUTPUT_CONTEXT)
+    save_json(
+        context_output,
+        OUTPUT_CONTEXT
+    )
 
     mark_stage(
         "context_reasoning",
@@ -491,12 +628,14 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 11 — FINAL DRAWING-TO-3D CORRESPONDENCE
+    # STAGE 11 - FINAL DRAWING-TO-3D CORRESPONDENCE
     # --------------------------------------------------------
 
     log_stage(11, "FINAL DRAWING-TO-3D CORRESPONDENCE")
 
-    final_features = run_correspondence(context_output)
+    final_features = run_correspondence(
+        context_output
+    )
 
     correspondence_summary = build_correspondence_summary(
         final_features
@@ -545,7 +684,7 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 12 — CONFIDENCE AND AMBIGUITY ASSESSMENT
+    # STAGE 12 - CONFIDENCE AND AMBIGUITY ASSESSMENT
     # --------------------------------------------------------
 
     log_stage(12, "CONFIDENCE AND AMBIGUITY ASSESSMENT")
@@ -597,7 +736,7 @@ def run_viewer_pipeline():
     )
 
     # --------------------------------------------------------
-    # STAGE 13 — VIEWER DATA VALIDATION
+    # STAGE 13 - VIEWER DATA VALIDATION
     # --------------------------------------------------------
 
     log_stage(13, "INTERACTIVE VIEWER DATA VALIDATION")
@@ -625,6 +764,14 @@ def run_viewer_pipeline():
             + "\n".join(missing_files)
         )
 
+    total_annotations = sum([
+        len(drawing_annotations.get("geometric_features", [])),
+        len(drawing_annotations.get("dimensions", [])),
+        len(drawing_annotations.get("gdt_annotations", [])),
+        len(drawing_annotations.get("manufacturing_notes", [])),
+        len(drawing_annotations.get("text_annotations", []))
+    ])
+
     viewer_report = {
         "viewer": "Interactive 3D STEP PMI Viewer",
         "status": "data_ready",
@@ -636,13 +783,12 @@ def run_viewer_pipeline():
             for path in required_files
         ],
         "mesh_face_count": len(face_meshes),
-        "annotation_count": sum([
-            len(drawing_annotations.get("geometric_features", [])),
-            len(drawing_annotations.get("dimensions", [])),
-            len(drawing_annotations.get("gdt_annotations", [])),
-            len(drawing_annotations.get("manufacturing_notes", [])),
-            len(drawing_annotations.get("text_annotations", []))
-        ]),
+        "annotation_count": total_annotations,
+        "annotation_source": (
+            "cached_annotations"
+            if USE_CACHED_2D_ANNOTATIONS
+            else "qwen_vision"
+        ),
         "note": (
             "Data files are ready for the interactive viewer. "
             "This does not mean every annotation has a confirmed "
@@ -669,7 +815,7 @@ def run_viewer_pipeline():
 
 
 # ============================================================
-# PIPELINE REPORT
+# 7. PIPELINE REPORT
 # ============================================================
 
 def write_pipeline_report(viewer_report):
@@ -687,6 +833,12 @@ def write_pipeline_report(viewer_report):
             "step_extension": STEP_PATH.suffix.lower()
         },
 
+        "annotation_mode": (
+            "cached_annotations"
+            if USE_CACHED_2D_ANNOTATIONS
+            else "qwen_vision"
+        ),
+
         "objective": {
             "interactive_3d_step_pmi_viewer": {
                 "status": "data_ready",
@@ -702,17 +854,21 @@ def write_pipeline_report(viewer_report):
             "GD&T recognition depends on the drawing recognition output.",
             "Surface finish and notes need explicit geometry associations.",
             "Heuristic scores are not calibrated probabilities.",
-            "STEP units must be verified before dimensional comparison."
+            "STEP units must be verified before dimensional comparison.",
+            "Reviewer confirmation is required for accepted associations."
         ]
     }
 
-    save_json(report, OUTPUT_PIPELINE_REPORT)
+    save_json(
+        report,
+        OUTPUT_PIPELINE_REPORT
+    )
 
     return report
 
 
 # ============================================================
-# PRINT SUMMARY
+# 8. PRINT PIPELINE SUMMARY
 # ============================================================
 
 def print_pipeline_summary():
@@ -726,9 +882,13 @@ def print_pipeline_summary():
             f"{stage:38} : {result['status']}"
         )
 
-    print("\nOUTPUTS")
+    print("\nGENERATED OUTPUTS")
+
     print("2D annotations       :", OUTPUT_2D)
     print("3D geometry          :", OUTPUT_3D)
+    print("Geometric features   :", OUTPUT_GEOMETRIC_CANDIDATES)
+    print("Semantic features    :", OUTPUT_SEMANTIC_FEATURES)
+    print("Slot candidates      :", OUTPUT_SLOT_CANDIDATES)
     print("Face mesh            :", OUTPUT_FACE_MESH)
     print("Normalized features  :", OUTPUT_NORMALIZED)
     print("Candidate mappings   :", OUTPUT_CANDIDATES)
@@ -739,39 +899,60 @@ def print_pipeline_summary():
 
 
 # ============================================================
-# MAIN ENTRY POINT
+# 9. START INTERACTIVE REVIEW SERVER
+# ============================================================
+
+def start_review_server():
+
+    print("\n" + "=" * 70)
+    print("INTERACTIVE 3D STEP PMI REVIEW VIEWER")
+    print("=" * 70)
+
+    review_server = PMIReviewServer(
+        project_root=PROJECT_ROOT,
+        drawing_path=DRAWING_PATH,
+        step_path=STEP_PATH
+    )
+
+    print("\nViewer address:")
+    print("http://127.0.0.1:8765/")
+
+    print("\nKeep this terminal open while using the viewer.")
+    print("Press CTRL+C to stop the viewer.")
+
+    review_server.serve_forever()
+
+
+# ============================================================
+# 10. MAIN ENTRY POINT
 # ============================================================
 
 def main():
 
     try:
+
         results = run_viewer_pipeline()
 
-        report = write_pipeline_report(
+        write_pipeline_report(
             results["viewer"]
         )
 
         print_pipeline_summary()
 
-        print("\nINTERACTIVE 3D PMI VIEWER")
-        print("Starting local review application...")
-
-        review_server = PMIReviewServer(
-            project_root=PROJECT_ROOT,
-            drawing_path=DRAWING_PATH,
-            step_path=STEP_PATH
-        )
-
-        review_server.serve_forever()
-
-        return report
+        start_review_server()
 
     except KeyboardInterrupt:
+
         print("\nViewer stopped by user.")
 
     except Exception as error:
-        print("\nPIPELINE FAILED")
+
+        print("\n" + "=" * 70)
+        print("PIPELINE FAILED")
+        print("=" * 70)
+
         print(type(error).__name__, ":", error)
+
         raise
 
 
