@@ -1,29 +1,34 @@
 
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+import {
+  CSS2DRenderer,
+  CSS2DObject
+} from "three/addons/renderers/CSS2DRenderer.js";
 
 /*
- * 3D STEP PMI Viewer
+ * Context-Aware CAD Mapping
+ * Interactive 3D STEP PMI review viewer.
  *
- * Reads:
+ * API:
  *   GET  /api/review-data
  *   POST /api/review-decision
- *   GET  /outputs/3d/face_mesh.json
- *   GET  /outputs/3d/3d_geometry.json
  *
- * Uses existing pipeline face IDs and review records.
- * Candidate associations remain suggestions until reviewed.
+ * Data:
+ *   /outputs/3d/face_mesh.json
+ *   /outputs/3d/3d_geometry.json
+ *
+ * Candidate associations are suggestions, not confirmed matches.
  */
 
 const $ = id => document.getElementById(id);
-const array = value => Array.isArray(value) ? value : [];
+const asArray = value => Array.isArray(value) ? value : [];
 
 const state = {
-  data: null,
+  reviewData: null,
   annotations: [],
-  geometry: null,
   meshData: null,
+  geometryData: null,
 
   scene: null,
   camera: null,
@@ -33,9 +38,10 @@ const state = {
 
   modelGroup: null,
   calloutGroup: null,
+
   faceMeshes: new Map(),
-  faceRecords: new Map(),
-  raycastObjects: [],
+  faceAnchors: new Map(),
+  raycastMeshes: [],
 
   selectedAnnotationId: null,
   selectedFaceId: null,
@@ -51,42 +57,42 @@ const state = {
   saving: false,
 
   modelCenter: new THREE.Vector3(),
-  modelRadius: 1,
-  resizeObserver: null
+  modelRadius: 1
 };
 
 
-/* -----------------------------------------------------------
-   HELPERS
------------------------------------------------------------ */
+/* =========================================================
+   GENERAL HELPERS
+========================================================= */
 
-function escapeHTML(value) {
+function html(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
-    "'": "&#039;"
+    "'": "&#39;"
   })[char]);
 }
 
-function safeText(value) {
+function textValue(value) {
   if (value === null || value === undefined || value === "") {
     return "—";
   }
 
   if (typeof value === "object") {
-    return escapeHTML(JSON.stringify(value));
+    return html(JSON.stringify(value));
   }
 
-  return escapeHTML(value);
+  return html(value);
 }
 
-function annotationText(item) {
+function annotationLabel(item) {
   return item.value ||
     item.description ||
     item.annotation_type ||
-    item.annotation_id;
+    item.annotation_id ||
+    "PMI annotation";
 }
 
 function selectedAnnotation() {
@@ -95,7 +101,7 @@ function selectedAnnotation() {
   ) || null;
 }
 
-function savedReview(item) {
+function reviewOf(item) {
   return item?.review || {
     status: "unreviewed",
     selected_cad_feature_ids: [],
@@ -105,12 +111,12 @@ function savedReview(item) {
 }
 
 function reviewStatus(item) {
-  return savedReview(item).status || "unreviewed";
+  return reviewOf(item).status || "unreviewed";
 }
 
 function candidateRecords(item) {
-  return array(item?.feature_candidates).flatMap(link =>
-    array(link.candidates).map(candidate => ({
+  return asArray(item?.feature_candidates).flatMap(link =>
+    asArray(link.candidates).map(candidate => ({
       ...candidate,
       drawing_feature_id: link.feature_id
     }))
@@ -120,78 +126,50 @@ function candidateRecords(item) {
 function candidateFaceIds(item) {
   return [...new Set(
     candidateRecords(item).flatMap(candidate =>
-      array(candidate.face_ids).map(Number)
+      asArray(candidate.face_ids)
+        .map(Number)
+        .filter(Number.isFinite)
     )
-  )].filter(Number.isFinite);
+  )];
 }
 
 function savedFaceIds(item) {
-  return array(savedReview(item).selected_face_ids)
+  return asArray(reviewOf(item).selected_face_ids)
     .map(Number)
     .filter(Number.isFinite);
 }
 
-function allAssociatedFaceIds(item) {
-  const draftFaces =
-    item?.annotation_id === state.selectedAnnotationId
-      ? [...state.draftFaceIds]
-      : [];
+function annotationFaceIds(item) {
+  const draft = item?.annotation_id === state.selectedAnnotationId
+    ? [...state.draftFaceIds]
+    : [];
 
   return [...new Set([
     ...candidateFaceIds(item),
     ...savedFaceIds(item),
-    ...draftFaces
+    ...draft
   ])];
 }
 
-function getFaceCentroid(faceId) {
-  const face = state.faceRecords.get(Number(faceId));
-  const point = face?.centroid;
-
-  if (!point) return null;
-
-  const x = Number(point.x);
-  const y = Number(point.y);
-  const z = Number(point.z);
-
-  if (![x, y, z].every(Number.isFinite)) {
-    return null;
-  }
-
-  return new THREE.Vector3(x, y, z);
-}
-
-function averageFaceCentroid(faceIds) {
-  const points = faceIds
-    .map(getFaceCentroid)
-    .filter(Boolean);
-
-  if (!points.length) return null;
-
-  const result = new THREE.Vector3();
-
-  points.forEach(point => result.add(point));
-
-  return result.divideScalar(points.length);
-}
-
-function confidenceText(value) {
+function confidenceLabel(value) {
   if (value === null || value === undefined || value === "") {
     return "Not available";
   }
 
   if (typeof value === "number") {
-    return `${(value * 100).toFixed(1)}%`;
+    return value <= 1
+      ? `${(value * 100).toFixed(1)}%`
+      : value.toFixed(1);
   }
 
-  return safeText(value);
+  return textValue(value);
 }
 
 async function getJSON(url) {
   const response = await fetch(url, { cache: "no-store" });
 
   if (!response.ok) {
-    throw new Error(`${url}: HTTP ${response.status}`);
+    throw new Error(`${url} returned HTTP ${response.status}`);
   }
 
   return response.json();
@@ -216,86 +194,104 @@ async function postJSON(url, payload) {
 }
 
 
-/* -----------------------------------------------------------
-   INITIALIZATION
------------------------------------------------------------ */
+/* =========================================================
+   LOAD PROJECT DATA
+========================================================= */
 
 async function main() {
   try {
-    const [review, meshData, geometry] = await Promise.all([
+    setLoading("Loading review data and STEP geometry…");
+
+    const [reviewData, meshData, geometryData] = await Promise.all([
       getJSON("/api/review-data"),
       getJSON("/outputs/3d/face_mesh.json"),
       getJSON("/outputs/3d/3d_geometry.json")
     ]);
 
-    if (!Array.isArray(review.annotations)) {
-      throw new Error("Review API did not return annotations.");
+    if (!Array.isArray(reviewData.annotations)) {
+      throw new Error(
+        "The review API response does not contain an annotations array."
+      );
     }
 
-    if (!Array.isArray(meshData.faces) || !meshData.faces.length) {
-      throw new Error("No STEP face meshes found in face_mesh.json.");
+    if (!Array.isArray(meshData.faces) || meshData.faces.length === 0) {
+      throw new Error(
+        "face_mesh.json does not contain any STEP face meshes."
+      );
     }
 
-    if (!Array.isArray(geometry.faces)) {
-      throw new Error("3d_geometry.json has no faces array.");
+    if (!Array.isArray(geometryData.faces)) {
+      throw new Error(
+        "3d_geometry.json does not contain a faces array."
+      );
     }
 
-    state.data = review;
-    state.annotations = review.annotations;
+    state.reviewData = reviewData;
+    state.annotations = reviewData.annotations;
     state.meshData = meshData;
-    state.geometry = geometry;
+    state.geometryData = geometryData;
 
-    geometry.faces.forEach(face => {
-      state.faceRecords.set(Number(face.face_id), face);
-    });
-
-    initializeThree();
+    initializeScene();
+    buildModel();
     bindControls();
+
     renderAnnotationList();
     renderSummary();
-    renderInspectorMessage();
+    renderEmptyInspector();
+
+    updateFaceColors();
     rebuildCallouts();
 
     $("loading").style.display = "none";
 
     $("headerStatus").textContent =
       `${state.annotations.length} annotations · ` +
-      `${meshData.faces.length} STEP faces`;
+      `${state.faceMeshes.size} STEP faces`;
 
-    console.info("3D PMI viewer ready", {
-      annotations: state.annotations.length,
-      geometryFaces: geometry.faces.length,
-      meshFaces: meshData.faces.length,
-      reviewDataStale: review.stale_decisions
+    console.info("PMI viewer initialized", {
+      annotationCount: state.annotations.length,
+      meshFaceCount: state.faceMeshes.size,
+      geometryFaceCount: geometryData.faces.length,
+      staleDecisions: Boolean(reviewData.stale_decisions)
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("PMI viewer initialization failed:", error);
 
     $("loading").classList.add("error");
     $("loading").textContent =
-      `VIEWER INITIALIZATION FAILED\n\n${error.stack || error.message}`;
+      "VIEWER INITIALIZATION FAILED\n\n" +
+      (error.stack || error.message);
 
-    $("headerStatus").textContent = "Viewer failed to initialize";
+    $("headerStatus").textContent = "Viewer initialization failed";
   }
 }
 
+function setLoading(message) {
+  $("loading").style.display = "flex";
+  $("loading").textContent = message;
+}
 
-/* -----------------------------------------------------------
+
+/* =========================================================
    THREE.JS SCENE
------------------------------------------------------------ */
+========================================================= */
 
-function initializeThree() {
+function initializeScene() {
   const viewport = $("viewport");
-  const canvas = $("viewer");
 
   state.scene = new THREE.Scene();
   state.scene.background = new THREE.Color(0x182331);
 
-  state.camera = new THREE.PerspectiveCamera(42, 1, 0.001, 100000);
+  state.camera = new THREE.PerspectiveCamera(
+    42,
+    1,
+    0.001,
+    100000
+  );
 
   state.renderer = new THREE.WebGLRenderer({
-    canvas,
+    canvas: $("viewer"),
     antialias: true,
     alpha: false
   });
@@ -305,25 +301,16 @@ function initializeThree() {
   );
 
   state.scene.add(
-    new THREE.HemisphereLight(0xffffff, 0x64748b, 2.1)
+    new THREE.HemisphereLight(0xffffff, 0x718096, 2.0)
   );
 
-  const key = new THREE.DirectionalLight(0xffffff, 2.0);
-  key.position.set(5, 8, 10);
-  state.scene.add(key);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+  keyLight.position.set(6, 8, 10);
+  state.scene.add(keyLight);
 
-  const fill = new THREE.DirectionalLight(0xffffff, 0.8);
-  fill.position.set(-7, -3, -5);
-  state.scene.add(fill);
-
-  state.controls = new OrbitControls(
-    state.camera,
-    state.renderer.domElement
-  );
-
-  state.controls.enableDamping = true;
-  state.controls.dampingFactor = 0.075;
-  state.controls.screenSpacePanning = true;
+  const fillLight = new THREE.DirectionalLight(0xffffff, 0.9);
+  fillLight.position.set(-7, -4, -6);
+  state.scene.add(fillLight);
 
   state.modelGroup = new THREE.Group();
   state.calloutGroup = new THREE.Group();
@@ -331,13 +318,21 @@ function initializeThree() {
   state.scene.add(state.modelGroup);
   state.scene.add(state.calloutGroup);
 
+  state.controls = new OrbitControls(
+    state.camera,
+    state.renderer.domElement
+  );
+
+  state.controls.enableDamping = true;
+  state.controls.dampingFactor = 0.07;
+  state.controls.screenSpacePanning = true;
+
   state.labelRenderer = new CSS2DRenderer();
   state.labelRenderer.setSize(
     viewport.clientWidth,
     viewport.clientHeight
   );
 
-  state.labelRenderer.domElement.id = "threeLabelLayer";
   state.labelRenderer.domElement.style.position = "absolute";
   state.labelRenderer.domElement.style.inset = "0";
   state.labelRenderer.domElement.style.pointerEvents = "none";
@@ -346,11 +341,7 @@ function initializeThree() {
     state.labelRenderer.domElement
   );
 
-  buildFaceMeshes();
-  fitCamera();
-
-  state.resizeObserver = new ResizeObserver(resizeViewer);
-  state.resizeObserver.observe(viewport);
+  new ResizeObserver(resizeViewer).observe(viewport);
 
   bindFacePicking();
 
@@ -374,28 +365,40 @@ function initializeThree() {
 }
 
 
-/* -----------------------------------------------------------
-   STEP FACE MESHES
------------------------------------------------------------ */
+/* =========================================================
+   BUILD THE STEP MODEL FROM FACE MESHES
+========================================================= */
 
-function buildFaceMeshes() {
-  const baseColor = new THREE.Color(0x9ba8b5);
+function buildModel() {
+  const baseColor = 0x9ba8b5;
 
-  state.meshData.faces.forEach(record => {
-    const faceId = Number(record.face_id);
+  for (const face of state.meshData.faces) {
+    const faceId = Number(face.face_id);
 
-    if (!Number.isFinite(faceId)) return;
-
-    if (!Array.isArray(record.vertices) ||
-        !Array.isArray(record.triangles)) {
-      console.warn("Invalid mesh record:", faceId);
-      return;
+    if (!Number.isFinite(faceId)) {
+      console.warn("Skipping mesh with invalid face_id", face);
+      continue;
     }
 
-    const positions = record.vertices.flat().map(Number);
-    const indices = record.triangles.flat().map(Number);
+    if (!Array.isArray(face.vertices) ||
+        !Array.isArray(face.triangles)) {
+      console.warn("Skipping malformed mesh face", faceId);
+      continue;
+    }
 
-    if (!positions.length || !indices.length) return;
+    const positions = face.vertices.flat().map(Number);
+    const indices = face.triangles.flat().map(Number);
+
+    if (!positions.length || !indices.length) {
+      console.warn("Skipping empty mesh face", faceId);
+      continue;
+    }
+
+    if (positions.some(value => !Number.isFinite(value)) ||
+        indices.some(value => !Number.isInteger(value))) {
+      console.warn("Skipping invalid vertex/index data", faceId);
+      continue;
+    }
 
     const geometry = new THREE.BufferGeometry();
 
@@ -406,12 +409,14 @@ function buildFaceMeshes() {
 
     geometry.setIndex(indices);
     geometry.computeVertexNormals();
+    geometry.computeBoundingBox();
 
     const material = new THREE.MeshStandardMaterial({
       color: baseColor,
-      roughness: 0.55,
-      metalness: 0.08,
-      side: THREE.DoubleSide
+      roughness: 0.62,
+      metalness: 0.06,
+      side: THREE.DoubleSide,
+      wireframe: false
     });
 
     const mesh = new THREE.Mesh(geometry, material);
@@ -420,11 +425,22 @@ function buildFaceMeshes() {
 
     state.modelGroup.add(mesh);
     state.faceMeshes.set(faceId, mesh);
-    state.raycastObjects.push(mesh);
-  });
+    state.raycastMeshes.push(mesh);
 
-  if (!state.raycastObjects.length) {
-    throw new Error("No valid STEP meshes could be rendered.");
+    // Use the actual mesh bounding-box center as a stable
+    // anchor. This avoids depending on a centroid field
+    // that may not exist in geometry JSON.
+    const center = new THREE.Vector3();
+
+    geometry.boundingBox.getCenter(center);
+
+    state.faceAnchors.set(faceId, center);
+  }
+
+  if (!state.raycastMeshes.length) {
+    throw new Error(
+      "No valid face meshes could be built from face_mesh.json."
+    );
   }
 
   const bounds = new THREE.Box3().setFromObject(state.modelGroup);
@@ -435,28 +451,30 @@ function buildFaceMeshes() {
 
   state.modelRadius = Math.max(size.length() / 2, 0.001);
 
-  // Center the CAD model in the scene.
+  // Center the STEP model around the scene origin.
   state.modelGroup.position.copy(
     state.modelCenter.clone().multiplyScalar(-1)
   );
 
-  console.info("STEP geometry rendered", {
-    renderedFaces: state.faceMeshes.size,
-    modelBounds: size.toArray()
+  fitCamera();
+
+  console.info("STEP model built", {
+    faces: state.faceMeshes.size,
+    dimensions: size.toArray()
   });
 }
 
 
-/* -----------------------------------------------------------
-   CAMERA
------------------------------------------------------------ */
+/* =========================================================
+   CAMERA AND RESIZE
+========================================================= */
 
 function fitCamera() {
-  const viewport = $("viewport");
-  const width = viewport.clientWidth;
-  const height = viewport.clientHeight;
+  if (!state.camera || !state.controls) return;
 
-  if (!width || !height) return;
+  const viewport = $("viewport");
+  const width = Math.max(viewport.clientWidth, 1);
+  const height = Math.max(viewport.clientHeight, 1);
 
   const verticalFov = THREE.MathUtils.degToRad(
     state.camera.fov
@@ -469,25 +487,17 @@ function fitCamera() {
   const limitingFov = Math.min(verticalFov, horizontalFov);
 
   const distance =
-    state.modelRadius / Math.sin(limitingFov / 2) * 1.55;
+    state.modelRadius / Math.sin(limitingFov / 2) * 1.6;
 
   state.camera.position.set(
-    distance * 1.65,
-    distance * 1.25,
+    distance * 1.6,
+    distance * 1.2,
     distance * 1.7
   );
 
-  state.camera.near = Math.max(
-    state.modelRadius / 1000,
-    0.0001
-  );
-
-  state.camera.far = Math.max(
-    state.modelRadius * 1000,
-    1000
-  );
-
   state.camera.up.set(0, 1, 0);
+  state.camera.near = Math.max(state.modelRadius / 1000, 0.0001);
+  state.camera.far = Math.max(state.modelRadius * 1000, 1000);
   state.camera.updateProjectionMatrix();
 
   state.controls.target.set(0, 0, 0);
@@ -495,6 +505,8 @@ function fitCamera() {
 }
 
 function resizeViewer() {
+  if (!state.camera || !state.renderer) return;
+
   const viewport = $("viewport");
   const width = viewport.clientWidth;
   const height = viewport.clientHeight;
@@ -509,14 +521,32 @@ function resizeViewer() {
 }
 
 
-/* -----------------------------------------------------------
-   ANNOTATION-TO-FACE MAPPING
------------------------------------------------------------ */
+/* =========================================================
+   FACE ANCHORS AND PMI CALLOUTS
+========================================================= */
 
-function anchorForAnnotation(item) {
-  const faceIds = allAssociatedFaceIds(item);
+function faceAnchorInScene(faceId) {
+  const localAnchor = state.faceAnchors.get(Number(faceId));
 
-  return averageFaceCentroid(faceIds);
+  if (!localAnchor) return null;
+
+  return localAnchor.clone().add(state.modelGroup.position);
+}
+
+function annotationAnchor(item) {
+  const faceIds = annotationFaceIds(item);
+
+  const points = faceIds
+    .map(faceAnchorInScene)
+    .filter(Boolean);
+
+  if (!points.length) return null;
+
+  const center = new THREE.Vector3();
+
+  points.forEach(point => center.add(point));
+
+  return center.divideScalar(points.length);
 }
 
 function calloutColor(item) {
@@ -531,15 +561,7 @@ function calloutColor(item) {
   return 0xf4a261;
 }
 
-function calloutText(item) {
-  const value = annotationText(item);
-
-  return value.length > 52
-    ? `${value.slice(0, 49)}…`
-    : value;
-}
-
-function clearCalloutObjects() {
+function clearCallouts() {
   while (state.calloutGroup.children.length) {
     const object = state.calloutGroup.children[0];
 
@@ -562,51 +584,40 @@ function clearCalloutObjects() {
 }
 
 function rebuildCallouts() {
-  clearCalloutObjects();
+  clearCallouts();
 
   if (!state.labelsVisible) return;
 
-  const visibleItems = state.annotations.filter(item => {
-    const category = item.category;
-
-    const isPMI = [
-      "dimension",
-      "gdt",
-      "manufacturing_note",
-      "geometric_feature"
-    ].includes(category);
-
-    return isPMI && anchorForAnnotation(item);
+  const items = state.annotations.filter(item => {
+    // Only place a 3D callout when there is at least one
+    // candidate, saved, or current draft face association.
+    return annotationAnchor(item) !== null;
   });
 
-  visibleItems.forEach((item, index) => {
-    const anchor = anchorForAnnotation(item);
+  items.forEach((item, index) => {
+    const anchor = annotationAnchor(item);
 
     if (!anchor) return;
 
-    // Meshes are centered by modelGroup. Callouts are in scene space.
-    const anchorWorld = anchor.clone().sub(state.modelCenter);
-
+    // Distribute labels around the model to reduce overlap.
     const angle = index * 2.399963229728653;
 
     const direction = new THREE.Vector3(
       Math.cos(angle),
-      0.55 + (index % 3) * 0.2,
+      0.55 + (index % 3) * 0.18,
       Math.sin(angle)
     ).normalize();
 
-    const offsetDistance = state.modelRadius * (
-      0.32 + (index % 4) * 0.07
-    );
-
-    const labelPosition = anchorWorld.clone().add(
-      direction.multiplyScalar(offsetDistance)
+    const labelPosition = anchor.clone().add(
+      direction.multiplyScalar(
+        state.modelRadius * (0.28 + (index % 4) * 0.06)
+      )
     );
 
     const color = calloutColor(item);
 
     const lineGeometry = new THREE.BufferGeometry().setFromPoints([
-      anchorWorld,
+      anchor,
       labelPosition
     ]);
 
@@ -616,12 +627,9 @@ function rebuildCallouts() {
       opacity: 0.95
     });
 
-    const leader = new THREE.Line(
-      lineGeometry,
-      lineMaterial
+    state.calloutGroup.add(
+      new THREE.Line(lineGeometry, lineMaterial)
     );
-
-    state.calloutGroup.add(leader);
 
     const element = document.createElement("button");
 
@@ -636,45 +644,43 @@ function rebuildCallouts() {
       element.classList.add("confirmed");
     }
 
+    const label = annotationLabel(item);
+    const shortLabel = label.length > 58
+      ? `${label.slice(0, 55)}…`
+      : label;
+
     element.innerHTML = `
-      ${escapeHTML(calloutText(item))}
+      ${html(shortLabel)}
       <span class="label-id">
-        ${escapeHTML(item.annotation_id)}
-        · ${escapeHTML(reviewStatus(item))}
+        ${html(item.annotation_id)} · ${html(reviewStatus(item))}
       </span>
     `;
 
-    element.title =
-      `${item.annotation_id}: ${annotationText(item)}`;
+    element.title = `${item.annotation_id}: ${label}`;
 
     element.addEventListener("click", event => {
       event.stopPropagation();
       selectAnnotation(item.annotation_id);
     });
 
-    const label = new CSS2DObject(element);
+    const cssLabel = new CSS2DObject(element);
 
-    label.position.copy(labelPosition);
+    cssLabel.position.copy(labelPosition);
 
-    state.calloutGroup.add(label);
+    state.calloutGroup.add(cssLabel);
   });
 }
 
 
-/* -----------------------------------------------------------
+/* =========================================================
    FACE COLORING
------------------------------------------------------------ */
+========================================================= */
 
 function updateFaceColors() {
   const item = selectedAnnotation();
 
-  const candidateFaces = new Set(
-    candidateFaceIds(item)
-  );
-
-  const savedFaces = new Set(
-    savedFaceIds(item)
-  );
+  const candidateFaces = new Set(candidateFaceIds(item));
+  const savedFaces = new Set(savedFaceIds(item));
 
   for (const [faceId, mesh] of state.faceMeshes) {
     let color = 0x9ba8b5;
@@ -687,12 +693,12 @@ function updateFaceColors() {
       color = 0x55d6a0;
     }
 
-    if (state.draftFaceIds.has(faceId)) {
+    if (item && state.draftFaceIds.has(faceId)) {
       color = 0x55d6a0;
     }
 
     if (faceId === state.hoveredFaceId) {
-      color = 0x33c6e8;
+      color = 0x36c6e8;
     }
 
     if (faceId === state.selectedFaceId) {
@@ -705,18 +711,19 @@ function updateFaceColors() {
 }
 
 
-/* -----------------------------------------------------------
-   FACE PICKING
------------------------------------------------------------ */
+/* =========================================================
+   3D FACE PICKING
+========================================================= */
 
 function bindFacePicking() {
   const canvas = $("viewer");
+
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
 
-  let down = null;
+  let pointerDown = null;
 
-  function getFace(event) {
+  function faceAtPointer(event) {
     const rect = canvas.getBoundingClientRect();
 
     pointer.x =
@@ -728,7 +735,7 @@ function bindFacePicking() {
     raycaster.setFromCamera(pointer, state.camera);
 
     const hits = raycaster.intersectObjects(
-      state.raycastObjects,
+      state.raycastMeshes,
       false
     );
 
@@ -738,7 +745,7 @@ function bindFacePicking() {
   }
 
   canvas.addEventListener("pointerdown", event => {
-    down = {
+    pointerDown = {
       x: event.clientX,
       y: event.clientY,
       button: event.button
@@ -746,19 +753,22 @@ function bindFacePicking() {
   });
 
   canvas.addEventListener("pointerup", event => {
-    if (!down) return;
+    if (!pointerDown) return;
 
     const moved = Math.hypot(
-      event.clientX - down.x,
-      event.clientY - down.y
+      event.clientX - pointerDown.x,
+      event.clientY - pointerDown.y
     ) > 5;
 
-    const button = down.button;
-    down = null;
+    const validButton = pointerDown.button === 0 &&
+      event.button === 0;
 
-    if (moved || button !== 0 || event.button !== 0) return;
+    pointerDown = null;
 
-    const faceId = getFace(event);
+    // Ignore orbit/pan gestures.
+    if (moved || !validButton) return;
+
+    const faceId = faceAtPointer(event);
 
     if (faceId !== null) {
       selectFace(faceId);
@@ -766,9 +776,9 @@ function bindFacePicking() {
   });
 
   canvas.addEventListener("pointermove", event => {
-    if (down) return;
+    if (pointerDown) return;
 
-    const faceId = getFace(event);
+    const faceId = faceAtPointer(event);
 
     if (faceId !== state.hoveredFaceId) {
       state.hoveredFaceId = faceId;
@@ -798,6 +808,7 @@ function selectFace(faceId) {
     }
 
     renderInspector(item);
+    rebuildCallouts();
   } else {
     renderFaceInspector(faceId);
   }
@@ -806,51 +817,50 @@ function selectFace(faceId) {
 }
 
 
-/* -----------------------------------------------------------
+/* =========================================================
    ANNOTATION LIST AND FILTERS
------------------------------------------------------------ */
+========================================================= */
 
 function renderAnnotationList() {
   const list = $("annotationList");
 
-  const filtered = state.annotations.filter(item =>
+  const visible = state.annotations.filter(item =>
     state.filter === "all" || item.category === state.filter
   );
 
-  if (!filtered.length) {
+  if (!visible.length) {
     list.innerHTML =
       `<div class="empty">No annotations in this category.</div>`;
     return;
   }
 
-  list.innerHTML = filtered.map(item => {
-    const isActive =
+  list.innerHTML = visible.map(item => {
+    const active =
       item.annotation_id === state.selectedAnnotationId;
 
     const faceCount = candidateFaceIds(item).length;
 
     return `
       <button
-        class="annotation-item ${isActive ? "active" : ""}"
-        data-annotation="${escapeHTML(item.annotation_id)}"
         type="button"
+        class="annotation-item ${active ? "active" : ""}"
+        data-annotation="${html(item.annotation_id)}"
       >
         <div class="annotation-main">
-          ${escapeHTML(item.annotation_id)}
-          · ${escapeHTML(item.category)}
+          ${html(item.annotation_id)} · ${html(item.category)}
         </div>
 
         <div class="annotation-value">
-          ${escapeHTML(annotationText(item))}
+          ${html(annotationLabel(item))}
         </div>
 
-        <span class="status ${escapeHTML(reviewStatus(item))}">
-          ${escapeHTML(reviewStatus(item))}
+        <span class="status ${html(reviewStatus(item))}">
+          ${html(reviewStatus(item))}
         </span>
 
         <div class="annotation-meta">
           ${faceCount} candidate faces
-          ${item.view ? ` · ${escapeHTML(item.view)}` : ""}
+          ${item.view ? ` · ${html(item.view)}` : ""}
         </div>
       </button>
     `;
@@ -874,13 +884,13 @@ function renderSummary() {
     item => reviewStatus(item) === "rejected"
   ).length;
 
-  const mapped = state.annotations.filter(
-    item => allAssociatedFaceIds(item).length > 0
+  const withCandidates = state.annotations.filter(
+    item => candidateFaceIds(item).length > 0
   ).length;
 
   $("reviewSummary").innerHTML = `
     <span class="pill">${total} annotations</span>
-    <span class="pill">${mapped} with face candidates</span>
+    <span class="pill">${withCandidates} with face candidates</span>
     <span class="pill">${confirmed} confirmed</span>
     <span class="pill">${rejected} rejected</span>
   `;
@@ -891,8 +901,11 @@ function bindControls() {
     button.addEventListener("click", () => {
       state.filter = button.dataset.filter;
 
-      $("filters").querySelectorAll(".filter").forEach(item => {
-        item.classList.toggle("active", item === button);
+      $("filters").querySelectorAll(".filter").forEach(filterButton => {
+        filterButton.classList.toggle(
+          "active",
+          filterButton === button
+        );
       });
 
       renderAnnotationList();
@@ -903,8 +916,10 @@ function bindControls() {
 
   $("toggleWireframe").addEventListener("click", () => {
     state.wireframe = !state.wireframe;
+
     $("toggleWireframe").textContent =
       state.wireframe ? "Solid view" : "Wireframe";
+
     updateFaceColors();
   });
 
@@ -921,9 +936,9 @@ function bindControls() {
 }
 
 
-/* -----------------------------------------------------------
-   SELECT ANNOTATION
------------------------------------------------------------ */
+/* =========================================================
+   SELECT A DRAWING ANNOTATION
+========================================================= */
 
 function selectAnnotation(annotationId) {
   const item = state.annotations.find(
@@ -935,20 +950,22 @@ function selectAnnotation(annotationId) {
   state.selectedAnnotationId = annotationId;
   state.selectedFaceId = null;
 
-  const review = savedReview(item);
+  const saved = reviewOf(item);
 
   state.draftFeatureIds = new Set(
-    array(review.selected_cad_feature_ids)
+    asArray(saved.selected_cad_feature_ids)
   );
 
   state.draftFaceIds = new Set(
     savedFaceIds(item)
   );
 
-  state.reviewerNote = review.reviewer_note || "";
+  state.reviewerNote = saved.reviewer_note || "";
 
   renderAnnotationList();
   renderInspector(item);
+  renderSummary();
+
   updateFaceColors();
   rebuildCallouts();
 
@@ -957,23 +974,24 @@ function selectAnnotation(annotationId) {
 }
 
 
-/* -----------------------------------------------------------
-   ANNOTATION INSPECTOR
------------------------------------------------------------ */
+/* =========================================================
+   REVIEW INSPECTOR
+========================================================= */
 
-function renderInspectorMessage() {
+function renderEmptyInspector() {
   $("inspector").innerHTML = `
     <div class="empty">
-      Select a PMI annotation to inspect its suggested STEP faces.
-      Click a face in the 3D model to add it to the draft association.
+      Select an annotation to inspect its STEP face candidates.
+      Click a face on the 3D model to add or remove it from
+      the draft association.
     </div>
   `;
 }
 
 function renderInspector(item) {
   const candidates = candidateRecords(item);
-  const candidateFaces = candidateFaceIds(item);
-  const selectedFaces = [...state.draftFaceIds];
+  const faces = candidateFaceIds(item);
+  const stale = Boolean(state.reviewData?.stale_decisions);
 
   const featureHTML = candidates.length
     ? candidates.map(candidate => {
@@ -985,19 +1003,19 @@ function renderInspector(item) {
             <span>
               <input
                 type="checkbox"
-                data-feature="${escapeHTML(id)}"
+                data-feature="${html(id)}"
                 ${checked ? "checked" : ""}
               >
-              ${escapeHTML(id)}
+              ${html(id)}
             </span>
-            <span>${escapeHTML(candidate.cad_feature_type)}</span>
+            <span>${html(candidate.cad_feature_type)}</span>
           </label>
         `;
       }).join("")
     : `<div class="empty">No automatic CAD feature candidates.</div>`;
 
-  const faceHTML = candidateFaces.length
-    ? candidateFaces.map(id => `
+  const faceHTML = faces.length
+    ? faces.map(id => `
         <button
           type="button"
           class="face-chip ${state.draftFaceIds.has(id) ? "selected" : ""}"
@@ -1005,46 +1023,45 @@ function renderInspector(item) {
         >Face ${id}</button>
       `).join("")
     : `<div class="empty">
-        No automatic face candidates. Select faces directly on the model.
+        No automatic face candidates. You can select faces directly
+        on the 3D model.
       </div>`;
-
-  const stale = Boolean(state.data?.stale_decisions);
 
   $("inspector").innerHTML = `
     <div class="detail-row">
       <span>Annotation</span>
-      <span>${escapeHTML(item.annotation_id)}</span>
+      <span>${html(item.annotation_id)}</span>
     </div>
 
     <div class="detail-row">
       <span>Category</span>
-      <span>${escapeHTML(item.category)}</span>
+      <span>${html(item.category)}</span>
     </div>
 
     <div class="detail-row">
       <span>Value</span>
-      <span>${escapeHTML(annotationText(item))}</span>
+      <span>${html(annotationLabel(item))}</span>
     </div>
 
     <div class="detail-row">
       <span>View</span>
-      <span>${safeText(item.view)}</span>
+      <span>${textValue(item.view)}</span>
     </div>
 
     <div class="detail-row">
       <span>Recognition confidence</span>
-      <span>${confidenceText(item.recognition_confidence)}</span>
+      <span>${confidenceLabel(item.recognition_confidence)}</span>
     </div>
 
     <div class="detail-row">
       <span>Review status</span>
-      <span>${escapeHTML(reviewStatus(item))}</span>
+      <span>${html(reviewStatus(item))}</span>
     </div>
 
     <div class="panel-heading">CAD feature candidates</div>
     <div id="featureChoices">${featureHTML}</div>
 
-    <div class="panel-heading">STEP face candidates</div>
+    <div class="panel-heading">Candidate STEP faces</div>
     <div>${faceHTML}</div>
 
     <div class="detail-row">
@@ -1054,7 +1071,7 @@ function renderInspector(item) {
 
     <div class="detail-row">
       <span>Draft faces</span>
-      <span>${selectedFaces.join(", ") || "None"}</span>
+      <span>${[...state.draftFaceIds].join(", ") || "None"}</span>
     </div>
 
     <div class="panel-heading">Reviewer note</div>
@@ -1062,24 +1079,33 @@ function renderInspector(item) {
     <textarea
       id="reviewerNote"
       maxlength="4000"
-      placeholder="Explain the association or ambiguity..."
-    >${escapeHTML(state.reviewerNote)}</textarea>
+      placeholder="Record why this geometry is associated..."
+    >${html(state.reviewerNote)}</textarea>
 
     <div class="actions">
-      <button class="action confirm" id="confirmReview"
-        ${stale ? "disabled" : ""}>Confirm</button>
+      <button
+        class="action confirm"
+        id="confirmReview"
+        ${stale ? "disabled" : ""}
+      >Confirm</button>
 
-      <button class="action reject" id="rejectReview"
-        ${stale ? "disabled" : ""}>Reject</button>
+      <button
+        class="action reject"
+        id="rejectReview"
+        ${stale ? "disabled" : ""}
+      >Reject</button>
 
-      <button class="action" id="clearDraft"
-        ${stale ? "disabled" : ""}>Clear draft</button>
+      <button
+        class="action"
+        id="clearDraft"
+        ${stale ? "disabled" : ""}
+      >Clear draft</button>
     </div>
 
     <div class="empty" id="saveMessage">
       ${stale
-        ? "Source drawing or STEP model changed. Saved decisions are stale."
-        : "Candidate mappings are suggestions. Confirm only after checking the model."}
+        ? "The source drawing or STEP file changed. Existing review decisions are stale."
+        : "Orange faces are candidates. Green faces are saved or currently selected. Confirm only after checking the model."}
     </div>
   `;
 
@@ -1093,7 +1119,7 @@ function renderInspector(item) {
         state.draftFeatureIds.delete(id);
       }
 
-      updateDraftSummary();
+      updateDraftDisplay();
     });
   });
 
@@ -1109,6 +1135,7 @@ function renderInspector(item) {
 
       renderInspector(item);
       updateFaceColors();
+      rebuildCallouts();
     });
   });
 
@@ -1128,26 +1155,33 @@ function renderInspector(item) {
     state.draftFeatureIds.clear();
     state.draftFaceIds.clear();
     state.reviewerNote = "";
+
     renderInspector(item);
     updateFaceColors();
+    rebuildCallouts();
   });
 }
 
-function updateDraftSummary() {
+function updateDraftDisplay() {
   const item = selectedAnnotation();
-  if (item) renderInspector(item);
+
+  if (item) {
+    renderInspector(item);
+  }
+
   updateFaceColors();
+  rebuildCallouts();
 }
 
 
-/* -----------------------------------------------------------
-   FACE INSPECTOR
------------------------------------------------------------ */
+/* =========================================================
+   SELECTED FACE DETAILS
+========================================================= */
 
 function renderFaceInspector(faceId) {
-  const face = state.faceRecords.get(Number(faceId));
-
-  if (!face) return;
+  const geometryFace = state.geometryData.faces.find(
+    face => Number(face.face_id) === Number(faceId)
+  );
 
   const related = state.annotations.filter(item =>
     candidateFaceIds(item).includes(Number(faceId)) ||
@@ -1156,43 +1190,45 @@ function renderFaceInspector(faceId) {
 
   $("inspector").innerHTML = `
     <div class="detail-row">
-      <span>Selected face</span>
+      <span>Selected STEP face</span>
       <span>${faceId}</span>
     </div>
 
     <div class="detail-row">
-      <span>Surface</span>
-      <span>${safeText(face.surface_type)}</span>
+      <span>Surface type</span>
+      <span>${textValue(geometryFace?.surface_type)}</span>
     </div>
 
     <div class="detail-row">
       <span>Area</span>
-      <span>${safeText(face.area)}</span>
+      <span>${textValue(geometryFace?.area)}</span>
     </div>
 
     <div class="detail-row">
       <span>Centroid</span>
-      <span>${safeText(face.centroid)}</span>
+      <span>${textValue(geometryFace?.centroid)}</span>
     </div>
 
-    <div class="panel-heading">Related PMI annotations</div>
+    <div class="panel-heading">Related annotations</div>
 
     ${related.length
       ? related.map(item => `
           <button
-            class="annotation-item"
             type="button"
-            data-related="${escapeHTML(item.annotation_id)}"
+            class="annotation-item"
+            data-related="${html(item.annotation_id)}"
           >
             <div class="annotation-main">
-              ${escapeHTML(item.annotation_id)}
+              ${html(item.annotation_id)}
             </div>
             <div class="annotation-value">
-              ${escapeHTML(annotationText(item))}
+              ${html(annotationLabel(item))}
             </div>
           </button>
         `).join("")
-      : `<div class="empty">No candidate or saved annotation is linked to this face.</div>`
+      : `<div class="empty">
+          No automatic or saved annotation association exists for this face.
+        </div>`
     }
   `;
 
@@ -1204,9 +1240,9 @@ function renderFaceInspector(faceId) {
 }
 
 
-/* -----------------------------------------------------------
+/* =========================================================
    SAVE REVIEW DECISION
------------------------------------------------------------ */
+========================================================= */
 
 async function saveDecision(status) {
   if (state.saving) return;
@@ -1215,15 +1251,20 @@ async function saveDecision(status) {
 
   if (!item) return;
 
-  if (state.data?.stale_decisions) {
-    alert("The source drawing or STEP model has changed. Review decisions are stale.");
+  if (state.reviewData?.stale_decisions) {
+    alert(
+      "The drawing or STEP model changed. " +
+      "The saved review decisions are stale."
+    );
     return;
   }
 
   if (status === "confirmed" &&
-      !state.draftFeatureIds.size &&
-      !state.draftFaceIds.size) {
-    alert("Select at least one CAD feature or STEP face before confirming.");
+      state.draftFeatureIds.size === 0 &&
+      state.draftFaceIds.size === 0) {
+    alert(
+      "Select at least one CAD feature or STEP face before confirming."
+    );
     return;
   }
 
@@ -1234,7 +1275,9 @@ async function saveDecision(status) {
 
   const message = $("saveMessage");
 
-  if (message) message.textContent = "Saving decision…";
+  if (message) {
+    message.textContent = "Saving review decision…";
+  }
 
   try {
     await postJSON("/api/review-decision", {
@@ -1245,31 +1288,26 @@ async function saveDecision(status) {
       reviewer_note: state.reviewerNote
     });
 
-    // Reload the backend's persisted decisions.
-    state.data = await getJSON("/api/review-data");
-    state.annotations = state.data.annotations;
-
-    const refreshed = state.annotations.find(
-      record => record.annotation_id === item.annotation_id
-    );
+    // Reload the server's persisted decision.
+    state.reviewData = await getJSON("/api/review-data");
+    state.annotations = state.reviewData.annotations;
 
     renderAnnotationList();
     renderSummary();
 
-    if (refreshed) {
-      selectAnnotation(refreshed.annotation_id);
-    }
+    selectAnnotation(item.annotation_id);
 
-    rebuildCallouts();
+    $("headerStatus").textContent =
+      `Saved ${item.annotation_id}: ${status}`;
 
   } catch (error) {
-    console.error("Review save failed:", error);
+    console.error("Could not save review decision:", error);
 
     if (message) {
       message.textContent = `Save failed: ${error.message}`;
     }
 
-    alert(`Could not save review:\n${error.message}`);
+    alert(`Could not save the review decision:\n${error.message}`);
 
   } finally {
     state.saving = false;
@@ -1277,9 +1315,9 @@ async function saveDecision(status) {
 }
 
 
-/* -----------------------------------------------------------
+/* =========================================================
    CLEAR SELECTION
------------------------------------------------------------ */
+========================================================= */
 
 function clearSelection() {
   state.selectedAnnotationId = null;
@@ -1292,7 +1330,8 @@ function clearSelection() {
 
   renderAnnotationList();
   renderSummary();
-  renderInspectorMessage();
+  renderEmptyInspector();
+
   updateFaceColors();
   rebuildCallouts();
 
@@ -1300,8 +1339,8 @@ function clearSelection() {
 }
 
 
-/* -----------------------------------------------------------
-   START VIEWER
------------------------------------------------------------ */
+/* =========================================================
+   START
+========================================================= */
 
 main();
