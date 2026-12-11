@@ -1,157 +1,422 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Context-Aware CAD Mapping | Drawing-linked PMI</title>
+<title>Context-Aware CAD | 3D PMI Viewer</title>
+
 <style>
 :root {
-  --bg:#101720; --panel:#17212d; --panel2:#202d3b; --border:#304052;
-  --text:#e7edf5; --muted:#9aabbd; --accent:#69b8ee;
-  --selected:#ffd166; --candidate:#f4a261; --related:#e58b8b;
-  --green:#66c79d; --red:#e58b8b;
+  --bg: #101720;
+  --panel: #17212d;
+  --panel2: #202d3b;
+  --border: #304052;
+  --text: #e7edf5;
+  --muted: #9aabbd;
+  --accent: #69b8ee;
+  --selected: #ffd166;
+  --candidate: #f4a261;
+  --confirmed: #55d6a0;
+  --danger: #e58b8b;
 }
-* { box-sizing:border-box; }
-html,body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--text); font-family:Inter,"Segoe UI",Arial,sans-serif; }
-header { height:58px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 18px; background:#131c27; border-bottom:1px solid var(--border); }
-.brand { font-size:13px; font-weight:750; letter-spacing:.3px; }
-.brand span { color:var(--accent); }
-.header-status { color:var(--muted); font-size:10px; text-align:right; }
-.workspace { height:calc(100dvh - 58px); min-height:0; display:grid; grid-template-columns:minmax(280px,30%) minmax(360px,1fr) minmax(270px,310px); }
-.panel { min-width:0; min-height:0; overflow:auto; background:var(--panel); scrollbar-width:thin; scrollbar-color:#526477 transparent; }
-.drawing-panel { border-right:1px solid var(--border); display:flex; flex-direction:column; }
-.right-panel { border-left:1px solid var(--border); }
-.panel-heading { padding:13px 12px 8px; color:var(--muted); font-size:9px; font-weight:750; letter-spacing:.8px; text-transform:uppercase; }
-.drawing-toolbar { padding:0 12px 10px; color:var(--muted); font-size:10px; line-height:1.5; }
-.drawing-scroll { overflow:auto; flex:0 0 auto; max-height:52vh; background:#fff; }
-.drawing-stage { position:relative; width:100%; line-height:0; background:#fff; }
-#originalDrawing { display:block; width:100%; height:auto; user-select:none; }
-#drawingOverlay { position:absolute; inset:0; pointer-events:none; }
-.annotation-hotspot { position:absolute; min-width:5px; min-height:5px; padding:0; border:2px solid rgba(30,133,207,.85); border-radius:3px; background:rgba(105,184,238,.10); pointer-events:auto; cursor:pointer; }
-.annotation-hotspot:hover { background:rgba(105,184,238,.32); border-color:#087ec1; }
-.annotation-hotspot.active { z-index:2; border:3px solid #e0a800; background:rgba(255,209,102,.30); }
-.annotation-hotspot.related { border-color:var(--related); background:rgba(229,139,139,.18); }
-.drawing-legend,.legend { display:flex; flex-wrap:wrap; gap:10px; padding:10px 12px; color:var(--muted); font-size:9px; border-top:1px solid var(--border); }
-.legend-key { display:flex; align-items:center; gap:5px; }
-.swatch { width:9px; height:9px; border-radius:2px; background:var(--accent); }
-.swatch.active { background:var(--selected); }
-.swatch.related { background:var(--related); }
-.feature-list { padding:0 8px 10px; }
-.feature-item { display:block; width:100%; margin:4px 0; padding:9px; text-align:left; color:var(--text); background:transparent; border:1px solid transparent; border-radius:6px; cursor:pointer; }
-.feature-item:hover { background:var(--panel2); }
-.feature-item.active { background:#20364a; border-color:var(--accent); }
-.feature-name { font-size:10px; font-weight:700; }
-.feature-sub { margin-top:4px; color:var(--muted); font-size:9px; line-height:1.5; }
-.status { display:inline-block; margin-top:6px; padding:3px 6px; border-radius:4px; background:#354354; color:#d6e0eb; font-size:9px; }
-.status.ambiguous { color:#ffd18c; background:#493a27; }
-.status.unmatched { color:#f0aaaa; background:#482d32; }
-.status.supported { color:#a9ebc9; background:#1d4037; }
-.viewport { position:relative; min-width:0; min-height:0; overflow:hidden; background:radial-gradient(ellipse at center,#243446 0%,#111923 78%); }
-#viewer { position:absolute; inset:0; width:100%; height:100%; display:block; outline:none; touch-action:none; }
-.viewport-toolbar { position:absolute; z-index:3; top:12px; left:12px; display:flex; flex-wrap:wrap; gap:6px; }
-.tool-button,.face-chip { padding:7px 9px; border:1px solid #45596e; border-radius:5px; background:#1b2938ed; color:var(--text); font-size:10px; cursor:pointer; }
-.tool-button:hover,.face-chip:hover { background:#30465c; }
-.viewport-label { position:absolute; z-index:2; top:16px; right:13px; color:var(--muted); font-size:10px; pointer-events:none; }
-.viewport-help { position:absolute; z-index:2; bottom:12px; left:12px; padding:7px 9px; border-radius:5px; background:#111923d9; color:var(--muted); font-size:9px; pointer-events:none; }
-.loading { position:absolute; z-index:10; inset:0; display:flex; align-items:center; justify-content:center; padding:22px; background:#101720; color:var(--muted); text-align:center; font-size:12px; white-space:pre-wrap; }
-.loading.error { color:var(--red); line-height:1.6; }
-.inspector-content { padding:0 12px 18px; }
-.empty-state { padding:14px 11px; border:1px dashed var(--border); border-radius:7px; color:var(--muted); font-size:10px; line-height:1.7; }
-.section { margin-top:15px; }
-.section-title { margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid var(--border); color:var(--muted); font-size:9px; font-weight:750; letter-spacing:.7px; text-transform:uppercase; }
-.data-row { display:flex; justify-content:space-between; gap:8px; padding:4px 0; font-size:9px; line-height:1.5; }
-.data-row .key { flex:0 0 43%; color:var(--muted); }
-.data-row .value { text-align:right; overflow-wrap:anywhere; }
-.link-card { margin:6px 0; padding:8px; border:1px solid var(--border); border-radius:6px; background:var(--panel2); }
-.link-title { font-size:10px; font-weight:700; line-height:1.5; overflow-wrap:anywhere; }
-.link-description { margin-top:4px; color:var(--muted); font-size:9px; line-height:1.55; overflow-wrap:anywhere; }
-.face-chip { display:inline-block; margin:3px 3px 0 0; padding:5px 7px; font-size:9px; }
-.muted { padding:5px 2px; color:var(--muted); font-size:9px; line-height:1.6; }
-.model-info { padding:0 12px 12px; color:var(--muted); font-size:9px; line-height:1.7; }
-.model-info strong { color:var(--text); }
-@media(max-width:1050px) {
-  .workspace { grid-template-columns:minmax(250px,29%) minmax(300px,1fr) 255px; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
 }
-@media(max-width:760px) {
-  html,body { height:auto; min-height:100%; overflow:auto; }
-  header { position:sticky; top:0; z-index:20; }
-  .workspace { height:auto; min-height:calc(100dvh - 58px); grid-template-columns:1fr; grid-template-rows:auto 62dvh auto; }
-  .drawing-panel { max-height:none; }
-  .drawing-scroll { max-height:55vh; }
-  .viewport { min-height:430px; }
-  .right-panel { border-left:0; }
+header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border);
+  background: #131c27;
+}
+.brand { font-size: 13px; font-weight: 750; letter-spacing: .4px; }
+.brand span { color: var(--accent); }
+#headerStatus { color: var(--muted); font-size: 11px; }
+.workspace {
+  height: calc(100dvh - 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  min-height: 0;
+}
+.viewport {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #344354 0%, #17212d 65%, #101720 100%);
+}
+#viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+#labelRenderer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#labelRenderer > div {
+  pointer-events: none;
+}
+.pmi-label {
+  display: block;
+  max-width: 210px;
+  padding: 5px 8px;
+  border: 1px solid #d5dce5;
+  border-radius: 4px;
+  background: rgba(250, 252, 255, .96);
+  color: #17212d;
+  font: 600 11px/1.35 "Segoe UI", Arial, sans-serif;
+  white-space: normal;
+  text-align: center;
+  box-shadow: 0 2px 8px #0005;
+  cursor: pointer;
+  pointer-events: auto !important;
+}
+.pmi-label:hover { background: #fff2c7; }
+.pmi-label.selected {
+  border: 2px solid #d99b00;
+  background: #fff0b8;
+}
+.pmi-label.confirmed {
+  border-color: #21865d;
+}
+.pmi-label .label-id {
+  display: block;
+  margin-top: 2px;
+  color: #586777;
+  font-size: 9px;
+  font-weight: 500;
+}
+.viewport-toolbar {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tool-button {
+  padding: 8px 10px;
+  border: 1px solid #506176;
+  border-radius: 5px;
+  background: #1b2938ed;
+  color: var(--text);
+  font-size: 10px;
+  cursor: pointer;
+}
+.tool-button:hover { background: #30465c; }
+.viewport-title {
+  position: absolute;
+  top: 16px;
+  right: 15px;
+  z-index: 3;
+  color: #dce6f0;
+  font-size: 11px;
+  pointer-events: none;
+}
+.viewport-help {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 7px 9px;
+  border-radius: 5px;
+  background: #101720d9;
+  color: var(--muted);
+  font-size: 10px;
+  pointer-events: none;
+}
+.legend {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid #46576a;
+  border-radius: 5px;
+  background: #101720d9;
+  color: var(--muted);
+  font-size: 9px;
+}
+.legend span { display: flex; align-items: center; gap: 5px; }
+.swatch { width: 9px; height: 9px; border-radius: 2px; }
+.sidebar {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border-left: 1px solid var(--border);
+  background: var(--panel);
+}
+.panel-heading {
+  padding: 13px 12px 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0 12px 10px;
+}
+.pill {
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: #29394a;
+  color: #dce6f0;
+  font-size: 9px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0 10px 9px;
+}
+.filter {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 9px;
+  cursor: pointer;
+}
+.filter.active {
+  border-color: var(--accent);
+  background: #20364a;
+  color: white;
+}
+.annotation-list { padding: 0 8px 12px; }
+.annotation-item {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  padding: 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.annotation-item:hover { background: var(--panel2); }
+.annotation-item.active {
+  border-color: var(--accent);
+  background: #20364a;
+}
+.annotation-main { font-size: 11px; font-weight: 700; }
+.annotation-value {
+  margin-top: 4px;
+  color: #dce6f0;
+  font-size: 10px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.annotation-meta {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 9px;
+}
+.status {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: #354354;
+  color: #d6e0eb;
+  font-size: 9px;
+}
+.status.confirmed { background: #1d4037; color: #a9ebc9; }
+.status.rejected { background: #482d32; color: #f0aaaa; }
+.status.ambiguous { background: #493a27; color: #ffd18c; }
+.inspector {
+  padding: 0 12px 18px;
+  border-top: 1px solid var(--border);
+}
+.empty {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid #293746;
+  font-size: 10px;
+}
+.detail-row span:first-child { color: var(--muted); }
+.detail-row span:last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.face-chip {
+  display: inline-block;
+  margin: 3px;
+  padding: 5px 7px;
+  border: 1px solid #506176;
+  border-radius: 4px;
+  background: #1b2938;
+  color: var(--text);
+  font-size: 9px;
+  cursor: pointer;
+}
+.face-chip.selected {
+  border-color: var(--confirmed);
+  background: #1d4037;
+}
+#reviewerNote {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: #101720;
+  color: var(--text);
+  font: 10px "Segoe UI", Arial, sans-serif;
+  resize: vertical;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.action {
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #263748;
+  color: var(--text);
+  font-size: 9px;
+  cursor: pointer;
+}
+.action.confirm { background: #1d5943; border-color: #318765; }
+.action.reject { background: #542f35; border-color: #89515a; }
+.action:disabled { opacity: .45; cursor: not-allowed; }
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: #101720;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+.loading.error { color: var(--danger); line-height: 1.6; }
+@media(max-width:850px) {
+  .workspace { grid-template-columns:minmax(0,1fr) 300px; }
+}
+@media(max-width:650px) {
+  html, body { height:auto; min-height:100%; overflow:auto; }
+  header { position:sticky; top:0; z-index:30; }
+  .workspace { height:auto; grid-template-columns:1fr; grid-template-rows:65vh auto; }
+  .viewport { min-height:450px; }
+  .sidebar { border-left:0; border-top:1px solid var(--border); }
 }
 </style>
+
 <script type="importmap">
-{"imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-}}
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
 </script>
 </head>
+
 <body>
 <header>
-  <div class="brand">CONTEXT-AWARE <span>CAD MAPPING · DRAWING-LINKED PMI</span></div>
-  <div class="header-status" id="headerStatus">Loading project data…</div>
+  <div class="brand">CONTEXT-AWARE <span>CAD · 3D PMI REVIEW</span></div>
+  <div id="headerStatus">Loading STEP model and PMI annotations…</div>
 </header>
 
 <div class="workspace">
-  <section class="panel drawing-panel">
-    <div class="panel-heading">Original engineering drawing</div>
-    <div class="drawing-toolbar">Select a localized feature box to inspect its 3D candidate faces. Selecting a 3D face highlights every drawing feature whose candidate set includes that face.</div>
-    <div class="drawing-scroll">
-      <div class="drawing-stage" id="drawingStage">
-        <img id="originalDrawing" src="../datasets/drawings_2d/drawing.png" alt="Original engineering drawing">
-        <div id="drawingOverlay"></div>
-      </div>
-    </div>
-    <div class="drawing-legend">
-      <span class="legend-key"><i class="swatch"></i> Localized</span>
-      <span class="legend-key"><i class="swatch active"></i> Selected</span>
-      <span class="legend-key"><i class="swatch related"></i> Face-related</span>
-    </div>
-
-    <div class="panel-heading">Drawing features and mappings</div>
-    <div class="feature-list" id="featureList"></div>
-    <div class="panel-heading">Drawing dimensions</div>
-    <div class="feature-list" id="dimensionList"></div>
-    <div class="panel-heading">GD&amp;T annotations</div>
-    <div class="feature-list" id="gdtList"></div>
-    <div class="panel-heading">Manufacturing notes</div>
-    <div class="feature-list" id="notesList"></div>
-    <div class="panel-heading">Other annotations</div>
-    <div class="feature-list" id="textList"></div>
-    <div class="panel-heading">Recognition uncertainties</div>
-    <div class="feature-list" id="uncertaintyList"></div>
-    <div class="panel-heading">3D model information</div>
-    <div class="model-info" id="modelInfo">Waiting for model metadata…</div>
-  </section>
-
-  <main class="viewport">
-    <div class="viewport-toolbar">
-      <button class="tool-button" id="resetView" type="button">Reset view</button>
-      <button class="tool-button" id="clearSelection" type="button">Clear selection</button>
-      <button class="tool-button" id="toggleWireframe" type="button">Wireframe</button>
-    </div>
-    <div class="viewport-label">STEP B-Rep face visualization</div>
+  <main class="viewport" id="viewport">
     <canvas id="viewer"></canvas>
-    <div class="viewport-help">Left drag: rotate · Right drag: pan · Scroll: zoom · Click: select face</div>
-    <div class="loading" id="loading">Loading drawing, correspondence data and STEP face meshes…</div>
+    <div id="labelRenderer"></div>
+
+    <div class="viewport-toolbar">
+      <button class="tool-button" id="resetView">Reset view</button>
+      <button class="tool-button" id="toggleWireframe">Wireframe</button>
+      <button class="tool-button" id="toggleLabels">Hide labels</button>
+      <button class="tool-button" id="clearSelection">Clear selection</button>
+    </div>
+
+    <div class="viewport-title">3D STEP MODEL · DRAWING-LINKED PMI</div>
+
+    <div class="viewport-help">
+      Left drag: rotate · Right drag: pan · Scroll: zoom · Click face: inspect / associate
+    </div>
+
+    <div class="legend">
+      <span><i class="swatch" style="background:#7895b2"></i> Model</span>
+      <span><i class="swatch" style="background:#f4a261"></i> Candidate</span>
+      <span><i class="swatch" style="background:#ffd166"></i> Selected</span>
+      <span><i class="swatch" style="background:#55d6a0"></i> Confirmed</span>
+    </div>
+
+    <div class="loading" id="loading">
+      Loading STEP geometry and drawing-linked PMI…
+    </div>
   </main>
 
-  <aside class="panel right-panel">
-    <div class="panel-heading">PMI correspondence inspector</div>
-    <div class="inspector-content" id="inspector">
-      <div class="empty-state">Select a drawing annotation or a B-Rep face to inspect its correspondence.</div>
+  <aside class="sidebar">
+    <div class="panel-heading">PMI annotations</div>
+    <div class="summary" id="reviewSummary"></div>
+
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="dimension">Dimensions</button>
+      <button class="filter" data-filter="gdt">GD&amp;T</button>
+      <button class="filter" data-filter="manufacturing_note">Notes</button>
+      <button class="filter" data-filter="text">Other text</button>
+      <button class="filter" data-filter="geometric_feature">Features</button>
     </div>
-    <div class="legend">
-      <span class="legend-key"><i class="swatch active"></i> Selected</span>
-      <span class="legend-key"><i class="swatch" style="background:#f4a261"></i> Candidate face</span>
-      <span class="legend-key"><i class="swatch" style="background:#7895b2"></i> Other faces</span>
+
+    <div class="annotation-list" id="annotationList"></div>
+
+    <div class="panel-heading">Selected PMI / geometry</div>
+    <div class="inspector" id="inspector">
+      <div class="empty">
+        Select a PMI label or a drawing annotation. Click a 3D face to inspect
+        it or add it to the selected annotation's draft association.
+      </div>
     </div>
   </aside>
 </div>
 
-<script type="module" src="./visualization/pmi_review.js"></script>
+<script type="module" src="/visualization/pmi_review.js"></script>
 </body>
 </html>
