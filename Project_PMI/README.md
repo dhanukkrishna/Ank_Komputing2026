@@ -91,6 +91,10 @@ The main script coordinates the processing stages:
 7. 3D Model Export
 8. Visualization
 
+# Visualization
+<iframe src="Project_PMI/visualization/index.html" width="100%" height="600" style="border:1px solid #ddd; border-radius:8px;"></iframe>
+
+
 Author:
 ```powershell
 Dhanuk, K. (2026). Ank_Komputing2026: Project_PMI. GitHub.
