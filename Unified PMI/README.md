@@ -163,11 +163,17 @@ The output contains the unified part metadata, detected views and registration i
 
 ## View the wall-bracket result
 
-Open the existing viewer file:
+### Visualization preview
 
-[`Unified wall bracket.html`](Data%20and%20Filles/Unified%20wall%20bracket.html)
+The following preview illustrates the wall-bracket viewer layout: the drawing views and projected 3D feature markers are shown on the left, while the feature and dimension evidence panels are shown on the right.
 
-To run it locally, download or clone the repository and open the HTML file in a modern web browser. The viewer is a static HTML artifact in the repository; GitHub's normal README/file preview does not execute it as a hosted interactive application.
+[![Wall-bracket PMI visualization preview](Data%20and%20Filles/unified_wall_bracket_preview.svg)](Data%20and%20Filles/Unified%20wall%20bracket.html)
+
+**[Open the interactive HTML visualization](Data%20and%20Filles/Unified%20wall%20bracket.html)**
+
+The preview above is a static image for display in this README. The linked HTML file contains the interactive viewer, including selectable drawing dimensions and features, linked evidence, confidence/ambiguity information and the selection inspector. To use the interactive version, download or clone the repository and open the HTML file in a modern web browser. GitHub's normal README renderer does not execute a local HTML file as an embedded interactive application.
+
+The existing unified data can also be inspected directly:
 
 The existing unified data can also be inspected directly:
 
