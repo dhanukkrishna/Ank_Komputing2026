@@ -47,36 +47,7 @@ Unified PMI/
 
 ## Workflow
 
-```text
-2D engineering drawing
-        │
-        ▼
-ezdxf-based drawing data preparation
-        │
-        ▼
-2D JSON ──────────────────────────────┐
-                                      │
-3D STEP / CAD model                   │
-        │                             │
-        ▼                             │
-3D geometry and feature data          │
-        │                             │
-        └──────────────┬──────────────┘
-                       ▼
-                unify_2d3d.py
-                       │
-        ┌──────────────┼────────────────┐
-        ▼              ▼                ▼
-  View registration  Dimension and   GD&T / title-block
-  and scale handling feature linking information handling
-        │              │                │
-        └──────────────┼────────────────┘
-                       ▼
-              Unified PMI JSON
-                       │
-                       ▼
-             HTML visualization
-```
+<img width="1270" height="517" alt="image" src="https://github.com/dhanukkrishna/Ank_Komputing2026/blob/main/Unified%20PMI/Data%20and%20Filles/work%20flow.jpeg" />
 
 ### 1. 2D drawing data
 
