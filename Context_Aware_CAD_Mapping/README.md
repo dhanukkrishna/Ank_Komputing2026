@@ -254,6 +254,3 @@ Important interpretation notes:
 
 Potential next steps include improving recognition for additional machining-feature classes, strengthening annotation-to-feature association, validating dimensional evidence once STEP units can be identified reliably, improving dimension and GD&T inspection, and developing a validated native PMI authoring/export workflow for STEP AP242.
 
-## License
-
-No license terms are specified in this project directory. Contact the repository owner before reusing or redistributing the project.
